@@ -16,3 +16,5 @@ ao_enabled = true
 ao_texture = ExtResource("2_qjhix")
 heightmap_enabled = true
 heightmap_texture = ExtResource("3_d0pa2")
+uv1_scale = Vector3(15.705, 3.19, 0.845)
+uv1_offset = Vector3(-5.075, -1.065, 0)
