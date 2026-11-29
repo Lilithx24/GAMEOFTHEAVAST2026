@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cywkl62gw72xm"]
+
+[ext_resource type="Texture2D" uid="uid://nl5mjfwvthu" path="res://Assets/Materiales/Concrete/concrete_wall_008_diff_2k.jpg" id="1_85afr"]
+[ext_resource type="Texture2D" uid="uid://dl62sdq8er82k" path="res://Assets/Materiales/Concrete/concrete_wall_008_ao_2k.jpg" id="2_qjhix"]
+[ext_resource type="Texture2D" uid="uid://j158pmg24ef2" path="res://Assets/Materiales/Concrete/concrete_wall_008_disp_2k.jpg" id="3_d0pa2"]
+[ext_resource type="Texture2D" uid="uid://5s2dykoabkmt" path="res://Assets/Materiales/Concrete/concrete_wall_008_nor_gl_2k.png" id="4_l4lfj"]
+[ext_resource type="Texture2D" uid="uid://cadeivuh6mp1y" path="res://Assets/Materiales/Concrete/concrete_wall_008_rough_2k.jpg" id="5_w01ea"]
+
+[resource]
+albedo_texture = ExtResource("1_85afr")
+roughness_texture = ExtResource("5_w01ea")
+normal_enabled = true
+normal_texture = ExtResource("4_l4lfj")
+clearcoat_texture = ExtResource("2_qjhix")
+ao_enabled = true
+ao_texture = ExtResource("2_qjhix")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_d0pa2")
