@@ -563,6 +563,7 @@ material_override = ExtResource("4_blcy7")
 mesh = SubResource("BoxMesh_c3obi")
 
 [node name="Techos" type="Node3D" parent="PisoCero" unique_id=2146880121]
+visible = false
 
 [node name="TechoSalaInicio" type="MeshInstance3D" parent="PisoCero/Techos" unique_id=973707007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.25, 0)
@@ -578,7 +579,6 @@ mesh = SubResource("BoxMesh_pcx54")
 
 [node name="ParedA" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1166209413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9, 1.5, 0)
-material_override = ExtResource("6_d54pl")
 mesh = SubResource("BoxMesh_ck84f")
 surface_material_override/0 = ExtResource("6_x0uy2")
 
@@ -1114,6 +1114,42 @@ surface_material_override/0 = ExtResource("6_d54pl")
 collision_mask = 0
 
 [node name="Colision" type="CollisionShape3D" parent="PisoCero/Paredes/ParedA44/Cuerpo" unique_id=945160421]
+shape = SubResource("Shape_Ajuste_ParedA44")
+
+[node name="ParedA45" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1259554927]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.1, 1.5, -23.242731)
+material_override = ExtResource("6_x0uy2")
+mesh = SubResource("Mesh_Ajuste_ParedA44")
+surface_material_override/0 = ExtResource("6_d54pl")
+
+[node name="Cuerpo" type="StaticBody3D" parent="PisoCero/Paredes/ParedA45" unique_id=1336150172]
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape3D" parent="PisoCero/Paredes/ParedA45/Cuerpo" unique_id=2112243206]
+shape = SubResource("Shape_Ajuste_ParedA44")
+
+[node name="ParedA50" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1683550958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.004446, 1.5, -33.249947)
+material_override = ExtResource("6_x0uy2")
+mesh = SubResource("Mesh_Ajuste_ParedA44")
+surface_material_override/0 = ExtResource("6_d54pl")
+
+[node name="Cuerpo" type="StaticBody3D" parent="PisoCero/Paredes/ParedA50" unique_id=947551754]
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape3D" parent="PisoCero/Paredes/ParedA50/Cuerpo" unique_id=220616322]
+shape = SubResource("Shape_Ajuste_ParedA44")
+
+[node name="ParedA55" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=129967073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.004446, 1.5, -26.781666)
+material_override = ExtResource("6_x0uy2")
+mesh = SubResource("Mesh_Ajuste_ParedA44")
+surface_material_override/0 = ExtResource("6_d54pl")
+
+[node name="Cuerpo" type="StaticBody3D" parent="PisoCero/Paredes/ParedA55" unique_id=1407992158]
+collision_mask = 0
+
+[node name="Colision" type="CollisionShape3D" parent="PisoCero/Paredes/ParedA55/Cuerpo" unique_id=1258472753]
 shape = SubResource("Shape_Ajuste_ParedA44")
 
 [node name="ParedA46" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=574638116]
@@ -2029,6 +2065,36 @@ transform = Transform3D(-0.0286176, 0, -0.8195005, 0, 0.82, 0, 0.8195005, 0, -0.
 [node name="Cajas_0163" parent="PisoCero/MobiliarioMayor/D_ArchivoMuestras/Oeste_Acceso" index="4"]
 transform = Transform3D(0.0429155, 0, -0.8188762, 0, 0.82, 0, 0.8188762, 0, 0.0429155, 5.531106, 0.9976064, -22.547226)
 
+[node name="EstanteríaBaldas_0164" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Norte" index="0"]
+transform = Transform3D(-1.07852, 0, 0.056523, 0, 1.08, 0, -0.056523, 0, -1.07852, 30.297739, 0.006000001, -15.5493)
+
+[node name="CajaPlastico_0165" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Norte" index="1"]
+transform = Transform3D(-0.81688, 0, 0.071468, 0, 0.82, 0, -0.071468, 0, -0.81688, 30.330172, 0.482724, -15.551)
+
+[node name="CajaPlastico_0166" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Norte" index="2"]
+transform = Transform3D(-0.82, 0, 0, 0, 0.82, 0, 0, 0, -0.82, 30.260271, 1.011816, -15.54733)
+
+[node name="BarrilPlastico_0167" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Norte" index="3"]
+transform = Transform3D(-1.070275, 0, 0.253989, 0, 1.1, 0, -0.253989, 0, -1.070275, 28.95446, 0.0008990001, -15.46681)
+
+[node name="BarrilPlastico_0168" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Norte" index="4"]
+transform = Transform3D(-1.079422, 0, -0.211774, 0, 1.1, 0, 0.211774, 0, -1.079422, 31.891487, 0.0008992385, -15.8084345)
+
+[node name="CajaDeMadera_0177" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Sur" index="5"]
+transform = Transform3D(0.579827, 0, -0.579828, 0, 0.82, 0, 0.579828, 0, 0.579827, 31.7931, 0.012505, -22.004166)
+
+[node name="CajaCarton_0184" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Sur" index="12"]
+transform = Transform3D(0.055879, -0.070097, -1.146501, -1.148624, -0.009743, -0.055386, -0.006337, 1.147821, -0.070486, 32.96326, 0.25038353, -22.343414)
+
+[node name="EstanteríaBaldas_0186" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Este" index="0"]
+transform = Transform3D(-1.054797, 0, 0.23195407, 0, 1.0800002, 0, -0.23195407, 0, -1.054797, 29.546616, 0.006000012, -23.950157)
+
+[node name="CajaPlastico_0187" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Este" index="1"]
+transform = Transform3D(-0.79423106, 0, 0.20395556, 0, 0.81999993, 0, -0.20395556, 0, -0.79423106, 29.516182, 0.482724, -23.961473)
+
+[node name="CajaPlastico_0188" parent="PisoCero/MobiliarioMayor/E_AlmacenQuimico/Este" index="2"]
+transform = Transform3D(-0.8089842, 0, 0.13395783, 0, 0.82, 0, -0.13395783, 0, -0.8089842, 29.58178, 1.011816, -23.937067)
+
 [node name="CarritoBombonas_0205" parent="PisoCero/MobiliarioMayor/F_EnsayoEnergia/Sur_20" index="0"]
 transform = Transform3D(0.97078663, 0, -0.40009138, 0, 1.0499998, 0, 0.40009138, 0, 0.97078663, 16.911213, -0.0082213, -34.493362)
 
@@ -2286,7 +2352,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.30819988, -0.005836606, -1
 stream = ExtResource("33_ku7p5")
 
 [node name="EnemigoExploracion" parent="PisoCero" unique_id=337344313 instance=ExtResource("22_xbk8o")]
-transform = Transform3D(0.42229038, 0, -0.9064606, 0, 1, 0, 0.9064606, 0, 0.42229038, 9.633333, 1.9073486e-06, -25.110126)
+transform = Transform3D(0.99890476, 0, 0.046791106, 0, 1, 0, -0.046791106, 0, 0.99890476, 9.633333, 1.9073486e-06, -25.110126)
 id_enemigo = "planta_cero_enemigo_1"
 
 [node name="EnemigoExploracion2" parent="PisoCero" unique_id=1157459725 instance=ExtResource("22_enemigo2")]
@@ -2295,17 +2361,17 @@ id_enemigo = "planta_cero_enemigo_2"
 
 [node name="EnemigoExploracion3" parent="PisoCero" unique_id=1329799958 instance=ExtResource("EnemigoExploracion3")]
 editor_description = "Posición provisional en la sala principal; recolocar libremente."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.78331, 0, 3.488636)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.870453, 0, 1.2189884)
 id_enemigo = "planta_cero_enemigo_3"
 
 [node name="EnemigoExploracion4" parent="PisoCero" unique_id=2071895030 instance=ExtResource("EnemigoExploracion4")]
 editor_description = "Posición provisional en la sala principal; recolocar libremente."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.443127, 0, -39.856686)
+transform = Transform3D(-0.30861205, 0, -0.951188, 0, 1, 0, 0.951188, 0, -0.30861205, 28.052784, 0, -29.423824)
 id_enemigo = "planta_cero_enemigo_4"
 
 [node name="BossExploracion" parent="PisoCero" unique_id=1804804987 instance=ExtResource("BossExploracion")]
 editor_description = "Posición provisional en la sala principal; recolocar libremente."
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.943544, 1.9073486e-06, -10.033878)
+transform = Transform3D(0.020334944, 0, -0.99979323, 0, 1, 0, 0.99979323, 0, 0.020334944, 28.125917, 2.861023e-06, -40.072266)
 id_enemigo = "planta_cero_boss"
 
 [node name="InteraccionObjetos" parent="." unique_id=1755390002 node_paths=PackedStringArray("camara", "jugador") instance=ExtResource("26_interaccion")]
