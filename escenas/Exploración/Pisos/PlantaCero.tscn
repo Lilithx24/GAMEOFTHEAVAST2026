@@ -21,10 +21,10 @@
 [ext_resource type="PackedScene" uid="uid://c68vnnn1jtwdp" path="res://Assets/Objetos/BarrilMetalOxidado/barrel_stove_1k.glb" id="19_cfroi"]
 [ext_resource type="PackedScene" uid="uid://b8pexu68t3mra" path="res://Assets/Objetos/CajaControl/utility_box_02_1k.glb" id="20_aev1a"]
 [ext_resource type="Script" uid="uid://8hfli6jcoj8o" path="res://escenas/Exploración/jugador.gd" id="21_2mide"]
-[ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/EnemigoExploracion2.tscn" id="22_enemigo2"]
+[ext_resource type="PackedScene" uid="uid://c6w7pylf5mi7t" path="res://escenas/Exploración/Encuentros/EnemigoExploracion2.tscn" id="22_enemigo2"]
 [ext_resource type="PackedScene" uid="uid://bar8x7nt80g2v" path="res://escenas/Exploración/Encuentros/EnemigoExploracion.tscn" id="22_xbk8o"]
 [ext_resource type="Shader" uid="uid://cn032ucbpdssk" path="res://shader/retro_effect.gdshader" id="23_hl0sa"]
-[ext_resource type="PackedScene" path="res://escenas/HUD/interaccion_objetos.tscn" id="26_interaccion"]
+[ext_resource type="PackedScene" uid="uid://bp64psdpoq3cm" path="res://escenas/HUD/interaccion_objetos.tscn" id="26_interaccion"]
 [ext_resource type="PackedScene" uid="uid://tt74ua5t4enh" path="res://Assets/Objetos/SillaDeRuedas/wheelchair_01_1k.glb" id="26_nhfve"]
 [ext_resource type="PackedScene" uid="uid://bk16s4iabn4ae" path="res://Assets/Objetos/CajaDeMadera/wooden_crate_01_1k.glb" id="27_3igwq"]
 [ext_resource type="PackedScene" uid="uid://c1d45nuaj3q53" path="res://Assets/Objetos/CamaraVintage/vintage_video_camera_1k.glb" id="28_3jqnj"]
@@ -32,6 +32,10 @@
 [ext_resource type="PackedScene" uid="uid://bk67qwugntsj0" path="res://Assets/Objetos/Enciclopedia/book_encyclopedia_set_01_1k.glb" id="30_d54pl"]
 [ext_resource type="AudioStream" uid="uid://d27fo7hxm117d" path="res://Audio/SFX/SFX Walk.mp3" id="33_ku7p5"]
 [ext_resource type="AudioStream" uid="uid://gs42uut3ddqs" path="res://Audio/Denial Overworld v1.mp3" id="35_d54pl"]
+[ext_resource type="PackedScene" uid="uid://cv733cggjum6e" path="res://escenas/MenuPausa/menuPausa.tscn" id="35_ku7p5"]
+[ext_resource type="Script" uid="uid://cbjmgfakawqj2" path="res://escenas/MenuPausa/menuPausa.gd" id="36_4gsx8"]
+[ext_resource type="Texture2D" uid="uid://b6kdiablmj8nf" path="res://sprites/MENU MUSICA/menusonido.png" id="37_4gsx8"]
+[ext_resource type="StyleBox" uid="uid://ct5xswlcq50e3" path="res://sprites/MENU MUSICA/new_style_box_flat.tres" id="38_6jr1b"]
 [ext_resource type="PackedScene" path="res://escenas/NPC/NPCIntercambio.tscn" id="npc_intercambio"]
 [ext_resource type="PackedScene" path="res://escenas/Exploración/vision_cabeza.tscn" id="vision_cabeza"]
 
@@ -442,6 +446,14 @@ shader_parameter/tint_color = Vector3(0.95, 1.03, 0.9)
 shader_parameter/tint_strength = 0.15
 shader_parameter/viewport_size_override = Vector2(0, 0)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6jr1b"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4gsx8"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+
 [node name="Exploracion" type="Node3D" unique_id=908552948]
 script = ExtResource("1_1cxqm")
 
@@ -449,6 +461,7 @@ script = ExtResource("1_1cxqm")
 environment = SubResource("Environment_Oscuridad")
 
 [node name="MenuShift" parent="." unique_id=699806286 instance=ExtResource("2_xew26")]
+visible = false
 
 [node name="PisoCero" type="Node3D" parent="." unique_id=350677683]
 
@@ -2315,6 +2328,54 @@ tipo_parte = 3
 [node name="CajaPlastico2" parent="." unique_id=307824138 instance=ExtResource("17_ewhvs")]
 transform = Transform3D(-0.78714776, 0, -0.6167644, 0, 1, 0, 0.6167644, 0, -0.78714776, -2.1644764, 0.41964602, -4.012127)
 tipo_parte = 1
+
+[node name="MenuPausa" parent="." unique_id=1067267847 instance=ExtResource("35_ku7p5")]
+script = ExtResource("36_4gsx8")
+
+[node name="Fondo" type="ColorRect" parent="MenuPausa" unique_id=821544715]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0, 0, 0, 1)
+
+[node name="Panel" type="TextureRect" parent="MenuPausa" unique_id=306875433]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("37_4gsx8")
+expand_mode = 1
+
+[node name="SliderMusica" type="HSlider" parent="MenuPausa/Panel" unique_id=337514237]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 368.0
+offset_top = 216.0
+offset_right = -399.0
+offset_bottom = -416.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxEmpty_6jr1b")
+theme_override_styles/grabber_area = ExtResource("38_6jr1b")
+theme_override_styles/grabber_area_highlight = ExtResource("38_6jr1b")
+
+[node name="SliderEfectos" type="HSlider" parent="MenuPausa/Panel" unique_id=1258331545]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 365.0
+offset_top = 385.0
+offset_right = -402.0
+offset_bottom = -247.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/slider = SubResource("StyleBoxEmpty_4gsx8")
+theme_override_styles/grabber_area = ExtResource("38_6jr1b")
+theme_override_styles/grabber_area_highlight = ExtResource("38_6jr1b")
 
 [editable path="PisoCero/Tuberias"]
 [editable path="PisoCero/MobiliarioMayor"]
