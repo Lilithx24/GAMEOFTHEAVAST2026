@@ -14,6 +14,7 @@ var volver_de_combate: bool = false
 var enemigos_derrotados: Dictionary = {}
 var enemigo_actual_id: String = ""
 var tipo_enemigo_actual: int = 0
+var vida_actual_guardada: int = -1
 
 var menu_abierto: String = ""   # "" = ninguno, "shift", "pausa"
 
@@ -218,7 +219,7 @@ func reiniciarNivel() -> void:
 	tipo_enemigo_actual = 0
 	volver_de_combate = false
 	transform_jugador = Transform3D()   # posición inicial
-
 	get_tree().paused = false
 	get_tree().change_scene_to_file(ESCENA_NIVEL)
 	inventario_cambiado.emit()
+	vida_actual_guardada = -1

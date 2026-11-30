@@ -144,7 +144,7 @@ func ataque(objetivo: Personaje, dmg: int, efectos: Array[String]) -> void:
 func parteDestruida(datos: DatosParte) -> void:
 	if "piernas" in datos.tags:
 		for parte in partes:
-			parte.datos.evasion = 0
+			parte.datos.evasion = maxi(parte.datos.evasion - 70, 0)
 	# Quitar la parte destruida del array
 	for i in range(partes.size() - 1, -1, -1):
 		if partes[i].datos == datos:

@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_tstem")
-vidaMax = 20
+vidaMax = 40
 vital = false
 tags = Array[String](["piernas"])
 evasion = 20
