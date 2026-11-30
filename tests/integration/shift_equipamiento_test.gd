@@ -50,7 +50,7 @@ func probar() -> void:
 	menu = load("res://escenas/HUD/menu_shift.tscn").instantiate()
 	root.add_child(menu)
 	menu.abrir()
-	verificar(menu.pestanas.current_tab == 0 and menu.CATEGORIAS[0] == "torso", "El orden interno comienza por la primera pestaña visual")
+	verificar(menu.pestanas.current_tab == 0 and menu.CATEGORIAS[0] == "cabeza", "El orden interno comienza por la primera pestaña visual")
 	for i in menu.CATEGORIAS.size():
 		menu.get_node("Pantalla/Categoria%d" % i).pressed.emit()
 		verificar(menu.pestanas.current_tab == i and menu.hoja_inventario.texture == menu.hojas_categoria[i], "El botón selecciona su categoría e imagen")
