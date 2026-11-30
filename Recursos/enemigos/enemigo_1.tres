@@ -5,8 +5,9 @@
 [ext_resource type="Resource" uid="uid://vtovklkhttsk" path="res://Recursos/enemigos/datosParteEnemigo/enemigo1Partes/eBrazoCangrejo.tres" id="2_2js65"]
 [ext_resource type="Resource" uid="uid://gg8sb5se8ucg" path="res://Recursos/enemigos/datosParteEnemigo/enemigo1Partes/ePatasMantis.tres" id="3_qxejm"]
 [ext_resource type="Resource" uid="uid://iuaquebprlqb" path="res://Recursos/enemigos/datosParteEnemigo/enemigo1Partes/eTorsoHumano.tres" id="4_7x5l6"]
+[ext_resource type="Resource" uid="uid://bkvpt720rw3y7" path="res://Recursos/enemigos/datosParteEnemigo/enemigo1Partes/eCabezaExperimento.tres" id="5_qxejm"]
 
 [resource]
 script = ExtResource("1")
 nombre = "Enemy 1"
-partes = Array[ExtResource("1_04vs1")]([ExtResource("2_2js65"), ExtResource("3_qxejm"), ExtResource("4_7x5l6")])
+partes = Array[ExtResource("1_04vs1")]([ExtResource("2_2js65"), ExtResource("3_qxejm"), ExtResource("4_7x5l6"), ExtResource("5_qxejm")])
