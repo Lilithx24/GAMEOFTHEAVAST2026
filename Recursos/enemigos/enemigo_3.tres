@@ -1,19 +1,16 @@
-[gd_resource type="Resource" script_class="FichaEnemigo" format=3]
+[gd_resource type="Resource" script_class="FichaEnemigo" format=3 uid="uid://b3ws5vu2fio1e"]
 
-[ext_resource type="Script" path="res://escenas/Enemigos/ficha_enemigo.gd" id="ficha"]
-[ext_resource type="Script" path="res://escenas/assetsCombate/assetsEnemigo/datos_parte.gd" id="datos"]
+[ext_resource type="Script" uid="uid://kt7vd375fdjt" path="res://escenas/assetsCombate/assetsEnemigo/datos_parte.gd" id="datos"]
+[ext_resource type="Script" uid="uid://dlqcynukqn2m2" path="res://escenas/Enemigos/ficha_enemigo.gd" id="ficha"]
 
 [sub_resource type="Resource" id="Cuerpo"]
 script = ExtResource("datos")
-vidaMax = 100
-vital = true
-ruta_sprite = NodePath("Cuerpo/Pieza4/Sprite")
 tags = Array[String](["brazo"])
 dmg = 30
+ruta_sprite = NodePath("Cuerpo/Pieza4/Sprite")
 
 [resource]
 script = ExtResource("ficha")
 nombre = "Enemigo3"
-vida_maxima = 100
 dano = 30
 partes = Array[ExtResource("datos")]([SubResource("Cuerpo")])

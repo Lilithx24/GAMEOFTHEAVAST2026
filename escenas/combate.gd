@@ -17,6 +17,7 @@ var skillSolicitada: bool = false
 @onready var barra_vida: ProgressBar = $PanelJugador/CanvasLayer/Interfaz/ProgressBarJ
 @onready var contenedor = $PanelJugador/CapaCartas/ManoCartas
 @onready var aviso_turno: Control = $PanelJugador/CanvasLayer/AvisoTurno
+@onready var aviso_esquiva: Control = $PanelJugador/CanvasLayer/AvisoEsquiva
 @onready var vida_texto: Label = $PanelJugador/CanvasLayer/Interfaz/VidaTexto
 @onready var contador_stamina: Control = $PanelJugador/CanvasLayer/Interfaz/ContadorStamina
 @onready var label_armadura: Label = $PanelJugador/CanvasLayer/Interfaz/Armadura
@@ -176,6 +177,8 @@ func _onSkillElegida(dmg: int, sta: int, efectos: Array[String]) -> void:
 		if "atrapar" in efectos:
 			if not parteEnemigaSeleccionada.datos.estados.has("atrapado"):
 				parteEnemigaSeleccionada.datos.estados.append("atrapado")
+	elif "sanacion" not in efectos and (dmg > 0 or "debil" in efectos or "stun" in efectos or "atrapar" in efectos):
+		_mostrar_esquiva("Enemy Dodged")
 	if "sanacion" in efectos:
 		personaje.setVidaActual(personaje.vidaActual + dmg)
 		personaje.actualizar_barra()
@@ -256,7 +259,7 @@ func updateSkills() -> void:
 			hijo.updateDisponibilidad(personaje.staminaActual)
 			if hijo.disponible and not hijo.usada:
 				hay_jugada = true
-	aviso_turno.visible = not combate_terminado and not turno_enemigo and not resolviendo_carta and not hay_jugada
+	aviso_turno.visible = not combate_terminado and not turno_enemigo and not resolviendo_carta and not hay_jugada and not aviso_esquiva.visible
 
 func stat(pieza: ParteInventario, nombre: String):
 	if pieza == null:
@@ -275,6 +278,7 @@ func _retirar_cartas_huerfanas() -> void:
 
 func ganarCombate() -> void:
 	aviso_turno.hide()
+	aviso_esquiva.hide()
 	combate_terminado = true
 	if not EstadoPartida.enemigo_actual_id.is_empty():
 		EstadoPartida.enemigos_derrotados[EstadoPartida.enemigo_actual_id] = true
@@ -288,6 +292,7 @@ func _on_personaje_murio() -> void:
 	if combate_terminado:
 		return
 	aviso_turno.hide()
+	aviso_esquiva.hide()
 	combate_terminado = true   # bloquea cartas y fin de turno
 	var pantalla := ESCENA_MUERTE.instantiate()
 	add_child(pantalla)
@@ -297,6 +302,14 @@ func _on_personaje_murio() -> void:
 func _on_button_pressed() -> void:
 	pass # Replace with function body.
 
-func _mostrar_esquiva() -> void:
-	$PanelJugador/CanvasLayer/AvisoEsquiva.show()
-	$PanelJugador/CanvasLayer/AvisoEsquiva/Temporizador.start()
+func _mostrar_esquiva(texto: String = "Dodged") -> void:
+	if combate_terminado:
+		return
+	aviso_turno.hide()
+	aviso_esquiva.get_node("Texto").text = texto
+	aviso_esquiva.show()
+	aviso_esquiva.get_node("Temporizador").start()
+
+func _ocultar_esquiva() -> void:
+	aviso_esquiva.hide()
+	updateSkills()

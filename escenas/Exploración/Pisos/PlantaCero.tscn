@@ -6,6 +6,7 @@
 [ext_resource type="Material" uid="uid://5x1j6uvlq0v2" path="res://Assets/Materiales/SueloMetal/SueloMetal.tres" id="4_blcy7"]
 [ext_resource type="Material" uid="uid://cywkl62gw72xm" path="res://Assets/Materiales/Concrete/concrete.tres" id="6_d54pl"]
 [ext_resource type="PackedScene" uid="uid://cu68c78vyt7vi" path="res://Assets/Objetos/Lampara/Lampara.tscn" id="6_wnmm2"]
+[ext_resource type="Material" uid="uid://dp1rxhnnoihwd" path="res://Assets/Materiales/Desconchao/Desconchao.tres" id="6_x0uy2"]
 [ext_resource type="PackedScene" uid="uid://btq4w1tvq5gct" path="res://Assets/Objetos/CajaCarton/cardboard_box_01_1k.glb" id="7_rrlvd"]
 [ext_resource type="PackedScene" uid="uid://gwxja1uom7et" path="res://Assets/Objetos/Cajas/CajaMilitar_a.glb" id="8_eylmm"]
 [ext_resource type="PackedScene" uid="uid://c74thpsemjv40" path="res://Assets/Objetos/Tuberias/pipe01.glb" id="9_fog20"]
@@ -21,27 +22,22 @@
 [ext_resource type="PackedScene" uid="uid://c68vnnn1jtwdp" path="res://Assets/Objetos/BarrilMetalOxidado/barrel_stove_1k.glb" id="19_cfroi"]
 [ext_resource type="PackedScene" uid="uid://b8pexu68t3mra" path="res://Assets/Objetos/CajaControl/utility_box_02_1k.glb" id="20_aev1a"]
 [ext_resource type="Script" uid="uid://8hfli6jcoj8o" path="res://escenas/Exploración/jugador.gd" id="21_2mide"]
-[ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/EnemigoExploracion2.tscn" id="22_enemigo2"]
+[ext_resource type="PackedScene" uid="uid://c6w7pylf5mi7t" path="res://escenas/Exploración/Encuentros/EnemigoExploracion2.tscn" id="22_enemigo2"]
 [ext_resource type="PackedScene" uid="uid://bar8x7nt80g2v" path="res://escenas/Exploración/Encuentros/EnemigoExploracion.tscn" id="22_xbk8o"]
 [ext_resource type="Shader" uid="uid://cn032ucbpdssk" path="res://shader/retro_effect.gdshader" id="23_hl0sa"]
-[ext_resource type="PackedScene" path="res://escenas/HUD/interaccion_objetos.tscn" id="26_interaccion"]
+[ext_resource type="PackedScene" uid="uid://bp64psdpoq3cm" path="res://escenas/HUD/interaccion_objetos.tscn" id="26_interaccion"]
 [ext_resource type="PackedScene" uid="uid://tt74ua5t4enh" path="res://Assets/Objetos/SillaDeRuedas/wheelchair_01_1k.glb" id="26_nhfve"]
 [ext_resource type="PackedScene" uid="uid://bk16s4iabn4ae" path="res://Assets/Objetos/CajaDeMadera/wooden_crate_01_1k.glb" id="27_3igwq"]
 [ext_resource type="PackedScene" uid="uid://c1d45nuaj3q53" path="res://Assets/Objetos/CamaraVintage/vintage_video_camera_1k.glb" id="28_3jqnj"]
 [ext_resource type="PackedScene" uid="uid://b5h635gkxr2m4" path="res://Assets/Objetos/Electroscopio/vintage_spacecraft_instrument_1k.glb" id="29_3jqnj"]
 [ext_resource type="PackedScene" uid="uid://bk67qwugntsj0" path="res://Assets/Objetos/Enciclopedia/book_encyclopedia_set_01_1k.glb" id="30_d54pl"]
 [ext_resource type="AudioStream" uid="uid://d27fo7hxm117d" path="res://Audio/SFX/SFX Walk.mp3" id="33_ku7p5"]
-[ext_resource type="AudioStream" uid="uid://gs42uut3ddqs" path="res://Audio/Denial Overworld v1.mp3" id="35_d54pl"]
 [ext_resource type="PackedScene" uid="uid://cv733cggjum6e" path="res://escenas/MenuPausa/menuPausa.tscn" id="35_ku7p5"]
-[ext_resource type="Script" uid="uid://cbjmgfakawqj2" path="res://escenas/MenuPausa/menuPausa.gd" id="36_4gsx8"]
-[ext_resource type="Texture2D" uid="uid://b6kdiablmj8nf" path="res://sprites/MENU MUSICA/menusonido.png" id="37_4gsx8"]
-[ext_resource type="StyleBox" uid="uid://ct5xswlcq50e3" path="res://sprites/MENU MUSICA/new_style_box_flat.tres" id="38_6jr1b"]
-[ext_resource type="PackedScene" path="res://escenas/NPC/NPCIntercambio.tscn" id="npc_intercambio"]
-[ext_resource type="PackedScene" path="res://escenas/Exploración/vision_cabeza.tscn" id="vision_cabeza"]
-
+[ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/BossExploracion.tscn" id="BossExploracion"]
 [ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/EnemigoExploracion3.tscn" id="EnemigoExploracion3"]
 [ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/EnemigoExploracion4.tscn" id="EnemigoExploracion4"]
-[ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/BossExploracion.tscn" id="BossExploracion"]
+[ext_resource type="PackedScene" path="res://escenas/NPC/NPCIntercambio.tscn" id="npc_intercambio"]
+[ext_resource type="PackedScene" path="res://escenas/Exploración/vision_cabeza.tscn" id="vision_cabeza"]
 
 [sub_resource type="Environment" id="Environment_Oscuridad"]
 background_mode = 1
@@ -450,14 +446,6 @@ shader_parameter/tint_color = Vector3(0.95, 1.03, 0.9)
 shader_parameter/tint_strength = 0.15
 shader_parameter/viewport_size_override = Vector2(0, 0)
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6jr1b"]
-content_margin_top = 8.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4gsx8"]
-content_margin_top = 8.0
-content_margin_bottom = 8.0
-
 [node name="Exploracion" type="Node3D" unique_id=908552948]
 script = ExtResource("1_1cxqm")
 
@@ -575,7 +563,6 @@ material_override = ExtResource("4_blcy7")
 mesh = SubResource("BoxMesh_c3obi")
 
 [node name="Techos" type="Node3D" parent="PisoCero" unique_id=2146880121]
-visible = false
 
 [node name="TechoSalaInicio" type="MeshInstance3D" parent="PisoCero/Techos" unique_id=973707007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.25, 0)
@@ -593,7 +580,7 @@ mesh = SubResource("BoxMesh_pcx54")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.9, 1.5, 0)
 material_override = ExtResource("6_d54pl")
 mesh = SubResource("BoxMesh_ck84f")
-surface_material_override/0 = ExtResource("6_d54pl")
+surface_material_override/0 = ExtResource("6_x0uy2")
 
 [node name="Cuerpo" type="StaticBody3D" parent="PisoCero/Paredes/ParedA" unique_id=925787153]
 collision_mask = 0
@@ -603,7 +590,7 @@ shape = SubResource("Shape_Ajuste_ParedA")
 
 [node name="ParedA7" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1402261443]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -4.9, 1.5, 4.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA7")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -615,7 +602,7 @@ shape = SubResource("Shape_Ajuste_ParedA7")
 
 [node name="ParedA27" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1725619302]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 20, 1.5, 4.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA27")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -627,7 +614,7 @@ shape = SubResource("Shape_Ajuste_ParedA27")
 
 [node name="ParedA29" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1264544368]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.95, 1.5, 4.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA29")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -639,7 +626,7 @@ shape = SubResource("Shape_Ajuste_ParedA29")
 
 [node name="ParedA32" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=194426568]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 29.95, 1.5, -5)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA32")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -651,7 +638,7 @@ shape = SubResource("Shape_Ajuste_ParedA32")
 
 [node name="ParedA38" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1581874738]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28.05, 1.5, -14.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA38")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -663,7 +650,7 @@ shape = SubResource("Shape_Ajuste_ParedA38")
 
 [node name="ParedA53" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1945172747]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 28.05, 1.5, -25.1)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA53")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -675,7 +662,7 @@ shape = SubResource("Shape_Ajuste_ParedA53")
 
 [node name="ParedA54" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=830335869]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 18.15, 1.5, -35.1)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA54")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -687,7 +674,7 @@ shape = SubResource("Shape_Correccion_ParedA54")
 
 [node name="ParedA39" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1666716106]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 11.95, 1.5, -14.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA39")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -699,7 +686,7 @@ shape = SubResource("Shape_Ajuste_ParedA39")
 
 [node name="ParedA33" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=584623041]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8.1, 1.5, -4.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA33")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -711,7 +698,7 @@ shape = SubResource("Shape_Ajuste_ParedA33")
 
 [node name="ParedA28" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=27251903]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 9.95, 1.5, 4.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA28")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -723,7 +710,7 @@ shape = SubResource("Shape_Ajuste_ParedA28")
 
 [node name="ParedA8" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1375338741]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.050909, 1.5, -4.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("BoxMesh_gvifl")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -735,7 +722,7 @@ shape = SubResource("Shape_Ajuste_ParedA8")
 
 [node name="ParedA52" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=821478093]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15, 1.5, -44.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA52")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -747,7 +734,7 @@ shape = SubResource("Shape_Ajuste_ParedA52")
 
 [node name="ParedA40" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1767178015]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.85, 1.5, -25.1)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA40")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -759,7 +746,7 @@ shape = SubResource("Shape_Ajuste_ParedA40")
 
 [node name="ParedA43" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1127162874]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.15, 1.5, -18.6)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA43")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -771,7 +758,7 @@ shape = SubResource("Shape_Ajuste_ParedA43")
 
 [node name="ParedA56" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=887150557]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 23.15, 1.5, -21.4)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA43")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -783,7 +770,7 @@ shape = SubResource("Shape_Ajuste_ParedA43")
 
 [node name="ParedA13" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=998301076]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.15, 1.5, -15.1)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA13")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -795,7 +782,7 @@ shape = SubResource("Shape_Ajuste_ParedA13")
 
 [node name="ParedA17" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1174075012]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.05, 1.5, -15.1)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA17")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -807,7 +794,7 @@ shape = SubResource("Shape_Ajuste_ParedA17")
 
 [node name="ParedA25" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=2032219972]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.25, 1.5, -24.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA25")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -819,7 +806,7 @@ shape = SubResource("Shape_Ajuste_ParedA25")
 
 [node name="ParedA26" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1303980457]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.15, 1.5, -24.9)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("BoxMesh_hxqyt")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -831,7 +818,7 @@ shape = SubResource("BoxShape3D_0s80j")
 
 [node name="ParedA22" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=267582487]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -3.05, 1.5, -35.1)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA22")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -843,7 +830,7 @@ shape = SubResource("Shape_Ajuste_ParedA22")
 
 [node name="ParedA14" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1615569679]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.1499999, 1.5, -11.4)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA14")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -855,7 +842,7 @@ shape = SubResource("BoxShape3D_upggl")
 
 [node name="ParedA15" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=643488995]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 3.1499999, 1.5, -8.6)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("BoxMesh_0qls2")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -867,7 +854,7 @@ shape = SubResource("Shape_Ajuste_ParedA14")
 
 [node name="ParedA2" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1501749966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 1.5, 0)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA2")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -879,7 +866,7 @@ shape = SubResource("Shape_Correccion_ParedA2")
 
 [node name="ParedA5" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1584116418]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.9, 1.5, 0)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA5")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -891,7 +878,7 @@ shape = SubResource("Shape_Ajuste_ParedA5")
 
 [node name="ParedA34" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1029718251]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.9, 1.5, -10)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA34")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -903,7 +890,7 @@ shape = SubResource("Shape_Ajuste_ParedA34")
 
 [node name="ParedA35" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1502724768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.9, 1.5, -20)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA35")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -915,7 +902,7 @@ shape = SubResource("Shape_Ajuste_ParedA35")
 
 [node name="ParedA36" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=802868965]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.9, 1.5, -30)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA36")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -927,7 +914,7 @@ shape = SubResource("Shape_Ajuste_ParedA36")
 
 [node name="ParedA37" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1683247381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.9, 1.5, -40.1)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA37")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -939,7 +926,7 @@ shape = SubResource("Shape_Correccion_ParedA37")
 
 [node name="ParedA3" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=514246301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.5, -3.2523804)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("BoxMesh_yqwve")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -951,7 +938,7 @@ shape = SubResource("Shape_Ajuste_ParedA3")
 
 [node name="ParedA30" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=2095683074]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.5, 3.2492676)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("BoxMesh_y1qc8")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -963,7 +950,7 @@ shape = SubResource("Shape_Ajuste_ParedA30")
 
 [node name="ParedA4" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=650683190]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.5, -3.3011699)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA3")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -975,7 +962,7 @@ shape = SubResource("BoxShape3D_gvifl")
 
 [node name="ParedA31" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1241035198]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 1.5, 3.249)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA30")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -987,7 +974,7 @@ shape = SubResource("Shape_Ajuste_ParedA30")
 
 [node name="ParedA6" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1489742141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.5, -10)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA6")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -999,7 +986,7 @@ shape = SubResource("Shape_Ajuste_ParedA6")
 
 [node name="ParedA18" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=676060708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 1.5, -20)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA18")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1011,7 +998,7 @@ shape = SubResource("Shape_Ajuste_ParedA18")
 
 [node name="ParedA48" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=646282803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.9, 1.5, -20.1)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA48")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1023,7 +1010,7 @@ shape = SubResource("Shape_Ajuste_ParedA48")
 
 [node name="ParedA49" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=961692839]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.6, 1.5, -20)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA49")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1035,7 +1022,7 @@ shape = SubResource("Shape_Ajuste_ParedA49")
 
 [node name="ParedA23" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=900572930]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 1.5, -40)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA23")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1047,7 +1034,7 @@ shape = SubResource("Shape_Ajuste_ParedA23")
 
 [node name="ParedA19" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1987557351]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.5, -30)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA19")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1059,7 +1046,7 @@ shape = SubResource("Shape_Ajuste_ParedA19")
 
 [node name="ParedA20" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1411789553]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.5, -30)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA20")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1071,7 +1058,7 @@ shape = SubResource("Shape_Ajuste_ParedA20")
 
 [node name="ParedA24" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=319901973]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.5, -28.25)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA24")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1083,7 +1070,7 @@ shape = SubResource("Shape_Ajuste_ParedA24")
 
 [node name="ParedA10" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1073342928]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.5, -6.75)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA10")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1095,7 +1082,7 @@ shape = SubResource("Shape_Ajuste_ParedA10")
 
 [node name="ParedA11" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=370469876]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.5, -6.75)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("BoxMesh_4iyo1")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1107,7 +1094,7 @@ shape = SubResource("Shape_Correccion_ParedA11")
 
 [node name="ParedA51" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=484561593]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.5, -15)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA51")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1119,7 +1106,7 @@ shape = SubResource("Shape_Ajuste_ParedA51")
 
 [node name="ParedA44" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1511328390]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.1, 1.5, -16.75)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA44")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1131,7 +1118,7 @@ shape = SubResource("Shape_Ajuste_ParedA44")
 
 [node name="ParedA46" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=574638116]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4, 1.5, -16.75)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA46")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1143,7 +1130,7 @@ shape = SubResource("Shape_Ajuste_ParedA46")
 
 [node name="ParedA47" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1651436257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.4, 1.5, -23.25)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA47")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1155,7 +1142,7 @@ shape = SubResource("Shape_Ajuste_ParedA47")
 
 [node name="ParedA16" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=214544651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.5, -13.25)
-material_override = ExtResource("6_d54pl")
+material_override = ExtResource("6_x0uy2")
 mesh = SubResource("Mesh_Ajuste_ParedA16")
 surface_material_override/0 = ExtResource("6_d54pl")
 
@@ -1764,6 +1751,14 @@ tipo_parte = 1
 [node name="Modelo" parent="PisoCero/MobiliarioMayor/Inicio_LaboratorioPreparacion/Taburete_010" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.438276, 0, -4.0273724)
 
+[node name="CajaPlastico" parent="PisoCero/MobiliarioMayor/Inicio_LaboratorioPreparacion" index="10" unique_id=1021370832 instance=ExtResource("17_ewhvs")]
+transform = Transform3D(0.6874657, 0, -0.72621685, 0, 1, 0, 0.72621685, 0, 0.6874657, -11.37276, -0.012221336, -3.1517384)
+tipo_parte = 3
+
+[node name="CajaPlastico2" parent="PisoCero/MobiliarioMayor/Inicio_LaboratorioPreparacion" index="11" unique_id=307824138 instance=ExtResource("17_ewhvs")]
+transform = Transform3D(-0.78714776, 0, -0.6167644, 0, 1, 0, 0.6167644, 0, -0.78714776, -2.1659315, 0.4074247, -4.018852)
+tipo_parte = 1
+
 [node name="Mueble_0019" parent="PisoCero/MobiliarioMayor/A_Metrologia/Oeste_Medicion" index="0"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5226197, -0.0078505, 2.395907)
 
@@ -2284,13 +2279,6 @@ omni_range = 20.0
 [node name="Gestor de Audio" type="Node3D" parent="PisoCero/Jugador" unique_id=169478429]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.371139e-07, -1.2, -10)
 
-[node name="Musica" type="AudioStreamPlayer3D" parent="PisoCero/Jugador/Gestor de Audio" unique_id=2066559898]
-process_mode = 3
-stream = ExtResource("35_d54pl")
-volume_db = -8.0
-autoplay = true
-parameters/looping = true
-
 [node name="Transicion" type="AudioStreamPlayer3D" parent="PisoCero/Jugador/Gestor de Audio" unique_id=1283271385]
 
 [node name="Pasos" type="AudioStreamPlayer3D" parent="PisoCero/Jugador/Gestor de Audio" unique_id=1747883897]
@@ -2304,6 +2292,21 @@ id_enemigo = "planta_cero_enemigo_1"
 [node name="EnemigoExploracion2" parent="PisoCero" unique_id=1157459725 instance=ExtResource("22_enemigo2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.836802, 9.536743e-07, -19.960518)
 id_enemigo = "planta_cero_enemigo_2"
+
+[node name="EnemigoExploracion3" parent="PisoCero" unique_id=1329799958 instance=ExtResource("EnemigoExploracion3")]
+editor_description = "Posición provisional en la sala principal; recolocar libremente."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.78331, 0, 3.488636)
+id_enemigo = "planta_cero_enemigo_3"
+
+[node name="EnemigoExploracion4" parent="PisoCero" unique_id=2071895030 instance=ExtResource("EnemigoExploracion4")]
+editor_description = "Posición provisional en la sala principal; recolocar libremente."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.443127, 0, -39.856686)
+id_enemigo = "planta_cero_enemigo_4"
+
+[node name="BossExploracion" parent="PisoCero" unique_id=1804804987 instance=ExtResource("BossExploracion")]
+editor_description = "Posición provisional en la sala principal; recolocar libremente."
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.943544, 1.9073486e-06, -10.033878)
+id_enemigo = "planta_cero_boss"
 
 [node name="InteraccionObjetos" parent="." unique_id=1755390002 node_paths=PackedStringArray("camara", "jugador") instance=ExtResource("26_interaccion")]
 camara = NodePath("../PisoCero/Jugador/Camera3D")
@@ -2325,76 +2328,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="CajaPlastico" parent="." unique_id=1021370832 instance=ExtResource("17_ewhvs")]
-transform = Transform3D(0.6874657, 0, -0.72621685, 0, 1, 0, 0.72621685, 0, 0.6874657, -11.3713045, 0, -3.1450129)
-tipo_parte = 3
-
-[node name="CajaPlastico2" parent="." unique_id=307824138 instance=ExtResource("17_ewhvs")]
-transform = Transform3D(-0.78714776, 0, -0.6167644, 0, 1, 0, 0.6167644, 0, -0.78714776, -2.1644764, 0.41964602, -4.012127)
-tipo_parte = 1
-
 [node name="MenuPausa" parent="." unique_id=1067267847 instance=ExtResource("35_ku7p5")]
-script = ExtResource("36_4gsx8")
-
-[node name="Fondo" type="ColorRect" parent="MenuPausa" unique_id=821544715]
-offset_right = 40.0
-offset_bottom = 40.0
-color = Color(0, 0, 0, 1)
-
-[node name="Panel" type="TextureRect" parent="MenuPausa" unique_id=306875433]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 0
-texture = ExtResource("37_4gsx8")
-expand_mode = 1
-
-[node name="SliderMusica" type="HSlider" parent="MenuPausa/Panel" unique_id=337514237]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 368.0
-offset_top = 216.0
-offset_right = -399.0
-offset_bottom = -416.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/slider = SubResource("StyleBoxEmpty_6jr1b")
-theme_override_styles/grabber_area = ExtResource("38_6jr1b")
-theme_override_styles/grabber_area_highlight = ExtResource("38_6jr1b")
-
-[node name="SliderEfectos" type="HSlider" parent="MenuPausa/Panel" unique_id=1258331545]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 365.0
-offset_top = 385.0
-offset_right = -402.0
-offset_bottom = -247.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/slider = SubResource("StyleBoxEmpty_4gsx8")
-theme_override_styles/grabber_area = ExtResource("38_6jr1b")
-theme_override_styles/grabber_area_highlight = ExtResource("38_6jr1b")
 
 [editable path="PisoCero/Tuberias"]
 [editable path="PisoCero/MobiliarioMayor"]
-
-[node name="EnemigoExploracion3" parent="PisoCero" instance=ExtResource("EnemigoExploracion3")]
-editor_description = "Posición provisional en la sala principal; recolocar libremente."
-position = Vector3(-10, 0, 3)
-id_enemigo = "planta_cero_enemigo_3"
-
-[node name="EnemigoExploracion4" parent="PisoCero" instance=ExtResource("EnemigoExploracion4")]
-editor_description = "Posición provisional en la sala principal; recolocar libremente."
-position = Vector3(-5, 0, 3)
-id_enemigo = "planta_cero_enemigo_4"
-
-[node name="BossExploracion" parent="PisoCero" instance=ExtResource("BossExploracion")]
-editor_description = "Posición provisional en la sala principal; recolocar libremente."
-position = Vector3(0, 0, 3)
-id_enemigo = "planta_cero_boss"

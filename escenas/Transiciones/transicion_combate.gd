@@ -30,7 +30,7 @@ func _input(_event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-func iniciar(nivel: Node, camara: Camera3D, musica: AudioStreamPlayer3D, enemigo: Node3D = null) -> void:
+func iniciar(nivel: Node, camara: Camera3D, musica: AudioStreamPlayer, enemigo: Node3D = null) -> void:
 	if en_curso:
 		return
 	en_curso = true

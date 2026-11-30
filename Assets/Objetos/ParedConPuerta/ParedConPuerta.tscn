@@ -50,6 +50,7 @@ script = ExtResource("1_17asb")
 [node name="SonidoApertura" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("8_audio")
 volume_db = 0.0
+bus = &"Efectos"
 
 [node name="PuertaL" type="MeshInstance3D" parent="." unique_id=768338226]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -1.15, 1.5, 0)

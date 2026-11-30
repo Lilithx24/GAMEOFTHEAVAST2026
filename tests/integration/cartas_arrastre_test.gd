@@ -42,6 +42,8 @@ func run() -> void:
 	await process_frame
 	var preview = root.find_child("VistaArrastreCarta", true, false)
 	verify(preview != null and not preview.z_as_relative and preview.z_index == RenderingServer.CANVAS_ITEM_Z_MAX, "La vista de arrastre tiene su propio orden Z por encima de los enemigos")
+	var miniatura = preview.get_child(0)
+	verify(miniatura.size.x * miniatura.scale.x < card.size.x * card.scale.x * 0.5, "La etiqueta arrastrada mide menos de la mitad que en la mano")
 	verify(root.gui_is_dragging(), "Arrastre activo en el viewport")
 	verify(card.visible and not card.get_node("Fondo").visible and not card.get_node("VBoxContainer").visible, "La carta de la mano no se dibuja durante el arrastre")
 	verify(card.global_position == pos and sibling.global_position == sibling_pos, "La mano mantiene los huecos durante el arrastre")
@@ -65,6 +67,18 @@ func run() -> void:
 	var replacement = combat.contenedor.get_child(1)
 	verify(not is_instance_valid(renewable) or replacement != renewable, "Soltar sobre el enemigo juega y renueva la carta")
 	verify(replacement.get_node("Fondo").visible and replacement.get_node("VBoxContainer").visible, "La carta renovada aparece visible en la mano")
+	for i in 4:
+		combat.crearSkill("Layout", 10, 1)
+	for resolution in [Vector2i(1152, 648), Vector2i(1920, 1080)]:
+		root.size = resolution
+		await process_frame
+		await process_frame
+		var previous_end := 0.0
+		for etiqueta in combat.contenedor.get_children():
+			var rect := Rect2(etiqueta.position, etiqueta.size * etiqueta.scale)
+			verify(is_zero_approx(etiqueta.rotation) and rect.position.x >= previous_end, "Las seis etiquetas están rectas y no se solapan")
+			verify(rect.end.x <= combat.contenedor.size.x + 1.0 and rect.end.y <= combat.contenedor.size.y + 1.0, "La fila cabe en la franja inferior a " + str(resolution))
+			previous_end = rect.end.x
 	combat.queue_free()
 	await process_frame
 	print("RESULTADO: ", failures, " fallos")

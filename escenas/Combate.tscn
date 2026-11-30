@@ -9,7 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://dfgvggkb0ji34" path="res://escenas/assetsCombate/enemigo.tscn" id="enemigo_visual"]
 [ext_resource type="FontFile" uid="uid://b74skot5133ph" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="fuente"]
 [ext_resource type="Script" uid="uid://c5w1n3j1bj8w6" path="res://escenas/HUD/mano_cartas.gd" id="mano"]
-[ext_resource type="Texture2D" uid="uid://c8xkwjwbwv3rv" path="res://sprites/INTERFAZ-MENU/boton2 (1).png" id="papel"]
+
+[ext_resource type="PackedScene" path="res://escenas/MenuPausa/menuPausa.tscn" id="menu_pausa"]
 
 [sub_resource type="Theme" id="TemaHUD"]
 default_font = ExtResource("fuente")
@@ -26,10 +27,6 @@ border_color = Color(0.24, 0.18, 0.12, 1)
 
 [sub_resource type="StyleBoxFlat" id="VidaRelleno"]
 bg_color = Color(0.45, 0.12, 0.09, 1)
-
-[sub_resource type="StyleBoxTexture" id="PapelHUD"]
-texture = ExtResource("papel")
-region_rect = Rect2(220, 840, 1200, 740)
 
 [node name="Combate" type="Node2D" unique_id=876481208]
 script = ExtResource("1_jotnx")
@@ -137,47 +134,46 @@ offset_top = 519.0
 offset_right = 197.0
 offset_bottom = 537.0
 
-[node name="AvisoTurno" type="Panel" parent="PanelJugador/CanvasLayer" unique_id=344016945]
-offset_left = 45.0
-offset_top = 337.0
-offset_right = 305.0
-offset_bottom = 409.0
+[node name="AvisoTurno" type="Control" parent="PanelJugador/CanvasLayer"]
+anchor_left = 0.03
+anchor_top = 0.655
+anchor_right = 0.23
+anchor_bottom = 0.705
 mouse_filter = 2
 theme = SubResource("TemaHUD")
-theme_override_styles/panel = SubResource("PapelHUD")
 
-[node name="Texto" type="Label" parent="PanelJugador/CanvasLayer/AvisoTurno" unique_id=1857005716]
-layout_mode = 0
-offset_left = 26.0
-offset_top = 12.0
-offset_right = 234.0
-offset_bottom = 60.0
+[node name="Texto" type="Label" parent="PanelJugador/CanvasLayer/AvisoTurno"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 14
 text = "Press E to end your turn"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 3
 
-[node name="AvisoEsquiva" type="Panel" parent="PanelJugador/CanvasLayer" unique_id=507807118]
-offset_left = 57.0
-offset_top = 276.0
-offset_right = 257.0
-offset_bottom = 330.0
+[node name="AvisoEsquiva" type="Control" parent="PanelJugador/CanvasLayer"]
+visible = false
+anchor_left = 0.03
+anchor_top = 0.655
+anchor_right = 0.23
+anchor_bottom = 0.705
 mouse_filter = 2
 theme = SubResource("TemaHUD")
-theme_override_styles/panel = SubResource("PapelHUD")
 
-[node name="Texto" type="Label" parent="PanelJugador/CanvasLayer/AvisoEsquiva" unique_id=573100924]
-layout_mode = 0
-offset_left = 18.0
-offset_top = 8.0
-offset_right = 182.0
-offset_bottom = 46.0
-theme_override_font_sizes/font_size = 22
+[node name="Texto" type="Label" parent="PanelJugador/CanvasLayer/AvisoEsquiva"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 18
 text = "Dodged"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Temporizador" type="Timer" parent="PanelJugador/CanvasLayer/AvisoEsquiva" unique_id=687382630]
+[node name="Temporizador" type="Timer" parent="PanelJugador/CanvasLayer/AvisoEsquiva"]
 wait_time = 0.85
 one_shot = true
 
@@ -187,15 +183,19 @@ layer = 2
 [node name="ManoCartas" type="Control" parent="PanelJugador/CapaCartas" unique_id=397448944]
 z_index = 1
 layout_mode = 3
-anchors_preset = 0
-offset_left = 296.0
-offset_top = 310.0
-offset_right = 1134.0
-offset_bottom = 600.0
+anchors_preset = -1
+anchor_left = 0.24
+anchor_top = 0.65
+anchor_right = 0.985
+anchor_bottom = 0.985
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("mano")
 
 [node name="MenuShift" parent="." unique_id=1139798836 instance=ExtResource("2_t3t54")]
 visible = false
 
-[connection signal="timeout" from="PanelJugador/CanvasLayer/AvisoEsquiva/Temporizador" to="PanelJugador/CanvasLayer/AvisoEsquiva" method="hide"]
+[connection signal="timeout" from="PanelJugador/CanvasLayer/AvisoEsquiva/Temporizador" to="." method="_ocultar_esquiva"]
+
+[node name="MenuPausa" parent="." instance=ExtResource("menu_pausa")]

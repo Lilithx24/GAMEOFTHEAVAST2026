@@ -7,6 +7,7 @@ extends PanelContainer
 @export var staSkill: int
 @export var efectos: Array[String] = []
 @export var fondos: Array[Texture2D] = []
+@export_range(0.1, 0.5, 0.05) var escala_arrastre: float = 0.3
 
 var _aspecto_elegido := false
 var _arrastrando := false
@@ -68,7 +69,9 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	copia.z_index = 0
 	copia.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	copia.modulate.a = 0.8
-	copia.position = -size / 2
+	copia.pivot_offset = Vector2.ZERO
+	copia.scale = Vector2.ONE * escala_arrastre
+	copia.position = -size * escala_arrastre / 2
 	var preview := Control.new()
 	preview.name = "VistaArrastreCarta"
 	# Godot separa la vista de arrastre de la mano: no hereda su orden Z.

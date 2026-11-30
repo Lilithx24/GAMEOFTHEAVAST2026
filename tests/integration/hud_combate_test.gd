@@ -23,8 +23,8 @@ func run() -> void:
 	check(not combat.aviso_turno.visible, "Hay cartas jugables: sin aviso")
 	var hand = combat.contenedor
 	check(hand.get_child_count() == 6, "Seis cartas en la mano")
-	check(hand.get_child(0).rotation < 0 and hand.get_child(5).rotation > 0, "Abanico simétrico")
-	check(hand.get_child(0).position.y > hand.get_child(2).position.y, "Las cartas siguen un arco")
+	check(is_zero_approx(hand.get_child(0).rotation) and is_zero_approx(hand.get_child(5).rotation), "Etiquetas rectas")
+	check(is_equal_approx(hand.get_child(0).position.y, hand.get_child(2).position.y), "Las cartas siguen una fila")
 	var first = hand.get_child(0)
 	var movement := InputEventMouseMotion.new()
 	movement.position = first.get_global_transform() * Vector2(30, 70)
@@ -65,6 +65,25 @@ func run() -> void:
 		if count == 1:
 			check(is_zero_approx(hand.get_child(0).rotation), "Una carta queda recta")
 	check(combat.aviso_turno.visible, "Mano vacía muestra E")
+	var dodge = combat.aviso_esquiva
+	check(not combat.aviso_turno is Panel and not dodge is Panel, "Los avisos son texto sin panel")
+	check(combat.aviso_turno.get_global_rect().position.y > 410, "Los mensajes están bajo la zona del enemigo")
+	combat.personaje._esquivo()
+	check(dodge.visible and dodge.get_node("Texto").text == "Dodged" and not combat.aviso_turno.visible, "La esquiva del jugador tiene prioridad sobre el aviso E")
+	await create_timer(0.9).timeout
+	check(not dodge.visible and combat.aviso_turno.visible, "Tras la esquiva vuelve el aviso E si sigue sin haber jugadas")
+	var target = combat.enemigo_actual.partes[0]
+	target.datos.evasion = 100
+	target.datos.estados.clear()
+	combat.parteEnemigaSeleccionada = target
+	var hp: int = target.vidaActual
+	var efectos: Array[String] = []
+	await combat._onSkillElegida(10, 0, efectos)
+	check(dodge.visible and dodge.get_node("Texto").text == "Enemy Dodged" and target.vidaActual == hp, "Esquivar el ataque muestra Enemy Dodged sin perder vida")
+	await create_timer(0.9).timeout
+	efectos.assign(["sanacion"])
+	await combat._onSkillElegida(10, 0, efectos)
+	check(not dodge.visible, "La curación no muestra una falsa esquiva del enemigo")
 	combat.queue_free()
 	await process_frame
 	print("RESULTADO: ", errors, " fallos")

@@ -23,4 +23,4 @@ func _on_enemigo_detectado(enemigo: Node3D) -> void:
 		EstadoPartida.enemigo_actual_id = enemigo.identificador()
 		EstadoPartida.tipo_enemigo_actual = enemigo.tipo_enemigo
 		EstadoPartida.transform_jugador = jugador.global_transform
-		TransicionCombate.iniciar(self, jugador.get_node("Camera3D"), jugador.get_node("Gestor de Audio/Musica"), enemigo)
+		TransicionCombate.iniciar(self, jugador.get_node("Camera3D"), MusicaFondo.reproductor, enemigo)

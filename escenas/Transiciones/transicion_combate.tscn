@@ -47,7 +47,9 @@ color = Color(0, 0, 0, 0)
 [node name="Apagon" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_apagon")
 volume_db = -9.0
+bus = &"Efectos"
 
 [node name="Encendido" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_encendido")
 volume_db = -12.0
+bus = &"Efectos"
