@@ -4,15 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://b6tmv5wdgfong" path="res://Assets/FondoCombate.png" id="2_3i012"]
 [ext_resource type="Script" uid="uid://xufsxt6pl2g7" path="res://escenas/ContadorStamina.gd" id="2_414ia"]
 [ext_resource type="PackedScene" uid="uid://c7trry61vrlrr" path="res://escenas/HUD/menu_shift.tscn" id="2_t3t54"]
+[ext_resource type="Texture2D" uid="uid://c8wdb7jjaxeyh" path="res://sprites/INTERFAZ-BATALLA/baseui.png" id="6_vpfll"]
+[ext_resource type="Texture2D" uid="uid://bwsfp25jq2qfu" path="res://sprites/INTERFAZ-BATALLA/barravida.png" id="8_cktp4"]
 [ext_resource type="PackedScene" uid="uid://dfgvggkb0ji34" path="res://escenas/assetsCombate/enemigo.tscn" id="enemigo_visual"]
+[ext_resource type="FontFile" uid="uid://b74skot5133ph" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="fuente"]
+[ext_resource type="Script" uid="uid://c5w1n3j1bj8w6" path="res://escenas/HUD/mano_cartas.gd" id="mano"]
+[ext_resource type="Texture2D" uid="uid://c8xkwjwbwv3rv" path="res://sprites/INTERFAZ-MENU/boton2 (1).png" id="papel"]
 
-[ext_resource type="Script" path="res://escenas/HUD/mano_cartas.gd" id="mano"]
-[ext_resource type="Texture2D" path="res://sprites/INTERFAZ-MENU/boton2 (1).png" id="papel"]
-[ext_resource type="FontFile" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="fuente"]
-
-[sub_resource type="StyleBoxTexture" id="PapelHUD"]
-texture = ExtResource("papel")
-region_rect = Rect2(220, 840, 1200, 740)
+[sub_resource type="Theme" id="TemaHUD"]
+default_font = ExtResource("fuente")
+default_font_size = 16
+Label/colors/font_color = Color(0.16, 0.12, 0.08, 1)
 
 [sub_resource type="StyleBoxFlat" id="VidaFondo"]
 bg_color = Color(0.24, 0.18, 0.12, 0.3)
@@ -25,10 +27,9 @@ border_color = Color(0.24, 0.18, 0.12, 1)
 [sub_resource type="StyleBoxFlat" id="VidaRelleno"]
 bg_color = Color(0.45, 0.12, 0.09, 1)
 
-[sub_resource type="Theme" id="TemaHUD"]
-default_font = ExtResource("fuente")
-default_font_size = 16
-Label/colors/font_color = Color(0.16, 0.12, 0.08, 1)
+[sub_resource type="StyleBoxTexture" id="PapelHUD"]
+texture = ExtResource("papel")
+region_rect = Rect2(220, 840, 1200, 740)
 
 [node name="Combate" type="Node2D" unique_id=876481208]
 script = ExtResource("1_jotnx")
@@ -50,8 +51,8 @@ z_index = 10
 layout_mode = 3
 anchors_preset = 0
 
-[node name="ManoCartas" type="Control" parent="PanelJugador"]
-layout_mode = 0
+[node name="ManoCartas" type="Control" parent="PanelJugador" unique_id=397448944]
+anchors_preset = 0
 offset_left = 296.0
 offset_top = 310.0
 offset_right = 1134.0
@@ -60,32 +61,33 @@ mouse_filter = 2
 script = ExtResource("mano")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="PanelJugador" unique_id=538994018]
-layer = 1
 
-[node name="Interfaz" type="Panel" parent="PanelJugador/CanvasLayer" unique_id=1799662725]
-offset_left = 18.0
-offset_top = 504.0
-offset_right = 278.0
-offset_bottom = 630.0
+[node name="Interfaz" type="TextureRect" parent="PanelJugador/CanvasLayer" unique_id=795582029]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 theme = SubResource("TemaHUD")
-theme_override_styles/panel = SubResource("PapelHUD")
+texture = ExtResource("6_vpfll")
+expand_mode = 1
 
-[node name="VidaTexto" type="Label" parent="PanelJugador/CanvasLayer/Interfaz"]
+[node name="VidaTexto" type="Label" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=696791702]
 layout_mode = 0
-offset_left = 28.0
-offset_top = 20.0
-offset_right = 232.0
-offset_bottom = 42.0
+offset_left = 123.0
+offset_top = 54.0
+offset_right = 327.0
+offset_bottom = 76.0
 text = "50 / 50"
-mouse_filter = 2
 
-[node name="ProgressBarJ" type="ProgressBar" parent="PanelJugador/CanvasLayer/Interfaz"]
+[node name="ProgressBarJ" type="ProgressBar" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=1856910236]
+z_index = 1
 layout_mode = 0
-offset_left = 28.0
-offset_top = 48.0
-offset_right = 232.0
-offset_bottom = 61.0
+offset_left = 121.0
+offset_top = 28.0
+offset_right = 280.0
+offset_bottom = 36.0
 mouse_filter = 2
 theme_override_styles/background = SubResource("VidaFondo")
 theme_override_styles/fill = SubResource("VidaRelleno")
@@ -94,10 +96,10 @@ show_percentage = false
 
 [node name="ContadorStamina" type="HBoxContainer" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=1059483360]
 layout_mode = 0
-offset_left = 28.0
-offset_top = 74.0
-offset_right = 232.0
-offset_bottom = 102.0
+offset_left = 128.0
+offset_top = 81.0
+offset_right = 332.0
+offset_bottom = 109.0
 mouse_filter = 2
 script = ExtResource("2_414ia")
 tamano_icono = Vector2(22, 22)
@@ -107,58 +109,81 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="Label" type="Label" parent="PanelJugador/CanvasLayer/Interfaz/ContadorStamina/HBoxContainer" unique_id=102181022]
-layout_mode = 2
-mouse_filter = 2
-text = "Stamina:"
-
 [node name="Rayos" type="HBoxContainer" parent="PanelJugador/CanvasLayer/Interfaz/ContadorStamina/HBoxContainer" unique_id=314157588]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="AvisoTurno" type="Panel" parent="PanelJugador/CanvasLayer"]
-offset_left = 18.0
-offset_top = 420.0
-offset_right = 278.0
-offset_bottom = 492.0
+[node name="TextureRect" type="TextureRect" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=1271030358]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 8.0
+offset_right = 337.0
+offset_bottom = 51.0
+texture = ExtResource("8_cktp4")
+expand_mode = 1
+
+[node name="Armadura" type="Label" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=2009097024]
+layout_mode = 0
+offset_left = 153.0
+offset_top = 462.0
+offset_right = 222.0
+offset_bottom = 501.0
+
+[node name="Evasion" type="Label" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=2007310290]
+layout_mode = 0
+offset_left = 156.0
+offset_top = 570.0
+offset_right = 212.0
+offset_bottom = 591.0
+
+[node name="Daño extra" type="Label" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=1594390036]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 519.0
+offset_right = 197.0
+offset_bottom = 537.0
+
+[node name="AvisoTurno" type="Panel" parent="PanelJugador/CanvasLayer" unique_id=344016945]
+offset_left = 45.0
+offset_top = 337.0
+offset_right = 305.0
+offset_bottom = 409.0
 mouse_filter = 2
 theme = SubResource("TemaHUD")
 theme_override_styles/panel = SubResource("PapelHUD")
 
-[node name="Texto" type="Label" parent="PanelJugador/CanvasLayer/AvisoTurno"]
+[node name="Texto" type="Label" parent="PanelJugador/CanvasLayer/AvisoTurno" unique_id=1857005716]
 layout_mode = 0
 offset_left = 26.0
 offset_top = 12.0
 offset_right = 234.0
 offset_bottom = 60.0
-mouse_filter = 2
 text = "Press E to end your turn"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="AvisoEsquiva" type="Panel" parent="PanelJugador/CanvasLayer"]
-offset_left = 48.0
-offset_top = 356.0
-offset_right = 248.0
-offset_bottom = 410.0
+[node name="AvisoEsquiva" type="Panel" parent="PanelJugador/CanvasLayer" unique_id=507807118]
+offset_left = 57.0
+offset_top = 276.0
+offset_right = 257.0
+offset_bottom = 330.0
 mouse_filter = 2
 theme = SubResource("TemaHUD")
 theme_override_styles/panel = SubResource("PapelHUD")
 
-[node name="Texto" type="Label" parent="PanelJugador/CanvasLayer/AvisoEsquiva"]
+[node name="Texto" type="Label" parent="PanelJugador/CanvasLayer/AvisoEsquiva" unique_id=573100924]
 layout_mode = 0
 offset_left = 18.0
 offset_top = 8.0
 offset_right = 182.0
 offset_bottom = 46.0
-mouse_filter = 2
 theme_override_font_sizes/font_size = 22
 text = "Dodged"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Temporizador" type="Timer" parent="PanelJugador/CanvasLayer/AvisoEsquiva"]
+[node name="Temporizador" type="Timer" parent="PanelJugador/CanvasLayer/AvisoEsquiva" unique_id=687382630]
 wait_time = 0.85
 one_shot = true
 

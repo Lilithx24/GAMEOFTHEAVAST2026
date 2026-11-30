@@ -1,6 +1,6 @@
 extends HBoxContainer
 
-var icono: Texture2D = preload("res://sprites/Indicador_Stamina.png")
+var icono: Texture2D = preload("res://sprites/INTERFAZ-BATALLA/bombillaencendida1.png")
 @export var tamano_icono: Vector2 = Vector2(32, 32)
 
 @onready var fila: HBoxContainer = $HBoxContainer/Rayos
