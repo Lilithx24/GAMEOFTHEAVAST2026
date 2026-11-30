@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brc1ef07kvc03"
-path="res://.godot/imported/piernasinv.png-ed526563658d051de16d6793cc7d1514.ctex"
+uid="uid://bq2lminjkb45o"
+path="res://.godot/imported/brazosinv.png-6ff7d9aa9f7f00dd25770099f928556b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/INTERFAZ-MENU/piernasinv.png"
-dest_files=["res://.godot/imported/piernasinv.png-ed526563658d051de16d6793cc7d1514.ctex"]
+source_file="res://tests/menu_espanol/brazosinv.png"
+dest_files=["res://.godot/imported/brazosinv.png-6ff7d9aa9f7f00dd25770099f928556b.ctex"]
 
 [params]
 

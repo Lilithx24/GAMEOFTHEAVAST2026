@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PiernasInventario" format=3]
+
+[ext_resource type="Script" path="res://escenas/HUD/piernasInventario.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://sprites/PARTES/PIERNAS/piernasmantis.png" id="2_textura"]
+
+[resource]
+script = ExtResource("1_script")
+evasion = 10
+stamina = 1
+nombre = "Mantis Legs"
+descripcion_habilidad = "Grants 10 evasion and 1 stamina"
+textura = ExtResource("2_textura")
+tags = Array[String](["piernas"])

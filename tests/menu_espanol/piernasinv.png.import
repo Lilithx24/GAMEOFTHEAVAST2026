@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://8jaa8pnjnhu7"
-path="res://.godot/imported/torsosinv.png-330a4c912212ae577f932d843d1075b9.ctex"
+uid="uid://brc1ef07kvc03"
+path="res://.godot/imported/piernasinv.png-22547675c23508be698cf0efbfdf8587.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/INTERFAZ-MENU/torsosinv.png"
-dest_files=["res://.godot/imported/torsosinv.png-330a4c912212ae577f932d843d1075b9.ctex"]
+source_file="res://tests/menu_espanol/piernasinv.png"
+dest_files=["res://.godot/imported/piernasinv.png-22547675c23508be698cf0efbfdf8587.ctex"]
 
 [params]
 

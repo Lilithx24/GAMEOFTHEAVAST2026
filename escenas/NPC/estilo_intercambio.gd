@@ -4,7 +4,7 @@ const TINTA = Color(0.20, 0.16, 0.11)
 
 static func papel() -> StyleBoxTexture:
 	var estilo := StyleBoxTexture.new()
-	estilo.texture = preload("res://sprites/INTERFAZ-MENU/torsosinv.png")
+	estilo.texture = preload("res://sprites/MENU EN INGLES/TORSOSmenu.png")
 	# La hoja de SHIFT, sin las pestañas impresas ni el margen transparente.
 	estilo.region_rect = Rect2(1655, 245, 1465, 1900)
 	estilo.set_texture_margin_all(24)

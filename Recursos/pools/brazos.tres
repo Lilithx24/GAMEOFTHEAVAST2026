@@ -6,14 +6,20 @@
 [ext_resource type="Resource" uid="uid://bnegqqymk6crp" path="res://Recursos/partes/brazo_aspiradora.tres" id="4"]
 [ext_resource type="Resource" uid="uid://d101qwcmwrf7m" path="res://Recursos/partes/brazo_cangrejo.tres" id="5"]
 [ext_resource type="Resource" uid="uid://chac7aw4ucf80" path="res://Recursos/partes/brazo_cerveza.tres" id="6"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_escorpion.tres" id="7"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_gancho_mecanico.tres" id="8"]
+[ext_resource type="Resource" uid="uid://ccag3qo6l4ar1" path="res://Recursos/partes/brazo_escorpion.tres" id="7"]
+[ext_resource type="Resource" uid="uid://dw2pc0m6e0x0n" path="res://Recursos/partes/brazo_gancho_mecanico.tres" id="8"]
 [ext_resource type="Resource" uid="uid://syruvmegv1lp" path="res://Recursos/partes/brazo_humano.tres" id="9"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_mantis.tres" id="10"]
+[ext_resource type="Resource" uid="uid://cygty2pgrna05" path="res://Recursos/partes/brazo_mantis.tres" id="10"]
 [ext_resource type="Resource" uid="uid://c0w02p146ubpc" path="res://Recursos/partes/brazo_precintadora.tres" id="11"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_tentaculo.tres" id="12"]
+[ext_resource type="Resource" uid="uid://dxhsxatov8rb3" path="res://Recursos/partes/brazo_tentaculo.tres" id="12"]
+[ext_resource type="Resource" path="res://Recursos/partes/brazo_ala.tres" id="13"]
+[ext_resource type="Resource" path="res://Recursos/partes/brazo_aleta.tres" id="14"]
+[ext_resource type="Resource" path="res://Recursos/partes/brazo_dinosaurio.tres" id="15"]
+[ext_resource type="Resource" path="res://Recursos/partes/brazo_escarabajo.tres" id="16"]
+[ext_resource type="Resource" path="res://Recursos/partes/brazo_excavadora.tres" id="17"]
+[ext_resource type="Resource" path="res://Recursos/partes/brazo_rana.tres" id="18"]
 
 [resource]
 script = ExtResource("1")
 tipo = "brazo"
-partes = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12")])
+partes = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12"), ExtResource("13"), ExtResource("14"), ExtResource("15"), ExtResource("16"), ExtResource("17"), ExtResource("18")])
