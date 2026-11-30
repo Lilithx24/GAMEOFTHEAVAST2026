@@ -19,6 +19,9 @@ var skillSolicitada: bool = false
 @onready var aviso_turno: Control = $PanelJugador/CanvasLayer/AvisoTurno
 @onready var vida_texto: Label = $PanelJugador/CanvasLayer/Interfaz/VidaTexto
 @onready var contador_stamina: Control = $PanelJugador/CanvasLayer/Interfaz/ContadorStamina
+@onready var label_armadura: Label = $PanelJugador/CanvasLayer/Interfaz/Armadura
+@onready var label_evasion: Label = $PanelJugador/CanvasLayer/Interfaz/Evasion
+@onready var label_dano: Label = $"PanelJugador/CanvasLayer/Interfaz/Daño extra"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -55,6 +58,11 @@ func aplicarEstadísticas() -> void:
 	personaje.proteccion = stat(cabeza, "proteccion") + stat(piernas, "proteccion") + stat(torso, "proteccion")
 	personaje.modDmg = stat(cabeza, "modDmg") + stat(piernas, "modDmg")
 	
+
+func actualizarTextoStats() -> void:
+	label_armadura.text = "%d" % [personaje.proteccion]
+	label_evasion.text = "%d" % [personaje.evasion]
+	label_dano.text = "%d" % [personaje.evasion]
 
 
 # Solo cuando cambia el equipo (y al empezar el combate)
