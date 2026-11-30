@@ -1,39 +1,50 @@
 [gd_scene format=3 uid="uid://b2a03lh1cgawo"]
 
 [ext_resource type="Script" uid="uid://wqfnxaiyrb7t" path="res://escenas/PantallaMuerte/pantallaMuerte.gd" id="1_fqr1t"]
+[ext_resource type="Texture2D" uid="uid://cx2f5kwefmug7" path="res://sprites/PANTALLAS FINALES/gameover.png" id="2_l382a"]
 [ext_resource type="AudioStream" uid="uid://cfcxi8uissarg" path="res://Audio/Death.wav" id="2_nq5vn"]
+[ext_resource type="FontFile" uid="uid://b74skot5133ph" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="4_m4es4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0i2k1"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g1kaf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q7awm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bkx0j"]
 
 [node name="PantallaMuerte" type="CanvasLayer" unique_id=1577748592]
 script = ExtResource("1_fqr1t")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1722693510]
+[node name="ColorRect" type="TextureRect" parent="." unique_id=1431798228]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -1.0
+offset_right = 5.0
+offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=775761319]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1008520425]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=208242355]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "You died"
-horizontal_alignment = 1
-
-[node name="BotonReiniciar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1127879058]
-layout_mode = 2
-text = "Restart level"
+texture = ExtResource("2_l382a")
+expand_mode = 1
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=631603744]
 stream = ExtResource("2_nq5vn")
 autoplay = true
+
+[node name="BotonReiniciar" type="Button" parent="." unique_id=1127879058]
+anchors_preset = -1
+offset_left = 474.0
+offset_top = 466.0
+offset_right = 674.0
+offset_bottom = 525.0
+theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
+theme_override_colors/font_hover_color = Color(0.45840496, 0.45840508, 0.4584049, 1)
+theme_override_fonts/font = ExtResource("4_m4es4")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxEmpty_0i2k1")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_g1kaf")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_q7awm")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bkx0j")
+text = "-REPLAY"

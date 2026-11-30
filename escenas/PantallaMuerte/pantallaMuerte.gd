@@ -2,7 +2,7 @@ extends CanvasLayer
 
 signal reiniciarNivel
 
-@onready var boton: Button = $CenterContainer/VBoxContainer/BotonReiniciar
+@onready var boton: Button = $BotonReiniciar
 
 
 func _ready() -> void:
