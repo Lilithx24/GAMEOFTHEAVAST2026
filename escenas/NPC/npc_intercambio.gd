@@ -1,14 +1,34 @@
 extends Node3D
 
-func _ready() -> void:
-	$Dialogo.theme = preload("res://escenas/NPC/estilo_intercambio.gd").crear_tema()
-	$Dialogo.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	$Dialogo.get_label().custom_minimum_size = Vector2(480, 80)
-
+@export_multiline var paginas_tutorial: Array[String] = [
+	"Ahoy, pal! You made a really good mess back there, eh? You better be getting outta' here soon!",
+	"But it is dangerous to go alone, arm yourself by pressing [SHIFT] anytime during your escape (yes, even mid-fight, you cheeky bastard).",
+	"C'mon boy, give em' foes a good shmack. I left some rubbish around to aid in your travel, check the [RED BOXES]. Better safe than sorry!",
+	"Oh also, check for others like ye and I (not as civilized of course!). But alas, you're different, smart! Target their limbs and make'em squirm in broken tails and wings"
+]
 
 var entrando := false
 var pausa_anterior := false
 var menu: Node
+
+# Variables para controlar el tutorial
+var en_tutorial := false
+var pagina_actual := 0
+var texto_espera_original := ""
+var boton_ok_texto_original := ""
+
+func _ready() -> void:
+	$Dialogo.unresizable = true
+	$Dialogo.theme = preload("res://escenas/NPC/estilo_intercambio.gd").crear_tema()
+	$Dialogo.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	$Dialogo.get_label().custom_minimum_size = Vector2(480, 80)
+	
+	# Guardamos el texto original que pusiste en el Inspector ("Deal with the vermin...")
+	texto_espera_original = $Dialogo.dialog_text
+	boton_ok_texto_original = $Dialogo.ok_button_text
+	
+	# Interceptamos el clic en el botón principal antes de que cierre el popup
+	$Dialogo.get_ok_button().pressed.connect(_al_pulsar_boton_principal)
 
 func punto_interaccion() -> Vector3:
 	return $Cuerpo.global_position
@@ -19,16 +39,65 @@ func puede_interactuar_con(cuerpo: Node3D) -> bool:
 func interactuar() -> void:
 	if entrando or $Dialogo.visible:
 		return
-	if not EstadoPartida.intercambio_npc.disponible(EstadoPartida):
-		pausa_anterior = get_tree().paused
-		get_tree().paused = true
-		menu = get_tree().current_scene.get_node_or_null("MenuShift")
-		if menu != null:
-			menu.set_process_input(false)
-		$Dialogo.popup_centered(Vector2i(620, 200))
+	
+	# 1. ¿Es la primera vez y hay tutorial?
+	if not EstadoPartida.intercambio_npc.tutorial_visto and not paginas_tutorial.is_empty():
+		en_tutorial = true
+		pagina_actual = 0
+		#$Dialogo.close_on_escape = false # Evita que Escape cierre a medias el tutorial
+		_pausar_y_abrir_dialogo()
+		_actualizar_pagina_tutorial()
 		return
+	
+	# 2. ¿No está disponible el intercambio? (Tu lógica original)
+	if not EstadoPartida.intercambio_npc.disponible(EstadoPartida):
+		en_tutorial = false
+		#$Dialogo.close_on_escape = true
+		$Dialogo.dialog_text = texto_espera_original
+		$Dialogo.ok_button_text = boton_ok_texto_original
+		_pausar_y_abrir_dialogo()
+		return
+	
+	# 3. Entrar directo al intercambio
 	entrando = true
 	_entrar.call_deferred()
+
+func _pausar_y_abrir_dialogo() -> void:
+	pausa_anterior = get_tree().paused
+	get_tree().paused = true
+	menu = get_tree().current_scene.get_node_or_null("MenuShift")
+	if menu != null:
+		menu.set_process_input(false)
+	$Dialogo.popup_centered(Vector2i(620, 200))
+
+func _actualizar_pagina_tutorial() -> void:
+	$Dialogo.dialog_text = paginas_tutorial[pagina_actual]
+	if pagina_actual < paginas_tutorial.size() - 1:
+		$Dialogo.ok_button_text = "Siguiente"
+	else:
+		$Dialogo.ok_button_text = "Entendido"
+
+func _al_pulsar_boton_principal() -> void:
+	if not en_tutorial:
+		return
+		
+	pagina_actual += 1
+	if pagina_actual < paginas_tutorial.size():
+		# Como AcceptDialog se oculta solo al pulsar OK, lo volvemos a mostrar con la siguiente página
+		_actualizar_pagina_tutorial()
+		$Dialogo.popup_centered(Vector2i(620, 200))
+	else:
+		# Tutorial terminado
+		en_tutorial = false
+		EstadoPartida.intercambio_npc.tutorial_visto = true
+		_cerrar_dialogo()
+		
+		# Evaluamos qué toca hacer ahora (abrir intercambio o mostrar espera)
+		if EstadoPartida.intercambio_npc.disponible(EstadoPartida):
+			entrando = true
+			_entrar.call_deferred()
+		else:
+			interactuar()
 
 func _entrar() -> void:
 	var jugador = get_tree().current_scene.get_node("PisoCero/Jugador")
@@ -41,6 +110,8 @@ func _entrar() -> void:
 		push_error("No se pudo abrir el intercambio: " + error_string(error))
 
 func _cerrar_dialogo() -> void:
+	if en_tutorial:
+		return # Si el jugador pulsa la "X" de la ventana, no despausamos hasta que acabe o puedes cancelar aquí
 	get_tree().paused = pausa_anterior
 	if is_instance_valid(menu):
 		menu.set_process_input(true)

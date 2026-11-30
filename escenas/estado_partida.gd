@@ -8,7 +8,7 @@ var recompensas_cajas: Dictionary = {}
 var estados_puertas: Dictionary = {}
 var intercambio_npc = preload("res://escenas/NPC/estado_intercambio.gd").new()
 var volver_de_intercambio: bool = false
-
+var tutorial_intercambio_visto := false
 var transform_jugador: Transform3D
 var volver_de_combate: bool = false
 var enemigos_derrotados: Dictionary = {}

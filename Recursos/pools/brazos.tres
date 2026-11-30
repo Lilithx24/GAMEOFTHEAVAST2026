@@ -12,12 +12,12 @@
 [ext_resource type="Resource" uid="uid://cygty2pgrna05" path="res://Recursos/partes/brazo_mantis.tres" id="10"]
 [ext_resource type="Resource" uid="uid://c0w02p146ubpc" path="res://Recursos/partes/brazo_precintadora.tres" id="11"]
 [ext_resource type="Resource" uid="uid://dxhsxatov8rb3" path="res://Recursos/partes/brazo_tentaculo.tres" id="12"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_ala.tres" id="13"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_aleta.tres" id="14"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_dinosaurio.tres" id="15"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_escarabajo.tres" id="16"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_excavadora.tres" id="17"]
-[ext_resource type="Resource" path="res://Recursos/partes/brazo_rana.tres" id="18"]
+[ext_resource type="Resource" uid="uid://bqie8q4aqtp0r" path="res://Recursos/partes/brazo_ala.tres" id="13"]
+[ext_resource type="Resource" uid="uid://bx6syrvx16h1u" path="res://Recursos/partes/brazo_aleta.tres" id="14"]
+[ext_resource type="Resource" uid="uid://dkm8146i1wvc5" path="res://Recursos/partes/brazo_dinosaurio.tres" id="15"]
+[ext_resource type="Resource" uid="uid://dkgl45wocqs3i" path="res://Recursos/partes/brazo_escarabajo.tres" id="16"]
+[ext_resource type="Resource" uid="uid://dh42t5t8slqm8" path="res://Recursos/partes/brazo_excavadora.tres" id="17"]
+[ext_resource type="Resource" uid="uid://dwafajsal7ve3" path="res://Recursos/partes/brazo_rana.tres" id="18"]
 
 [resource]
 script = ExtResource("1")

@@ -9,6 +9,7 @@ const POOLS = [
 
 var ofertas: Array[ParteInventario] = []
 var victorias_al_intercambiar: int = -1
+var tutorial_visto: bool = false
 
 func disponible(estado: Node) -> bool:
 	return victorias_al_intercambiar < 0 or estado.enemigos_derrotados.size() > victorias_al_intercambiar
@@ -47,3 +48,4 @@ func entregar(estado: Node, zona: String, indice: int, pieza: ParteInventario, o
 func reiniciar() -> void:
 	ofertas.clear()
 	victorias_al_intercambiar = -1
+	tutorial_visto = false

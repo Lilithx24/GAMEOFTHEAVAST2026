@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://dxf17g6tg7u6n" path="res://Recursos/partes/piernas_caracol.tres" id="3"]
 [ext_resource type="Resource" uid="uid://dcpw5ljh0jldt" path="res://Recursos/partes/piernas_pollo.tres" id="4"]
 [ext_resource type="Resource" uid="uid://bj4024bqcmnot" path="res://Recursos/partes/piernas_ruedas.tres" id="5"]
-[ext_resource type="Resource" path="res://Recursos/partes/piernas_mantis.tres" id="6"]
+[ext_resource type="Resource" uid="uid://ll7qpwee7mm" path="res://Recursos/partes/piernas_mantis.tres" id="6"]
 
 [resource]
 script = ExtResource("1")
