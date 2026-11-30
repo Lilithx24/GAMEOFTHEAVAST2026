@@ -3,8 +3,8 @@ extends Node3D
 @export_multiline var paginas_tutorial: Array[String] = [
 	"Ahoy, pal! You made a really good mess back there, eh? You better be getting outta' here soon!",
 	"But it is dangerous to go alone, arm yourself by pressing [SHIFT] anytime during your escape (yes, even mid-fight, you cheeky bastard).",
-	"C'mon boy, give em' foes a good shmack. I left some rubbish around to aid in your travel, check the [RED BOXES]. Better safe than sorry!",
-	"Oh also, check for others like ye and I (not as civilized of course!). But alas, you're different, smart! Target their limbs and make'em squirm in broken tails and wings"
+	"C'mon boy, give em' foes a good shmack! I left some rubbish around to aid in your travel, check the [RED BOXES]. Better safe than sorry!",
+	"Oh also, check for others like ye and I (not as civilized of course!). But alas, you're different, smart! Target their limbs and make'em squirm in broken tails and wings. Capisci?"
 ]
 
 var entrando := false
@@ -73,9 +73,9 @@ func _pausar_y_abrir_dialogo() -> void:
 func _actualizar_pagina_tutorial() -> void:
 	$Dialogo.dialog_text = paginas_tutorial[pagina_actual]
 	if pagina_actual < paginas_tutorial.size() - 1:
-		$Dialogo.ok_button_text = "Siguiente"
+		$Dialogo.ok_button_text = "Next"
 	else:
-		$Dialogo.ok_button_text = "Entendido"
+		$Dialogo.ok_button_text = "Capito"
 
 func _al_pulsar_boton_principal() -> void:
 	if not en_tutorial:
