@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://c7trry61vrlrr"]
 
 [ext_resource type="Script" uid="uid://b2evhjnxbr08x" path="res://escenas/HUD/menu_shift.gd" id="1_shift"]
-[ext_resource type="Texture2D" uid="uid://be2rlfdc1wp6r" path="res://sprites/MENU EN INGLES/TORSOSmenu.png" id="2_f75j8"]
+[ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/TORSOSmenu.tres" id="2_f75j8"]
 [ext_resource type="Texture2D" uid="uid://dfls7yrfwe3sq" path="res://tests/mockupmenu.png" id="2_kn11p"]
-[ext_resource type="Texture2D" uid="uid://lpc3a6uy1alj" path="res://sprites/MENU EN INGLES/HEADSmenu.png" id="3_xc1ee"]
-[ext_resource type="Texture2D" uid="uid://b50s8goqr82xt" path="res://sprites/MENU EN INGLES/ARMSmenu.png" id="4_ddqe8"]
-[ext_resource type="Texture2D" uid="uid://0aij7utvqd8r" path="res://sprites/MENU EN INGLES/LEGSmenu.png" id="5_pwsoi"]
+[ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/HEADSmenu.tres" id="3_xc1ee"]
+[ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/ARMSmenu.tres" id="4_ddqe8"]
+[ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/LEGSmenu.tres" id="5_pwsoi"]
 [ext_resource type="PackedScene" uid="uid://cfa14xa7pq4wh" path="res://escenas/HUD/slot.tscn" id="5_slot"]
 [ext_resource type="PackedScene" path="res://escenas/HUD/fila_inventario.tscn" id="6_fila"]
 
@@ -26,7 +26,7 @@ border_color = Color(0.55, 0.68, 0.58, 0.8)
 process_mode = 3
 layer = 10
 script = ExtResource("1_shift")
-hojas_categoria = Array[Texture2D]([ExtResource("2_f75j8"), ExtResource("3_xc1ee"), ExtResource("4_ddqe8"), ExtResource("5_pwsoi")])
+hojas_categoria = Array[Texture2D]([ExtResource("3_xc1ee"), ExtResource("2_f75j8"), ExtResource("4_ddqe8"), ExtResource("5_pwsoi")])
 
 [node name="Pantalla" type="Control" parent="." unique_id=295175460]
 layout_mode = 3
@@ -297,8 +297,8 @@ theme_override_styles/tab_focus = SubResource("SinFondo")
 current_tab = 0
 tab_alignment = 1
 tab_count = 4
-tab_0/title = "Torsos"
-tab_1/title = "Cabezas"
+tab_0/title = "Heads"
+tab_1/title = "Torsos"
 tab_2/title = "Brazos"
 tab_3/title = "Piernas"
 

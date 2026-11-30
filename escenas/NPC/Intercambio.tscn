@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://lt1qmv0myuep" path="res://sprites/PERSONAJES/NPC1/torsohumano.png" id="14_udb5f"]
 [ext_resource type="Texture2D" uid="uid://q7dcjj0xuokl" path="res://sprites/PERSONAJES/NPC1/cabezarata.png" id="15_x406g"]
 [ext_resource type="Script" uid="uid://bvuy068c7mc5y" path="res://escenas/NPC/intercambio.gd" id="script_intercambio"]
-[ext_resource type="Texture2D" uid="uid://be2rlfdc1wp6r" path="res://sprites/MENU EN INGLES/TORSOSmenu.png" id="tema_1_uyybj"]
+[ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/TORSOSmenu.tres" id="tema_1_uyybj"]
 [ext_resource type="Texture2D" uid="uid://c8xkwjwbwv3rv" path="res://sprites/INTERFAZ-MENU/boton2 (1).png" id="tema_2_jiq1a"]
 [ext_resource type="FontFile" uid="uid://b74skot5133ph" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="tema_3_1mhkv"]
 
