@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b2a03lh1cgawo"]
 
 [ext_resource type="Script" uid="uid://wqfnxaiyrb7t" path="res://escenas/PantallaMuerte/pantallaMuerte.gd" id="1_fqr1t"]
+[ext_resource type="AudioStream" uid="uid://cfcxi8uissarg" path="res://Audio/Death.wav" id="2_nq5vn"]
 
 [node name="PantallaMuerte" type="CanvasLayer" unique_id=1577748592]
 script = ExtResource("1_fqr1t")
@@ -32,3 +33,7 @@ horizontal_alignment = 1
 [node name="BotonReiniciar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1127879058]
 layout_mode = 2
 text = "Restart level"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=631603744]
+stream = ExtResource("2_nq5vn")
+autoplay = true

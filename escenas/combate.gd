@@ -301,6 +301,12 @@ func _on_personaje_murio() -> void:
 	aviso_esquiva.hide()
 	combate_terminado = true   # bloquea cartas y fin de turno
 	contenedor.hide()
+	
+	# Detiene cualquier AudioStreamPlayer que esté sonando en la escena o autoloads
+	for reproductor in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
+		if reproductor.playing:
+			reproductor.stop()
+			
 	var pantalla := ESCENA_MUERTE.instantiate()
 	add_child(pantalla)
 	pantalla.reiniciarNivel.connect(EstadoPartida.reiniciarNivel)

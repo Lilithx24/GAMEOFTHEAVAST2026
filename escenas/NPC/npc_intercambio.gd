@@ -1,5 +1,6 @@
 extends Node3D
 
+@export var titulo_tutorial: String = "Subject 13: \"Scavenger\""
 @export_multiline var paginas_tutorial: Array[String] = [
 	"Ahoy, pal! You made a really good mess back there, eh? You better be getting outta' here soon!",
 	"But it is dangerous to go alone, arm yourself by pressing [SHIFT] anytime during your escape (yes, even mid-fight, you cheeky bastard).",
@@ -14,6 +15,7 @@ var menu: Node
 # Variables para controlar el tutorial
 var en_tutorial := false
 var pagina_actual := 0
+var titulo_original := ""
 var texto_espera_original := ""
 var boton_ok_texto_original := ""
 
@@ -23,7 +25,8 @@ func _ready() -> void:
 	$Dialogo.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	$Dialogo.get_label().custom_minimum_size = Vector2(480, 80)
 	
-	# Guardamos el texto original que pusiste en el Inspector ("Deal with the vermin...")
+	# Guardamos los valores originales configurados en el Inspector
+	titulo_original = $Dialogo.title
 	texto_espera_original = $Dialogo.dialog_text
 	boton_ok_texto_original = $Dialogo.ok_button_text
 	
@@ -44,15 +47,15 @@ func interactuar() -> void:
 	if not EstadoPartida.intercambio_npc.tutorial_visto and not paginas_tutorial.is_empty():
 		en_tutorial = true
 		pagina_actual = 0
-		#$Dialogo.close_on_escape = false # Evita que Escape cierre a medias el tutorial
-		_pausar_y_abrir_dialogo()
+		$Dialogo.title = titulo_tutorial
 		_actualizar_pagina_tutorial()
+		_pausar_y_abrir_dialogo()
 		return
 	
 	# 2. ¿No está disponible el intercambio? (Tu lógica original)
 	if not EstadoPartida.intercambio_npc.disponible(EstadoPartida):
 		en_tutorial = false
-		#$Dialogo.close_on_escape = true
+		$Dialogo.title = titulo_original
 		$Dialogo.dialog_text = texto_espera_original
 		$Dialogo.ok_button_text = boton_ok_texto_original
 		_pausar_y_abrir_dialogo()
@@ -83,7 +86,6 @@ func _al_pulsar_boton_principal() -> void:
 		
 	pagina_actual += 1
 	if pagina_actual < paginas_tutorial.size():
-		# Como AcceptDialog se oculta solo al pulsar OK, lo volvemos a mostrar con la siguiente página
 		_actualizar_pagina_tutorial()
 		$Dialogo.popup_centered(Vector2i(620, 200))
 	else:
@@ -100,18 +102,31 @@ func _al_pulsar_boton_principal() -> void:
 			interactuar()
 
 func _entrar() -> void:
-	var jugador = get_tree().current_scene.get_node("PisoCero/Jugador")
-	EstadoPartida.transform_jugador = jugador.global_transform
-	EstadoPartida.volver_de_intercambio = true
-	var error := get_tree().change_scene_to_file("res://escenas/NPC/Intercambio.tscn")
-	if error != OK:
-		EstadoPartida.volver_de_intercambio = false
+	var escena_intercambio := load("res://escenas/NPC/Intercambio.tscn") as PackedScene
+	if escena_intercambio == null:
 		entrando = false
-		push_error("No se pudo abrir el intercambio: " + error_string(error))
+		push_error("No se pudo cargar Intercambio.tscn")
+		return
+	
+	# Guardamos el árbol en una variable antes de desconectar el nodo actual
+	var tree := get_tree()
+	var nivel_actual := tree.current_scene
+	var instancia := escena_intercambio.instantiate()
+	
+	# Guardamos la referencia al nivel en memoria
+	instancia.set_meta("nivel_guardado", nivel_actual)
+	instancia.set_meta("npc_origen", self)
+	
+	# Sacamos el nivel del árbol SIN destruirlo
+	tree.root.remove_child(nivel_actual)
+	
+	# Metemos Intercambio como escena única activa usando la referencia guardada
+	tree.root.add_child(instancia)
+	tree.current_scene = instancia
 
 func _cerrar_dialogo() -> void:
 	if en_tutorial:
-		return # Si el jugador pulsa la "X" de la ventana, no despausamos hasta que acabe o puedes cancelar aquí
+		return
 	get_tree().paused = pausa_anterior
 	if is_instance_valid(menu):
 		menu.set_process_input(true)

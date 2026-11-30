@@ -16,6 +16,7 @@ var fuentes: Array[Dictionary] = []
 var botones: Array[Button] = []
 var ocupado := false
 var terminado := false
+var cargando_nivel := false
 
 @onready var lista: ItemList = %Inventario
 @onready var aceptar: Button = %Aceptar
@@ -24,8 +25,9 @@ var terminado := false
 @onready var estado_texto: Label = %Estado
 
 func _ready() -> void:
-	# El diseño, los tamaños y el tema se editan en Intercambio.tscn.
-	# Solo las ofertas y el inventario dependen de la partida.
+	# Precargamos el nivel en segundo plano mientras el jugador mira el menú
+	ResourceLoader.load_threaded_request(EstadoPartida.ESCENA_NIVEL)
+	
 	botones.assign([%Torso, %Brazo, %Cabeza, %Piernas])
 	var ofertas = EstadoPartida.intercambio_npc.preparar(EstadoPartida)
 	for i in botones.size():
@@ -102,9 +104,30 @@ func _aceptar() -> void:
 func _salir() -> void:
 	if ocupado:
 		return
+	
+	if has_meta("nivel_guardado"):
+		var nivel: Node = get_meta("nivel_guardado")
+		var npc: Node = get_meta("npc_origen")
+		
+		# Volvemos a meter el nivel ya cargado en memoria (0 ms)
+		if is_instance_valid(nivel):
+			get_tree().root.add_child(nivel)
+			get_tree().current_scene = nivel
+		
+		if is_instance_valid(npc):
+			npc.entrando = false
+		
+		queue_free()
+		return
+	
 	var error := get_tree().change_scene_to_file(EstadoPartida.ESCENA_NIVEL)
 	if error != OK:
 		resumen.text = mensaje_error_salida
+
+func _error_al_salir() -> void:
+	resumen.text = mensaje_error_salida
+	cargando_nivel = false
+	salir.disabled = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
