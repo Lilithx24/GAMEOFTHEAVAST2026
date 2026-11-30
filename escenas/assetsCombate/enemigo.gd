@@ -39,8 +39,12 @@ func configurar_apariencia(tipo: int) -> void:
 ##### Instanciar las partes #####
 func crearPartes(DataParte: DatosParte) -> ParteEnemigo:
 	var parte: ParteEnemigo = PARTE_ENEMIGO.instantiate()
-	parte.datos = DataParte
-	parte.vidaActual = DataParte.vidaMax
+	parte.datos = DataParte.duplicate()      # copia propia: vida y estados independientes
+	parte.datos.estados = []
+	parte.vidaActual = parte.datos.vidaMax
+	var marioneta := $Objetivo/Enemigo2 if tipo_enemigo == 1 else $Objetivo/Enemigo1
+	parte.sprite_origen = marioneta.get_node_or_null(DataParte.ruta_sprite) as Sprite2D
+	parte.parteDestruida.connect(parteDestruida)
 	add_child(parte)
 	return parte
 
@@ -94,30 +98,48 @@ func parte_brazo_aleatoria() -> ParteEnemigo:
 
 
 func ataque(objetivo: Personaje, dmg: int, efectos: Array[String]) -> void:
-	if "sanacion" in efectos:
-		for parte in partes:
-			parte.setVidaActual(parte.vidaActual + dmg)
-		actualizar_barra()
+	var probImpacto: int = (100 - objetivo.evasion)
+	var tiradaAtaque: int = randi() % 100
+	if tiradaAtaque < probImpacto || objetivo.estados.has("atrapado"):
+		if "sanacion" in efectos:
+			for parte in partes:
+				parte.setVidaActual(parte.vidaActual + dmg)
+			actualizar_barra()
+		else:
+			objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
+		if "multihit2" in efectos:
+			await get_tree().create_timer(0.1).timeout
+			if objetivo.vidaActual <= 0:
+				return
+			objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
+		if "multihit3" in efectos:
+			await get_tree().create_timer(0.1).timeout
+			if objetivo.vidaActual <= 0:
+				return
+			objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
+			await get_tree().create_timer(0.1).timeout
+			if objetivo.vidaActual <= 0:
+				return
+			objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
+		if "debil" in efectos:
+			objetivo.debilContador = objetivo.debilContador + 1
+		if "stun" in efectos:
+			objetivo.stun = objetivo.stun + 1
+		if "atrapar" in efectos:
+			if not objetivo.estados.has("atrapado"):
+				objetivo.estados.append("atrapado")
 	else:
-		objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
-	if "multihit2" in efectos:
-		await get_tree().create_timer(0.1).timeout
-		if objetivo.vidaActual <= 0:
-			return
-		objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
-	if "multihit3" in efectos:
-		await get_tree().create_timer(0.1).timeout
-		if objetivo.vidaActual <= 0:
-			return
-		objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
-		await get_tree().create_timer(0.1).timeout
-		if objetivo.vidaActual <= 0:
-			return
-		objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
-	if "debil" in efectos:
-		objetivo.debilContador = objetivo.debilContador + 1
-	if "stun" in efectos:
-		objetivo.stun = objetivo.stun + 1
-	if "atrapar" in efectos:
-		if not objetivo.estados.has("atrapado"):
-			objetivo.estados.append("atrapado")
+		objetivo._esquivo()
+
+
+func parteDestruida(datos: DatosParte) -> void:
+	if "piernas" in datos.tags:
+		for parte in partes:
+			parte.datos.evasion = 0
+	# Quitar la parte destruida del array
+	for i in range(partes.size() - 1, -1, -1):
+		if partes[i].datos == datos:
+			partes.remove_at(i)
+			break
+	actualizar_barra()
+	

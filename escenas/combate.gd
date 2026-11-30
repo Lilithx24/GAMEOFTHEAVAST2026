@@ -152,31 +152,34 @@ func _onSkillElegida(dmg: int, sta: int, efectos: Array[String]) -> void:
 	personaje.staminaActual -= sta
 	personaje.actualizar_barra()
 	actualizar_barraJ()
+	var probImpacto: int = (100 - parteEnemigaSeleccionada.datos.evasion)
+	var tiradaAtaque: int = randi() % 100
+	if tiradaAtaque < probImpacto || "atrapado" in parteEnemigaSeleccionada.datos.estados:
+		if "sanacion" not in efectos:
+			parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
+			enemigo_actual.actualizar_barra()
+		if "multihit2" in efectos:
+			await get_tree().create_timer(0.1).timeout
+			parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
+			enemigo_actual.actualizar_barra()
+		if "multihit3" in efectos:
+			await get_tree().create_timer(0.1).timeout
+			parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
+			enemigo_actual.actualizar_barra()
+			await get_tree().create_timer(0.1).timeout
+			parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
+			enemigo_actual.actualizar_barra()
+		if "debil" in efectos:
+			enemigo_actual.debilContador = enemigo_actual.debilContador + 1
+		if "stun" in efectos:
+			enemigo_actual.stun = enemigo_actual.stun + 1
+		if "atrapar" in efectos:
+			if not parteEnemigaSeleccionada.datos.estados.has("atrapado"):
+				parteEnemigaSeleccionada.datos.estados.append("atrapado")
 	if "sanacion" in efectos:
 		personaje.setVidaActual(personaje.vidaActual + dmg)
 		personaje.actualizar_barra()
 		actualizar_barraJ()
-	else:
-		parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
-		enemigo_actual.actualizar_barra()
-	if "multihit2" in efectos:
-		await get_tree().create_timer(0.1).timeout
-		parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
-		enemigo_actual.actualizar_barra()
-	if "multihit3" in efectos:
-		await get_tree().create_timer(0.1).timeout
-		parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
-		enemigo_actual.actualizar_barra()
-		await get_tree().create_timer(0.1).timeout
-		parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
-		enemigo_actual.actualizar_barra()
-	if "debil" in efectos:
-		enemigo_actual.debilContador = enemigo_actual.debilContador + 1
-	if "stun" in efectos:
-		enemigo_actual.stun = enemigo_actual.stun + 1
-	if "atrapar" in efectos:
-		if not parteEnemigaSeleccionada.datos.estados.has("atrapado"):
-			parteEnemigaSeleccionada.datos.estados.append("atrapado")
 	if "proteccion1" in efectos:
 		personaje.proteccionTemp = 10
 		aplicarEstadísticas()

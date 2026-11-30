@@ -9,3 +9,5 @@ extends Resource
 @export var evasion: int = 0
 @export var proteccion: float = 0.0
 @export var dmg: int = 10
+###
+@export var ruta_sprite: NodePath 

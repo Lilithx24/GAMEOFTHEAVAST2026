@@ -2,9 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dlqcynukqn2m2" path="res://escenas/Enemigos/ficha_enemigo.gd" id="1"]
 [ext_resource type="Script" uid="uid://kt7vd375fdjt" path="res://escenas/assetsCombate/assetsEnemigo/datos_parte.gd" id="1_4dgpe"]
-[ext_resource type="Resource" uid="uid://46n07fwuu0ee" path="res://Recursos/enemigos/datosParteEnemigo/ePataPollo.tres" id="2_xsfne"]
+[ext_resource type="Resource" uid="uid://46n07fwuu0ee" path="res://Recursos/enemigos/datosParteEnemigo/enemigo2Partes/eBrazoMantis.tres" id="2_ku1x1"]
+[ext_resource type="Resource" uid="uid://bcip80nlko7yo" path="res://Recursos/enemigos/datosParteEnemigo/enemigo2Partes/eAla.tres" id="3_2hfh6"]
+[ext_resource type="Resource" uid="uid://cfuccj3s6ul54" path="res://Recursos/enemigos/datosParteEnemigo/enemigo2Partes/eCuerpoHumano.tres" id="4_p2ayu"]
+[ext_resource type="Resource" uid="uid://ca77kfrt6165c" path="res://Recursos/enemigos/datosParteEnemigo/enemigo2Partes/ePataPollo.tres" id="5_cccyx"]
+[ext_resource type="Resource" uid="uid://ddox30vo5lpla" path="res://Recursos/enemigos/datosParteEnemigo/enemigo2Partes/eCabeza.tres" id="6_vccs0"]
 
 [resource]
 script = ExtResource("1")
 nombre = "Enemy 2"
-partes = Array[ExtResource("1_4dgpe")]([ExtResource("2_xsfne")])
+partes = Array[ExtResource("1_4dgpe")]([ExtResource("2_ku1x1"), ExtResource("3_2hfh6"), ExtResource("4_p2ayu"), ExtResource("5_cccyx"), ExtResource("6_vccs0")])
