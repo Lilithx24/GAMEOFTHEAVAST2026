@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_script")
 vidaMax = 150
-nombre = "Torso furry"
+nombre = "Furry Torso"
 textura = ExtResource("2_textura")
 tags = Array[String](["torso"])

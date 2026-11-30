@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_gg3wv")
 proteccion = 20
-nombre = "Piernas de caracol"
+nombre = "Snail Legs"
 textura = ExtResource("2_textura")
 tags = Array[String](["piernas"])

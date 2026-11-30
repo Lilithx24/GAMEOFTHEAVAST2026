@@ -8,6 +8,6 @@ script = ExtResource("1_script")
 slotsBrazos = 4
 proteccion = 20
 evasion = 20
-nombre = "Torso bobina"
+nombre = "Coil Torso"
 textura = ExtResource("2_textura")
 tags = Array[String](["torso"])

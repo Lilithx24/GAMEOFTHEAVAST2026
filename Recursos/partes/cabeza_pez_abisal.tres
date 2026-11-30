@@ -7,6 +7,6 @@
 script = ExtResource("1_script")
 evasion = 10
 modDmg = 5
-nombre = "Cabeza de pez abisal"
+nombre = "Abyssal fish Head"
 textura = ExtResource("2_textura")
 tags = Array[String](["cabeza"])

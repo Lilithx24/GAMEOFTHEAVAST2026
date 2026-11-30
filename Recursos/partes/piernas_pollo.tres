@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_o4ujw")
 evasion = 20
-nombre = "Piernas de pollo"
+nombre = "Rooster Legs"
 textura = ExtResource("2_textura")
 tags = Array[String](["piernas"])
