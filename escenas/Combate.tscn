@@ -51,15 +51,6 @@ z_index = 10
 layout_mode = 3
 anchors_preset = 0
 
-[node name="ManoCartas" type="Control" parent="PanelJugador" unique_id=397448944]
-anchors_preset = 0
-offset_left = 296.0
-offset_top = 310.0
-offset_right = 1134.0
-offset_bottom = 600.0
-mouse_filter = 2
-script = ExtResource("mano")
-
 [node name="CanvasLayer" type="CanvasLayer" parent="PanelJugador" unique_id=538994018]
 
 [node name="Interfaz" type="TextureRect" parent="PanelJugador/CanvasLayer" unique_id=795582029]
@@ -123,6 +114,7 @@ texture = ExtResource("8_cktp4")
 expand_mode = 1
 
 [node name="Armadura" type="Label" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=2009097024]
+z_index = 1
 layout_mode = 0
 offset_left = 153.0
 offset_top = 462.0
@@ -130,6 +122,7 @@ offset_right = 222.0
 offset_bottom = 501.0
 
 [node name="Evasion" type="Label" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=2007310290]
+z_index = 1
 layout_mode = 0
 offset_left = 156.0
 offset_top = 570.0
@@ -137,6 +130,7 @@ offset_right = 212.0
 offset_bottom = 591.0
 
 [node name="Daño extra" type="Label" parent="PanelJugador/CanvasLayer/Interfaz" unique_id=1594390036]
+z_index = 1
 layout_mode = 0
 offset_left = 157.0
 offset_top = 519.0
@@ -186,6 +180,20 @@ vertical_alignment = 1
 [node name="Temporizador" type="Timer" parent="PanelJugador/CanvasLayer/AvisoEsquiva" unique_id=687382630]
 wait_time = 0.85
 one_shot = true
+
+[node name="CapaCartas" type="CanvasLayer" parent="PanelJugador" unique_id=1171977994]
+layer = 2
+
+[node name="ManoCartas" type="Control" parent="PanelJugador/CapaCartas" unique_id=397448944]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+offset_left = 296.0
+offset_top = 310.0
+offset_right = 1134.0
+offset_bottom = 600.0
+mouse_filter = 2
+script = ExtResource("mano")
 
 [node name="MenuShift" parent="." unique_id=1139798836 instance=ExtResource("2_t3t54")]
 visible = false

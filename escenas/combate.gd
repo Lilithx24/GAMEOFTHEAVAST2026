@@ -15,7 +15,7 @@ var resolviendo_carta := false
 var partes_usadas: Dictionary = {}
 var skillSolicitada: bool = false
 @onready var barra_vida: ProgressBar = $PanelJugador/CanvasLayer/Interfaz/ProgressBarJ
-@onready var contenedor = $PanelJugador/ManoCartas
+@onready var contenedor = $PanelJugador/CapaCartas/ManoCartas
 @onready var aviso_turno: Control = $PanelJugador/CanvasLayer/AvisoTurno
 @onready var vida_texto: Label = $PanelJugador/CanvasLayer/Interfaz/VidaTexto
 @onready var contador_stamina: Control = $PanelJugador/CanvasLayer/Interfaz/ContadorStamina
@@ -25,7 +25,7 @@ var skillSolicitada: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	contenedor = $PanelJugador/ManoCartas
+	contenedor = $PanelJugador/CapaCartas/ManoCartas
 	enemigo_actual.configurar_apariencia(EstadoPartida.tipo_enemigo_actual)
 	for parte in enemigo_actual.partes:
 		parte.carta_soltada.connect(_on_carta_soltada)
@@ -57,12 +57,12 @@ func aplicarEstadísticas() -> void:
 	personaje.evasion =  stat(cabeza, "evasion") + stat(piernas, "evasion") + stat(torso, "evasion")
 	personaje.proteccion = stat(cabeza, "proteccion") + stat(piernas, "proteccion") + stat(torso, "proteccion")
 	personaje.modDmg = stat(cabeza, "modDmg") + stat(piernas, "modDmg")
-	
+	actualizarTextoStats()
 
 func actualizarTextoStats() -> void:
 	label_armadura.text = "%d" % [personaje.proteccion]
 	label_evasion.text = "%d" % [personaje.evasion]
-	label_dano.text = "%d" % [personaje.evasion]
+	label_dano.text = "%d" % [personaje.modDmg]
 
 
 # Solo cuando cambia el equipo (y al empezar el combate)
