@@ -1,16 +1,16 @@
-[gd_resource type="Resource" script_class="BrazoInventario" format=3]
+[gd_resource type="Resource" script_class="BrazoInventario" format=3 uid="uid://dh42t5t8slqm8"]
 
-[ext_resource type="Script" path="res://escenas/HUD/brazoInventario.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://sprites/PARTES/BRAZOS/brazoexcavadora.png" id="2_textura"]
+[ext_resource type="Script" uid="uid://nlhacceod46a" path="res://escenas/HUD/brazoInventario.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cvx5psaxfmj5e" path="res://sprites/PARTES/BRAZOS/brazoexcavadora.png" id="2_textura"]
 
 [resource]
 script = ExtResource("1_script")
 nombreSkill = "Excavator Arm"
-dmgSkill = 10
-staSkill = 1
-usosTotales = 20
-efectos = Array[String]([])
+dmgSkill = 20
+staSkill = 2
+usosTotales = 4
+efectos = Array[String](["proteccion1"])
 nombre = "Excavator Arm"
-descripcion_habilidad = "Deals 10 damage"
+descripcion_habilidad = "Deals 20 damage and grants 10 damage this turn"
 textura = ExtResource("2_textura")
 tags = Array[String](["brazo"])

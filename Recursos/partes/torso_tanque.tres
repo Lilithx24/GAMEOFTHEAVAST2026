@@ -9,5 +9,8 @@ slotsBrazos = 1
 vidaMax = 200
 proteccion = 30
 nombre = "Tank Torso"
+descripcion_habilidad = "1 arms slots
+200 hp
+30 armor"
 textura = ExtResource("2_textura")
 tags = Array[String](["torso"])

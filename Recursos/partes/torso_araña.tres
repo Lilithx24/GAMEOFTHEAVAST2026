@@ -10,6 +10,10 @@ vidaMax = 80
 proteccion = 5
 evasion = 5
 nombre = "Spider Torso"
+descripcion_habilidad = "6 arms slots
+80 hp
+5 armor
+5 evasion"
 textura = ExtResource("2_xqwpy")
 tags = Array[String](["torso"])
 metadata/_custom_type_script = "uid://c60h3mu0i3n6p"

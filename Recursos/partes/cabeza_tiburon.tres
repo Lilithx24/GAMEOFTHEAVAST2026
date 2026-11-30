@@ -8,5 +8,6 @@ script = ExtResource("1_script")
 modDmg = 5
 stamina = 1
 nombre = "Shark Head"
+descripcion_habilidad = "Grants 5 damage and 1 stamina"
 textura = ExtResource("2_textura")
 tags = Array[String](["cabeza"])

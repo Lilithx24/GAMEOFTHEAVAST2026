@@ -11,6 +11,7 @@ staSkill = 1
 usosTotales = 10
 efectos = Array[String](["atrapar"])
 nombre = "Crab Arm"
+descripcion_habilidad = "Deals 15 damage"
 textura = ExtResource("2_m2w65")
 tags = Array[String](["brazo"])
 metadata/_custom_type_script = "uid://b1ux771lmrk8s"

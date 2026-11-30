@@ -1,13 +1,13 @@
-[gd_resource type="Resource" script_class="CabezaInventario" format=3]
+[gd_resource type="Resource" script_class="CabezaInventario" format=3 uid="uid://deebdoae5ggrv"]
 
-[ext_resource type="Script" path="res://escenas/HUD/cabezaInventario.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://sprites/PARTES/CABEZAS/cabezaantilope.png" id="2_textura"]
+[ext_resource type="Script" uid="uid://2lctbb4nv7lk" path="res://escenas/HUD/cabezaInventario.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cfo84ae8ni650" path="res://sprites/PARTES/CABEZAS/cabezaantilope.png" id="2_textura"]
 
 [resource]
 script = ExtResource("1_script")
-evasion = 10
+modDmgTemp = 2.0
 stamina = 1
 nombre = "Antelope Head"
-descripcion_habilidad = "Grants 10 evasion and 1 stamina"
+descripcion_habilidad = "Grants 1 stamina and 100% more damage to your first card each turn"
 textura = ExtResource("2_textura")
 tags = Array[String](["cabeza"])

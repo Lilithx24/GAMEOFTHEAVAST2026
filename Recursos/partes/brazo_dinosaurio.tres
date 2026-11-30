@@ -1,16 +1,15 @@
-[gd_resource type="Resource" script_class="BrazoInventario" format=3]
+[gd_resource type="Resource" script_class="BrazoInventario" format=3 uid="uid://dkm8146i1wvc5"]
 
-[ext_resource type="Script" path="res://escenas/HUD/brazoInventario.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://sprites/PARTES/BRAZOS/brazodino.png" id="2_textura"]
+[ext_resource type="Script" uid="uid://nlhacceod46a" path="res://escenas/HUD/brazoInventario.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://c6yci72mu26ny" path="res://sprites/PARTES/BRAZOS/brazodino.png" id="2_textura"]
 
 [resource]
 script = ExtResource("1_script")
 nombreSkill = "Dinosaur Arm"
-dmgSkill = 10
-staSkill = 1
-usosTotales = 20
-efectos = Array[String]([])
+dmgSkill = 45
+staSkill = 3
+usosTotales = 4
 nombre = "Dinosaur Arm"
-descripcion_habilidad = "Deals 10 damage"
+descripcion_habilidad = "Deals 45 damage "
 textura = ExtResource("2_textura")
 tags = Array[String](["brazo"])

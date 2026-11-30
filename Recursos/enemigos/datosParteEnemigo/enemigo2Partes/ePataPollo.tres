@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DatosParte" format=3 uid="uid://ca77kfrt6165c"]
+
+[ext_resource type="Script" uid="uid://kt7vd375fdjt" path="res://escenas/assetsCombate/assetsEnemigo/datos_parte.gd" id="1_e06sa"]
+
+[resource]
+script = ExtResource("1_e06sa")
+vidaMax = 5
+vital = false
+tags = Array[String](["brazo"])
+dmg = 20
+ruta_sprite = NodePath("Cadera/Torso/Cabeza/Sprite")
+metadata/_custom_type_script = "uid://kt7vd375fdjt"

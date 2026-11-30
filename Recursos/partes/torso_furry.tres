@@ -6,6 +6,10 @@
 [resource]
 script = ExtResource("1_script")
 vidaMax = 150
+evasion = 10
 nombre = "Furry Torso"
+descripcion_habilidad = "2 arms slots
+150 hp
+10 evasion"
 textura = ExtResource("2_textura")
 tags = Array[String](["torso"])

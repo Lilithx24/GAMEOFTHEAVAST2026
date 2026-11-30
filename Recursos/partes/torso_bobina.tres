@@ -9,5 +9,9 @@ slotsBrazos = 4
 proteccion = 20
 evasion = 20
 nombre = "Coil Torso"
+descripcion_habilidad = "4 arms slots
+50 hp
+20 armor
+20 evasion"
 textura = ExtResource("2_textura")
 tags = Array[String](["torso"])

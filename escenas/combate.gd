@@ -54,8 +54,8 @@ func aplicarEstadísticas() -> void:
 
 	###### aplicar los bufos a las estadísticas de los items ######
 	personaje.stamina = personaje.staminaBase + stat(cabeza, "stamina") + stat(piernas, "stamina")
-	personaje.evasion =  stat(cabeza, "evasion") + stat(piernas, "evasion") + stat(torso, "evasion")
-	personaje.proteccion = stat(cabeza, "proteccion") + stat(piernas, "proteccion") + stat(torso, "proteccion")
+	personaje.evasion =  stat(cabeza, "evasion") + stat(piernas, "evasion") + stat(torso, "evasion") + personaje.evasionTemp
+	personaje.proteccion = stat(cabeza, "proteccion") + stat(piernas, "proteccion") + stat(torso, "proteccion") + personaje.proteccionTemp
 	personaje.modDmg = stat(cabeza, "modDmg") + stat(piernas, "modDmg")
 	actualizarTextoStats()
 
@@ -93,6 +93,11 @@ func crearPersonaje(vida: int,partes: Array[PartePersonaje]) -> Personaje:
 	personaje.vidaActual = personaje.vidaMax
 	personaje.actualizar_barra()
 	personaje.partes = partes
+	var cabeza: ParteInventario = EstadoPartida.equipo["cabeza"]
+	if cabeza != null:
+		personaje.modDmgTemp = stat(cabeza, "modDmgTemp")
+	else :
+		personaje.modDmgTemp = 1.0
 	return personaje
 
 
@@ -147,31 +152,41 @@ func _onSkillElegida(dmg: int, sta: int, efectos: Array[String]) -> void:
 	personaje.staminaActual -= sta
 	personaje.actualizar_barra()
 	actualizar_barraJ()
+	var probImpacto: int = (100 - parteEnemigaSeleccionada.datos.evasion)
+	var tiradaAtaque: int = randi() % 100
+	if tiradaAtaque < probImpacto || "atrapado" in parteEnemigaSeleccionada.datos.estados:
+		if "sanacion" not in efectos:
+			parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
+			enemigo_actual.actualizar_barra()
+		if "multihit2" in efectos:
+			await get_tree().create_timer(0.1).timeout
+			parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
+			enemigo_actual.actualizar_barra()
+		if "multihit3" in efectos:
+			await get_tree().create_timer(0.1).timeout
+			parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
+			enemigo_actual.actualizar_barra()
+			await get_tree().create_timer(0.1).timeout
+			parteEnemigaSeleccionada.sufrirDmg((dmg*personaje.modDmgTemp)*(1 - 0.25 * personaje.debilEstado))
+			enemigo_actual.actualizar_barra()
+		if "debil" in efectos:
+			enemigo_actual.debilContador = enemigo_actual.debilContador + 1
+		if "stun" in efectos:
+			enemigo_actual.stun = enemigo_actual.stun + 1
+		if "atrapar" in efectos:
+			if not parteEnemigaSeleccionada.datos.estados.has("atrapado"):
+				parteEnemigaSeleccionada.datos.estados.append("atrapado")
 	if "sanacion" in efectos:
 		personaje.setVidaActual(personaje.vidaActual + dmg)
 		personaje.actualizar_barra()
 		actualizar_barraJ()
-	else:
-		parteEnemigaSeleccionada.sufrirDmg(dmg*(1 - 0.25 * personaje.debilEstado))
-		enemigo_actual.actualizar_barra()
-	if "multihit2" in efectos:
-		await get_tree().create_timer(0.1).timeout
-		parteEnemigaSeleccionada.sufrirDmg(dmg*(1 - 0.25 * personaje.debilEstado))
-		enemigo_actual.actualizar_barra()
-	if "multihit3" in efectos:
-		await get_tree().create_timer(0.1).timeout
-		parteEnemigaSeleccionada.sufrirDmg(dmg*(1 - 0.25 * personaje.debilEstado))
-		enemigo_actual.actualizar_barra()
-		await get_tree().create_timer(0.1).timeout
-		parteEnemigaSeleccionada.sufrirDmg(dmg*(1 - 0.25 * personaje.debilEstado))
-		enemigo_actual.actualizar_barra()
-	if "debil" in efectos:
-		enemigo_actual.debilContador = enemigo_actual.debilContador + 1
-	if "stun" in efectos:
-		enemigo_actual.stun = enemigo_actual.stun + 1
-	if "atrapar" in efectos:
-		if not parteEnemigaSeleccionada.datos.estados.has("atrapado"):
-			parteEnemigaSeleccionada.datos.estados.append("atrapado")
+	if "proteccion1" in efectos:
+		personaje.proteccionTemp = 10
+		aplicarEstadísticas()
+	if "evasion1" in efectos:
+		personaje.evasionTemp = 10
+		aplicarEstadísticas()
+	personaje.modDmgTemp = 1.0
 	if parteEnemigaSeleccionada.vidaActual == 0 \
 			and parteEnemigaSeleccionada.datos.vital:
 		ganarCombate()
@@ -217,6 +232,13 @@ func terminarTurno() -> void:
 
 	personaje.staminaActual = personaje.stamina - personaje.stun #recargamos la estamina quitandole estamina al personaje por cada contador de stun
 	personaje.stun = 0 #reseteamos el contador de stuns del personaje
+	personaje.proteccionTemp = 0.0
+	personaje.evasionTemp = 0
+	var cabeza: ParteInventario = EstadoPartida.equipo["cabeza"]
+	if cabeza != null:
+		personaje.modDmgTemp = stat(cabeza, "modDmgTemp")
+	else :
+		personaje.modDmgTemp = 1.0
 	if personaje.debilContador > 0: #actualizamos los turnos de débil
 		personaje.debilEstado = 1
 		personaje.debilContador = personaje.debilContador - 1

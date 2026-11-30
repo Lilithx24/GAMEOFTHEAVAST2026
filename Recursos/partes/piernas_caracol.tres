@@ -7,5 +7,6 @@
 script = ExtResource("1_gg3wv")
 proteccion = 20
 nombre = "Snail Legs"
+descripcion_habilidad = "Grants 20 armor"
 textura = ExtResource("2_textura")
 tags = Array[String](["piernas"])
