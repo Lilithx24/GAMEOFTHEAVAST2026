@@ -5,6 +5,7 @@ const ESCENA_SKILL := preload("res://escenas/assetsCombate/skill.tscn")
 const ESCENA_PERSONAJE := preload("res://escenas/assetsCombate/personaje.tscn")
 const ESCENA_PARTE_PERSONAJE := preload("res://escenas/assetsCombate/assetsPersonaje/partePersonaje.tscn")
 const ESCENA_MUERTE := preload("res://escenas/PantallaMuerte/pantallaMuerte.tscn")
+const ESCENA_PLANTA_CERO := preload("res://escenas/Exploración/Pisos/PlantaCero.tscn")
 
 var parteEnemigaSeleccionada: ParteEnemigo
 @onready var enemigo_actual: Enemigo = $Enemigo
@@ -284,9 +285,7 @@ func ganarCombate() -> void:
 		EstadoPartida.enemigos_derrotados[EstadoPartida.enemigo_actual_id] = true
 	EstadoPartida.enemigo_actual_id = ""
 	EstadoPartida.volver_de_combate = true
-	get_tree().change_scene_to_file(
-		"res://escenas/Exploración/Pisos/PlantaCero.tscn"
-	)
+	FundidoNegro.cambiar_escena(ESCENA_PLANTA_CERO)
 
 func _on_personaje_murio() -> void:
 	if combate_terminado:
@@ -294,6 +293,7 @@ func _on_personaje_murio() -> void:
 	aviso_turno.hide()
 	aviso_esquiva.hide()
 	combate_terminado = true   # bloquea cartas y fin de turno
+	contenedor.hide()
 	var pantalla := ESCENA_MUERTE.instantiate()
 	add_child(pantalla)
 	pantalla.reiniciarNivel.connect(EstadoPartida.reiniciarNivel)
