@@ -12,6 +12,9 @@ var stamina: int = 2
 var evasion: int = 0
 var proteccion: float = 0.0
 var modDmg: int = 0
+var evasionTemp: int = 0
+var proteccionTemp: float = 0.0
+var modDmgTemp: float = 1.0
 
 var vidaActual: int
 var partes: Array[PartePersonaje]

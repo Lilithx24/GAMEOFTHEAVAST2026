@@ -1,16 +1,15 @@
-[gd_resource type="Resource" script_class="BrazoInventario" format=3]
+[gd_resource type="Resource" script_class="BrazoInventario" format=3 uid="uid://bqie8q4aqtp0r"]
 
-[ext_resource type="Script" path="res://escenas/HUD/brazoInventario.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://sprites/PARTES/BRAZOS/brazoala.png" id="2_textura"]
+[ext_resource type="Script" uid="uid://nlhacceod46a" path="res://escenas/HUD/brazoInventario.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://1r04haqfdhg8" path="res://sprites/PARTES/BRAZOS/brazoala.png" id="2_textura"]
 
 [resource]
 script = ExtResource("1_script")
 nombreSkill = "Wing Arm"
-dmgSkill = 10
 staSkill = 1
-usosTotales = 20
-efectos = Array[String]([])
+usosTotales = 10
+efectos = Array[String](["evasion1"])
 nombre = "Wing Arm"
-descripcion_habilidad = "Deals 10 damage"
+descripcion_habilidad = "Gains 10 evasion this turn"
 textura = ExtResource("2_textura")
 tags = Array[String](["brazo"])

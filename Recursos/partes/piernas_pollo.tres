@@ -7,5 +7,6 @@
 script = ExtResource("1_o4ujw")
 evasion = 20
 nombre = "Rooster Legs"
+descripcion_habilidad = "Grants 20 evasion"
 textura = ExtResource("2_textura")
 tags = Array[String](["piernas"])

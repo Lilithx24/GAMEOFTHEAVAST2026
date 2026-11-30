@@ -9,5 +9,6 @@ script = ExtResource("1_script")
 stamina = 2
 vision_material = ExtResource("3_vision")
 nombre = "Fly Head"
+descripcion_habilidad = "Grants 2 stamina"
 textura = ExtResource("2_textura")
 tags = Array[String](["cabeza"])
