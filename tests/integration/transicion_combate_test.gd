@@ -95,9 +95,10 @@ func probar() -> void:
 	current_scene.ganarCombate()
 	await scene_changed
 	await process_frame
-	verificar(estado.enemigos_derrotados.size() == 2 and get_nodes_in_group("enemigos_exploracion").is_empty(), "Ambos enemigos permanecen derrotados")
+	verificar(estado.enemigos_derrotados.size() == 2 and not current_scene.has_node("PisoCero/EnemigoExploracion") and not current_scene.has_node("PisoCero/EnemigoExploracion2"), "Ambos enemigos permanecen derrotados")
+	verificar(get_nodes_in_group("enemigos_exploracion").size() == 3, "Los tres encuentros nuevos permanecen disponibles")
 	estado.reiniciarNivel()
 	await scene_changed
-	verificar(estado.enemigos_derrotados.is_empty() and get_nodes_in_group("enemigos_exploracion").size() == 2, "Reiniciar el nivel restaura ambos enemigos")
+	verificar(estado.enemigos_derrotados.is_empty() and get_nodes_in_group("enemigos_exploracion").size() == 5, "Reiniciar el nivel restaura los cinco enemigos")
 	print("RESULTADO: ", fallos, " fallos")
 	quit(fallos)

@@ -2,10 +2,13 @@ class_name Enemigo
 extends Node2D
 @onready var barra_vida: ProgressBar = $ProgressBar
 var partes: Array[ParteEnemigo]
-@export_enum("Enemigo 1", "Enemigo 2") var tipo_enemigo: int = 0
+@export_enum("Enemigo 1", "Enemigo 2", "Enemigo 3", "Enemigo 4", "Boss") var tipo_enemigo: int = 0
 @export_group("Fichas de enemigos")
 @export var ficha_enemigo_1: FichaEnemigo
 @export var ficha_enemigo_2: FichaEnemigo
+@export var ficha_enemigo_3: FichaEnemigo
+@export var ficha_enemigo_4: FichaEnemigo
+@export var ficha_boss: FichaEnemigo
 @export_group("Estados de combate")
 @export var stun: int = 0
 @export var debilContador: int = 0
@@ -25,10 +28,12 @@ func configurar_apariencia(tipo: int) -> void:
 			p.queue_free()
 	partes.clear()
 	
-	tipo_enemigo = tipo
-	$Objetivo/Enemigo1.visible = tipo == 0
-	$Objetivo/Enemigo2.visible = tipo == 1
-	var ficha := ficha_enemigo_2 if tipo == 1 else ficha_enemigo_1
+	tipo_enemigo = clampi(tipo, 0, 4)
+	var marionetas := _marionetas()
+	for i in marionetas.size():
+		marionetas[i].visible = i == tipo_enemigo
+	var fichas: Array[FichaEnemigo] = [ficha_enemigo_1, ficha_enemigo_2, ficha_enemigo_3, ficha_enemigo_4, ficha_boss]
+	var ficha := fichas[tipo_enemigo]
 	if ficha != null:
 #		$Objetivo.vidaMax = ficha.vida_maxima
 #		$Objetivo.vidaActual = ficha.vida_maxima
@@ -42,7 +47,7 @@ func crearPartes(DataParte: DatosParte) -> ParteEnemigo:
 	parte.datos = DataParte.duplicate()      # copia propia: vida y estados independientes
 	parte.datos.estados = []
 	parte.vidaActual = parte.datos.vidaMax
-	var marioneta := $Objetivo/Enemigo2 if tipo_enemigo == 1 else $Objetivo/Enemigo1
+	var marioneta: Node2D = _marionetas()[tipo_enemigo]
 	parte.sprite_origen = marioneta.get_node_or_null(DataParte.ruta_sprite) as Sprite2D
 	parte.parteDestruida.connect(parteDestruida)
 	add_child(parte)
@@ -72,9 +77,9 @@ func turno(objetivo: Personaje) -> void:
 		var brazo_elegido := parte_brazo_aleatoria()
 		if brazo_elegido == null:
 			return
-		var marioneta := $Objetivo/Enemigo2 if tipo_enemigo == 1 else $Objetivo/Enemigo1
+		var marioneta: Node2D = _marionetas()[tipo_enemigo]
 		var animacion: AnimationPlayer = marioneta.get_node("AnimationPlayer")
-		# La animación ya existe en las escenas de ambos enemigos.
+		# Todos los enemigos comparten las animaciones asalto y RESET.
 		animacion.play("asalto", -1, 2.0)
 		await get_tree().create_timer(0.12).timeout
 		await ataque(objetivo, brazo_elegido.datos.dmg, brazo_elegido.datos.efectos)
@@ -87,6 +92,10 @@ func turno(objetivo: Personaje) -> void:
 		stun = stun - 1 
 		
 ###### funciones auxiliares a turno ######
+func _marionetas() -> Array[Node2D]:
+	return [$Objetivo/Enemigo1, $Objetivo/Enemigo2, $Objetivo/Enemigo3, $Objetivo/Enemigo4, $Objetivo/Boss]
+
+
 func parte_brazo_aleatoria() -> ParteEnemigo:
 	var brazos: Array[ParteEnemigo] = []
 	for parte in partes:

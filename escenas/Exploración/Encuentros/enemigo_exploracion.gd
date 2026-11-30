@@ -1,7 +1,7 @@
 extends Area3D
 
 @export var id_enemigo: String = ""
-@export_enum("Enemigo 1", "Enemigo 2") var tipo_enemigo: int = 0
+@export_enum("Enemigo 1", "Enemigo 2", "Enemigo 3", "Enemigo 4", "Boss") var tipo_enemigo: int = 0
 @export_range(0.1, 2.0, 0.05) var duracion_embestida: float = 0.45
 @export_range(0.3, 3.0, 0.05) var distancia_final: float = 1.2
 @export_range(0.0, 0.5, 0.01) var altura_salto: float = 0.15

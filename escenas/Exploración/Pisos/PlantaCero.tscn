@@ -39,6 +39,10 @@
 [ext_resource type="PackedScene" path="res://escenas/NPC/NPCIntercambio.tscn" id="npc_intercambio"]
 [ext_resource type="PackedScene" path="res://escenas/Exploración/vision_cabeza.tscn" id="vision_cabeza"]
 
+[ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/EnemigoExploracion3.tscn" id="EnemigoExploracion3"]
+[ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/EnemigoExploracion4.tscn" id="EnemigoExploracion4"]
+[ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/BossExploracion.tscn" id="BossExploracion"]
+
 [sub_resource type="Environment" id="Environment_Oscuridad"]
 background_mode = 1
 ambient_light_source = 1
@@ -2379,3 +2383,18 @@ theme_override_styles/grabber_area_highlight = ExtResource("38_6jr1b")
 
 [editable path="PisoCero/Tuberias"]
 [editable path="PisoCero/MobiliarioMayor"]
+
+[node name="EnemigoExploracion3" parent="PisoCero" instance=ExtResource("EnemigoExploracion3")]
+editor_description = "Posición provisional en la sala principal; recolocar libremente."
+position = Vector3(-10, 0, 3)
+id_enemigo = "planta_cero_enemigo_3"
+
+[node name="EnemigoExploracion4" parent="PisoCero" instance=ExtResource("EnemigoExploracion4")]
+editor_description = "Posición provisional en la sala principal; recolocar libremente."
+position = Vector3(-5, 0, 3)
+id_enemigo = "planta_cero_enemigo_4"
+
+[node name="BossExploracion" parent="PisoCero" instance=ExtResource("BossExploracion")]
+editor_description = "Posición provisional en la sala principal; recolocar libremente."
+position = Vector3(0, 0, 3)
+id_enemigo = "planta_cero_boss"

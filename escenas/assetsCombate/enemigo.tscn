@@ -7,6 +7,13 @@
 [ext_resource type="Resource" uid="uid://b66nd0lbot64b" path="res://Recursos/enemigos/enemigo_1.tres" id="5_ficha"]
 [ext_resource type="Resource" uid="uid://cxsqagla44k6r" path="res://Recursos/enemigos/enemigo_2.tres" id="6_ficha"]
 
+[ext_resource type="PackedScene" path="res://escenas/Enemigos/Enemigo3.tscn" id="Enemigo3"]
+[ext_resource type="Resource" path="res://Recursos/enemigos/enemigo_3.tres" id="enemigo_3"]
+[ext_resource type="PackedScene" path="res://escenas/Enemigos/Enemigo4.tscn" id="Enemigo4"]
+[ext_resource type="Resource" path="res://Recursos/enemigos/enemigo_4.tres" id="enemigo_4"]
+[ext_resource type="PackedScene" path="res://escenas/Enemigos/Boss.tscn" id="Boss"]
+[ext_resource type="Resource" path="res://Recursos/enemigos/boss.tres" id="boss"]
+
 [sub_resource type="StyleBoxFlat" id="VidaFondo"]
 bg_color = Color(0.12, 0.025, 0.025, 0.95)
 border_width_left = 1
@@ -30,6 +37,9 @@ corner_radius_bottom_left = 3
 script = ExtResource("1_sms58")
 ficha_enemigo_1 = ExtResource("5_ficha")
 ficha_enemigo_2 = ExtResource("6_ficha")
+ficha_enemigo_3 = ExtResource("enemigo_3")
+ficha_enemigo_4 = ExtResource("enemigo_4")
+ficha_boss = ExtResource("boss")
 
 [node name="ProgressBar" type="ProgressBar" parent="." unique_id=592474888]
 offset_left = -55.0
@@ -52,3 +62,18 @@ scale = Vector2(0.25, 0.25)
 visible = false
 position = Vector2(170, 310)
 scale = Vector2(0.36, 0.36)
+
+[node name="Enemigo3" parent="Objetivo" instance=ExtResource("Enemigo3")]
+visible = false
+position = Vector2(170, 310)
+scale = Vector2(0.34, 0.34)
+
+[node name="Enemigo4" parent="Objetivo" instance=ExtResource("Enemigo4")]
+visible = false
+position = Vector2(170, 310)
+scale = Vector2(0.34, 0.34)
+
+[node name="Boss" parent="Objetivo" instance=ExtResource("Boss")]
+visible = false
+position = Vector2(170, 310)
+scale = Vector2(0.34, 0.34)
