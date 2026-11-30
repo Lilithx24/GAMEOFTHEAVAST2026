@@ -15,6 +15,8 @@ var enemigos_derrotados: Dictionary = {}
 var enemigo_actual_id: String = ""
 var tipo_enemigo_actual: int = 0
 
+var menu_abierto: String = ""   # "" = ninguno, "shift", "pausa"
+
 var inventario_inicializado: bool = false
 
 var inventario: Array[ParteInventario] = []

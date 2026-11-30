@@ -174,8 +174,9 @@ func _input(event: InputEvent) -> void:
 
 
 func abrir() -> void:
-	if visible or TransicionCombate.en_curso:
+	if visible or TransicionCombate.en_curso or EstadoPartida.menu_abierto != "":
 		return
+	EstadoPartida.menu_abierto = "shift"
 	_actualizar_inventario()
 	pausa_anterior = get_tree().paused
 	show()
@@ -185,6 +186,7 @@ func abrir() -> void:
 func cerrar() -> void:
 	if not visible:
 		return
+	EstadoPartida.menu_abierto = ""
 	hide()
 	get_tree().paused = pausa_anterior
 
