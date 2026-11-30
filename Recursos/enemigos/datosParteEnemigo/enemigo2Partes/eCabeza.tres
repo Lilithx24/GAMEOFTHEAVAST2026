@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_tj1ab")
-vidaMax = 5
+vidaMax = 20
 evasion = 70
 dmg = 0
 ruta_sprite = NodePath("Cadera/Torso/Cabeza/Sprite")

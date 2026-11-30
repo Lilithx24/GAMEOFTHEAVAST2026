@@ -4,8 +4,9 @@
 
 [resource]
 script = ExtResource("1_iar25")
-vidaMax = 5
+vidaMax = 30
 vital = false
 tags = Array[String](["brazo", "piernas"])
+evasion = 30
 ruta_sprite = NodePath("Cadera/Torso/BrazoAla/Sprite")
 metadata/_custom_type_script = "uid://kt7vd375fdjt"

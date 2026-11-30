@@ -92,7 +92,11 @@ func crearPersonaje(vida: int,partes: Array[PartePersonaje]) -> Personaje:
 	var personaje: Personaje = ESCENA_PERSONAJE.instantiate()
 	add_child(personaje)
 	personaje.vidaMax = vida
-	personaje.vidaActual = personaje.vidaMax
+	if EstadoPartida.vida_actual_guardada < 0:
+		personaje.vidaActual = vida          # primer combate: vida completa
+	else:
+		personaje.vidaActual = mini(EstadoPartida.vida_actual_guardada, vida)
+	EstadoPartida.vida_actual_guardada = personaje.vidaActual
 	personaje.actualizar_barra()
 	personaje.partes = partes
 	var cabeza: ParteInventario = EstadoPartida.equipo["cabeza"]
@@ -128,7 +132,10 @@ func _on_carta_soltada(skill: Skill, parte: ParteEnemigo) -> void:
 	resolviendo_carta = true
 	aviso_turno.hide()
 	skill.marcarUsada()
-	await _onSkillElegida(skill.dmgSkill + personaje.modDmg, skill.staSkill, skill.efectos)
+	if skill.dmgSkill != 0:
+		await _onSkillElegida(skill.dmgSkill + personaje.modDmg, skill.staSkill, skill.efectos)
+	else:
+		await _onSkillElegida(skill.dmgSkill, skill.staSkill, skill.efectos)
 	resolviendo_carta = false
 	if not combate_terminado and is_instance_valid(skill) and skill.parte_origen and skill.parte_origen.renueva_carta_al_usar:
 		_reemplazar_carta_usada(skill)

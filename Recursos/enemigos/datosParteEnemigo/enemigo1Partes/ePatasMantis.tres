@@ -4,6 +4,8 @@
 
 [resource]
 script = ExtResource("1_v1bf0")
+vidaMax = 50
 vital = false
+proteccion = 30.0
 ruta_sprite = NodePath("Cadera/PiernasMantis/Sprite")
 metadata/_custom_type_script = "uid://kt7vd375fdjt"
