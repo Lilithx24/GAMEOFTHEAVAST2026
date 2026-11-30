@@ -1,14 +1,19 @@
-[gd_resource type="Resource" script_class="PoolPartes" format=3]
+[gd_resource type="Resource" script_class="PoolPartes" format=3 uid="uid://ko0i1cfmulhv"]
 
-[ext_resource type="Script" path="res://escenas/Exploración/pool_partes.gd" id="1"]
-[ext_resource type="Script" path="res://escenas/HUD/parteInventario.gd" id="2"]
-[ext_resource type="Resource" path="res://Recursos/partes/cabeza_camara.tres" id="3"]
-[ext_resource type="Resource" path="res://Recursos/partes/cabeza_humana.tres" id="4"]
-[ext_resource type="Resource" path="res://Recursos/partes/cabeza_mosca.tres" id="5"]
-[ext_resource type="Resource" path="res://Recursos/partes/cabeza_pez_abisal.tres" id="6"]
-[ext_resource type="Resource" path="res://Recursos/partes/cabeza_tiburon.tres" id="7"]
+[ext_resource type="Script" uid="uid://de8pcrmnilijk" path="res://escenas/Exploración/pool_partes.gd" id="1"]
+[ext_resource type="Script" uid="uid://b1ux771lmrk8s" path="res://escenas/HUD/parteInventario.gd" id="2"]
+[ext_resource type="Resource" uid="uid://dgf63nmuvc5vx" path="res://Recursos/partes/cabeza_camara.tres" id="3"]
+[ext_resource type="Resource" uid="uid://dhwe0x61g3gnk" path="res://Recursos/partes/cabeza_humana.tres" id="4"]
+[ext_resource type="Resource" uid="uid://tdpgs0ri8mnf" path="res://Recursos/partes/cabeza_mosca.tres" id="5"]
+[ext_resource type="Resource" uid="uid://c0qt2xydl16tk" path="res://Recursos/partes/cabeza_pez_abisal.tres" id="6"]
+[ext_resource type="Resource" uid="uid://dhj1aj083ilps" path="res://Recursos/partes/cabeza_tiburon.tres" id="7"]
+[ext_resource type="Resource" path="res://Recursos/partes/cabeza_antilope.tres" id="8"]
+[ext_resource type="Resource" path="res://Recursos/partes/cabeza_buitre.tres" id="9"]
+[ext_resource type="Resource" path="res://Recursos/partes/cabeza_murcielago.tres" id="10"]
+[ext_resource type="Resource" path="res://Recursos/partes/cabeza_serpiente_1.tres" id="11"]
+[ext_resource type="Resource" path="res://Recursos/partes/cabeza_serpiente_2.tres" id="12"]
 
 [resource]
 script = ExtResource("1")
 tipo = "cabeza"
-partes = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7")])
+partes = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8"), ExtResource("9"), ExtResource("10"), ExtResource("11"), ExtResource("12")])

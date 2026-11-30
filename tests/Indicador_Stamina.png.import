@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bmhfpvpnnxtow"
-path="res://.godot/imported/Indicador_Stamina.png-abe6d2d0951c3a1d966d5c6da80eefd7.ctex"
+path="res://.godot/imported/Indicador_Stamina.png-9e6b7e5d04cebcb8d2bef68ed03d1675.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/Indicador_Stamina.png"
-dest_files=["res://.godot/imported/Indicador_Stamina.png-abe6d2d0951c3a1d966d5c6da80eefd7.ctex"]
+source_file="res://tests/Indicador_Stamina.png"
+dest_files=["res://.godot/imported/Indicador_Stamina.png-9e6b7e5d04cebcb8d2bef68ed03d1675.ctex"]
 
 [params]
 

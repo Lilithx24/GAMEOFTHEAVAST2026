@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bq2lminjkb45o"
-path="res://.godot/imported/brazosinv.png-054675e9b15ba92b0086766fd77a367e.ctex"
+uid="uid://cyd3u8gnmoaap"
+path="res://.godot/imported/cabezasinv.png-4762996b7eadf35a6e101e6f95a5f04c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/INTERFAZ-MENU/brazosinv.png"
-dest_files=["res://.godot/imported/brazosinv.png-054675e9b15ba92b0086766fd77a367e.ctex"]
+source_file="res://tests/menu_espanol/cabezasinv.png"
+dest_files=["res://.godot/imported/cabezasinv.png-4762996b7eadf35a6e101e6f95a5f04c.ctex"]
 
 [params]
 

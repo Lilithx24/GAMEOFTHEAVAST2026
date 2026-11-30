@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyd3u8gnmoaap"
-path="res://.godot/imported/cabezasinv.png-0e6cab75277e56d0a51a94eb50d8670e.ctex"
+uid="uid://8jaa8pnjnhu7"
+path="res://.godot/imported/torsosinv.png-82b083ce460e1bc0c2a318f2d1664f5b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/INTERFAZ-MENU/cabezasinv.png"
-dest_files=["res://.godot/imported/cabezasinv.png-0e6cab75277e56d0a51a94eb50d8670e.ctex"]
+source_file="res://tests/menu_espanol/torsosinv.png"
+dest_files=["res://.godot/imported/torsosinv.png-82b083ce460e1bc0c2a318f2d1664f5b.ctex"]
 
 [params]
 
