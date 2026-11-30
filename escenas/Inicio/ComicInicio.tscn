@@ -1,17 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cno671qipeedl"]
 
-[ext_resource type="Script" path="res://escenas/Inicio/comic_inicio.gd" id="script"]
-[ext_resource type="AudioStream" path="res://Audio/SFX/OpneBox1.mp3" id="sonido"]
-[ext_resource type="FontFile" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="fuente"]
-[ext_resource type="Texture2D" path="res://sprites/COMIC/frame1.png" id="pagina1"]
-[ext_resource type="Texture2D" path="res://sprites/COMIC/frame2.png" id="pagina2"]
-[ext_resource type="Texture2D" path="res://sprites/COMIC/frame3.png" id="pagina3"]
-[ext_resource type="Texture2D" path="res://sprites/COMIC/frame4.png" id="pagina4"]
-[ext_resource type="Texture2D" path="res://sprites/COMIC/frame5.png" id="pagina5"]
+[ext_resource type="FontFile" uid="uid://b74skot5133ph" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="fuente"]
+[ext_resource type="Texture2D" uid="uid://861d6psx3wpr" path="res://sprites/COMIC/frame1.png" id="pagina1"]
+[ext_resource type="Texture2D" uid="uid://b1dulx6thkhvo" path="res://sprites/COMIC/frame2.png" id="pagina2"]
+[ext_resource type="Texture2D" uid="uid://lgk3of2wbh3u" path="res://sprites/COMIC/frame3.png" id="pagina3"]
+[ext_resource type="Texture2D" uid="uid://1hgcmeknnxw" path="res://sprites/COMIC/frame4.png" id="pagina4"]
+[ext_resource type="Texture2D" uid="uid://1jfwieok324f" path="res://sprites/COMIC/frame5.png" id="pagina5"]
+[ext_resource type="Script" uid="uid://ov220dop86kn" path="res://escenas/Inicio/comic_inicio.gd" id="script"]
+[ext_resource type="AudioStream" uid="uid://dpd048ua3fjho" path="res://Audio/SFX/OpneBox1.mp3" id="sonido"]
 
 [sub_resource type="StyleBoxEmpty" id="Invisible"]
 
-[node name="ComicInicio" type="Control"]
+[node name="ComicInicio" type="Control" unique_id=219725577]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +21,7 @@ grow_vertical = 2
 script = ExtResource("script")
 paginas = Array[Texture2D]([ExtResource("pagina1"), ExtResource("pagina2"), ExtResource("pagina3"), ExtResource("pagina4"), ExtResource("pagina5")])
 
-[node name="Fondo" type="ColorRect" parent="."]
+[node name="Fondo" type="ColorRect" parent="." unique_id=809942675]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,7 +31,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.015, 0.015, 0.015, 1)
 
-[node name="Pagina" type="TextureRect" parent="."]
+[node name="Pagina" type="TextureRect" parent="." unique_id=834570997]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,7 +44,7 @@ texture = ExtResource("pagina1")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Siguiente" type="Button" parent="."]
+[node name="Siguiente" type="Button" parent="." unique_id=496754271]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -53,12 +53,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("Invisible")
-theme_override_styles/hover = SubResource("Invisible")
 theme_override_styles/pressed = SubResource("Invisible")
+theme_override_styles/hover = SubResource("Invisible")
 theme_override_styles/disabled = SubResource("Invisible")
 theme_override_styles/focus = SubResource("Invisible")
 
-[node name="Pie" type="HBoxContainer" parent="."]
+[node name="Pie" type="HBoxContainer" parent="." unique_id=1234315931]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -71,22 +71,20 @@ grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
 
-[node name="Indicador" type="Label" parent="Pie"]
+[node name="Indicador" type="Label" parent="Pie" unique_id=1994715552]
 layout_mode = 2
 size_flags_horizontal = 3
-mouse_filter = 2
 theme_override_fonts/font = ExtResource("fuente")
 theme_override_font_sizes/font_size = 18
 text = "1 / 5"
 
-[node name="Aviso" type="Label" parent="Pie"]
+[node name="Aviso" type="Label" parent="Pie" unique_id=46959173]
 layout_mode = 2
-mouse_filter = 2
 theme_override_fonts/font = ExtResource("fuente")
 theme_override_font_sizes/font_size = 18
 text = "Click to continue"
 
-[node name="PasarPagina" type="AudioStreamPlayer" parent="."]
+[node name="PasarPagina" type="AudioStreamPlayer" parent="." unique_id=2095652506]
 stream = ExtResource("sonido")
 volume_db = -5.0
 bus = &"Efectos"

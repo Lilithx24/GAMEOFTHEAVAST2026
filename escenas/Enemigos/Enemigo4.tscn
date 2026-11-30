@@ -1,20 +1,23 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bpwmf1f4o3trx"]
 
-[ext_resource type="Texture2D" path="res://sprites/PERSONAJES/ENEMIGO4/piernascaracol.png" id="p0"]
-[ext_resource type="Texture2D" path="res://sprites/PERSONAJES/ENEMIGO4/brazoaleta.png" id="p1"]
-[ext_resource type="Texture2D" path="res://sprites/PERSONAJES/ENEMIGO4/brazoescarabajo1.png" id="p2"]
-[ext_resource type="Texture2D" path="res://sprites/PERSONAJES/ENEMIGO4/brazoescarabajo2.png" id="p3"]
-[ext_resource type="Texture2D" path="res://sprites/PERSONAJES/ENEMIGO4/brazohumano.png" id="p4"]
-[ext_resource type="Texture2D" path="res://sprites/PERSONAJES/ENEMIGO4/brazomecanico.png" id="p5"]
-[ext_resource type="Texture2D" path="res://sprites/PERSONAJES/ENEMIGO4/torsoaraña.png" id="p6"]
-[ext_resource type="Texture2D" path="res://sprites/PERSONAJES/ENEMIGO4/cabezamosca.png" id="p7"]
+[ext_resource type="Texture2D" uid="uid://hl01slidy787" path="res://sprites/PERSONAJES/ENEMIGO4/piernascaracol.png" id="p0"]
+[ext_resource type="Texture2D" uid="uid://cqul8ksufv6q6" path="res://sprites/PERSONAJES/ENEMIGO4/brazoaleta.png" id="p1"]
+[ext_resource type="Texture2D" uid="uid://r3uj2l4j341f" path="res://sprites/PERSONAJES/ENEMIGO4/brazoescarabajo1.png" id="p2"]
+[ext_resource type="Texture2D" uid="uid://bf077n7ldf4hk" path="res://sprites/PERSONAJES/ENEMIGO4/brazoescarabajo2.png" id="p3"]
+[ext_resource type="Texture2D" uid="uid://cu7bgx7rvlpdi" path="res://sprites/PERSONAJES/ENEMIGO4/brazohumano.png" id="p4"]
+[ext_resource type="Texture2D" uid="uid://d2uclk4j7ykl8" path="res://sprites/PERSONAJES/ENEMIGO4/brazomecanico.png" id="p5"]
+[ext_resource type="Texture2D" uid="uid://dntexnmcdlsi3" path="res://sprites/PERSONAJES/ENEMIGO4/torsoaraña.png" id="p6"]
+[ext_resource type="Texture2D" uid="uid://diw2uwbdaqtxe" path="res://sprites/PERSONAJES/ENEMIGO4/cabezamosca.png" id="p7"]
 
 [sub_resource type="Animation" id="RESET"]
 resource_name = "RESET"
 length = 0.001
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Cuerpo:position")
 tracks/0/interp = 1
+tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -22,8 +25,11 @@ tracks/0/keys = {
 "values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Cuerpo:scale")
 tracks/1/interp = 1
+tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -31,8 +37,11 @@ tracks/1/keys = {
 "values": [Vector2(1, 1)]
 }
 tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("Cuerpo/Pieza1:rotation")
 tracks/2/interp = 1
+tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -40,8 +49,11 @@ tracks/2/keys = {
 "values": [0.0]
 }
 tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
 tracks/3/path = NodePath("Cuerpo/Pieza2:rotation")
 tracks/3/interp = 1
+tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -49,8 +61,11 @@ tracks/3/keys = {
 "values": [0.0]
 }
 tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
 tracks/4/path = NodePath("Cuerpo/Pieza3:rotation")
 tracks/4/interp = 1
+tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -58,8 +73,11 @@ tracks/4/keys = {
 "values": [0.0]
 }
 tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
 tracks/5/path = NodePath("Cuerpo/Pieza4:rotation")
 tracks/5/interp = 1
+tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -67,8 +85,11 @@ tracks/5/keys = {
 "values": [0.0]
 }
 tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
 tracks/6/path = NodePath("Cuerpo/Pieza5:rotation")
 tracks/6/interp = 1
+tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -76,8 +97,11 @@ tracks/6/keys = {
 "values": [0.0]
 }
 tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
 tracks/7/path = NodePath("Cuerpo/Pieza7:rotation")
 tracks/7/interp = 1
+tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -89,8 +113,11 @@ tracks/7/keys = {
 resource_name = "asalto"
 length = 0.45
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Cuerpo:position")
 tracks/0/interp = 1
+tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.18, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
@@ -98,17 +125,23 @@ tracks/0/keys = {
 "values": [Vector2(0, 0), Vector2(0, -32), Vector2(0, 0)]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Cuerpo:scale")
 tracks/1/interp = 1
+tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.18, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Vector2(1, 1), Vector2(1.10, 1.10), Vector2(1, 1)]
+"values": [Vector2(1, 1), Vector2(1.1, 1.1), Vector2(1, 1)]
 }
 tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("Cuerpo/Pieza1:rotation")
 tracks/2/interp = 1
+tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.18, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
@@ -116,8 +149,11 @@ tracks/2/keys = {
 "values": [0.0, -0.12, 0.0]
 }
 tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
 tracks/3/path = NodePath("Cuerpo/Pieza2:rotation")
 tracks/3/interp = 1
+tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0, 0.18, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
@@ -125,8 +161,11 @@ tracks/3/keys = {
 "values": [0.0, -0.12, 0.0]
 }
 tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
 tracks/4/path = NodePath("Cuerpo/Pieza3:rotation")
 tracks/4/interp = 1
+tracks/4/loop_wrap = true
 tracks/4/keys = {
 "times": PackedFloat32Array(0, 0.18, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
@@ -134,8 +173,11 @@ tracks/4/keys = {
 "values": [0.0, -0.12, 0.0]
 }
 tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
 tracks/5/path = NodePath("Cuerpo/Pieza4:rotation")
 tracks/5/interp = 1
+tracks/5/loop_wrap = true
 tracks/5/keys = {
 "times": PackedFloat32Array(0, 0.18, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
@@ -143,8 +185,11 @@ tracks/5/keys = {
 "values": [0.0, -0.12, 0.0]
 }
 tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
 tracks/6/path = NodePath("Cuerpo/Pieza5:rotation")
 tracks/6/interp = 1
+tracks/6/loop_wrap = true
 tracks/6/keys = {
 "times": PackedFloat32Array(0, 0.18, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
@@ -152,8 +197,11 @@ tracks/6/keys = {
 "values": [0.0, -0.12, 0.0]
 }
 tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
 tracks/7/path = NodePath("Cuerpo/Pieza7:rotation")
 tracks/7/interp = 1
+tracks/7/loop_wrap = true
 tracks/7/keys = {
 "times": PackedFloat32Array(0, 0.18, 0.45),
 "transitions": PackedFloat32Array(1, 1, 1),
@@ -167,92 +215,90 @@ _data = {
 &"asalto": SubResource("asalto")
 }
 
-[node name="Enemigo4" type="Node2D"]
+[node name="Enemigo4" type="Node2D" unique_id=1396368604]
 editor_description = "Marioneta montada con las piezas originales. Pivotes editables y animación de asalto, como los enemigos 1 y 2."
 
-[node name="Cuerpo" type="Node2D" parent="."]
+[node name="Cuerpo" type="Node2D" parent="." unique_id=1131012968]
 
-[node name="Pieza0" type="Node2D" parent="Cuerpo"]
+[node name="Pieza0" type="Node2D" parent="Cuerpo" unique_id=1337487260]
 editor_description = "piernascaracol"
 position = Vector2(109.9815, -392.7911)
 
-[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza0"]
+[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza0" unique_id=1024773068]
 position = Vector2(-609.9815, -109.0573)
-scale = Vector2(0.92421442, 0.92421442)
+scale = Vector2(0.9242144, 0.9242144)
 texture = ExtResource("p0")
 centered = false
 
-[node name="Pieza1" type="Node2D" parent="Cuerpo"]
+[node name="Pieza1" type="Node2D" parent="Cuerpo" unique_id=435072901]
 editor_description = "brazoaleta"
 position = Vector2(73.0129, -531.4233)
 
-[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza1"]
+[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza1" unique_id=972547074]
 position = Vector2(-400.1848, -172.8281)
-scale = Vector2(0.92421442, 0.92421442)
+scale = Vector2(0.9242144, 0.9242144)
 texture = ExtResource("p1")
 centered = false
 
-[node name="Pieza2" type="Node2D" parent="Cuerpo"]
+[node name="Pieza2" type="Node2D" parent="Cuerpo" unique_id=1014293329]
 editor_description = "brazoescarabajo1"
-position = Vector2(179.2976, -577.6340)
+position = Vector2(179.2976, -577.634)
 
-[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza2"]
+[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza2" unique_id=901509985]
 position = Vector2(-15.7116, -188.5397)
-scale = Vector2(0.92421442, 0.92421442)
+scale = Vector2(0.9242144, 0.9242144)
 texture = ExtResource("p2")
 centered = false
 
-[node name="Pieza3" type="Node2D" parent="Cuerpo"]
+[node name="Pieza3" type="Node2D" parent="Cuerpo" unique_id=979072933]
 editor_description = "brazoescarabajo2"
 position = Vector2(193.1608, -402.0333)
 
-[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza3"]
+[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza3" unique_id=14662567]
 position = Vector2(-29.5749, -31.4233)
-scale = Vector2(0.92421442, 0.92421442)
+scale = Vector2(0.9242144, 0.9242144)
 texture = ExtResource("p3")
 centered = false
 
-[node name="Pieza4" type="Node2D" parent="Cuerpo"]
+[node name="Pieza4" type="Node2D" parent="Cuerpo" unique_id=1518004573]
 editor_description = "brazohumano"
-position = Vector2(202.4030, -485.2126)
+position = Vector2(202.403, -485.2126)
 
-[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza4"]
-position = Vector2(-38.8170, -109.0573)
-scale = Vector2(0.92421442, 0.92421442)
+[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza4" unique_id=1002596263]
+position = Vector2(-38.817, -109.0573)
+scale = Vector2(0.9242144, 0.9242144)
 texture = ExtResource("p4")
 centered = false
 
-[node name="Pieza5" type="Node2D" parent="Cuerpo"]
+[node name="Pieza5" type="Node2D" parent="Cuerpo" unique_id=1628032081]
 editor_description = "brazomecanico"
 position = Vector2(45.2865, -494.4547)
 
-[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza5"]
+[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza5" unique_id=726436752]
 position = Vector2(-299.4455, -97.0425)
-scale = Vector2(0.92421442, 0.92421442)
+scale = Vector2(0.9242144, 0.9242144)
 texture = ExtResource("p5")
 centered = false
 
-[node name="Pieza6" type="Node2D" parent="Cuerpo"]
+[node name="Pieza6" type="Node2D" parent="Cuerpo" unique_id=424653790]
 editor_description = "torsoaraña"
 position = Vector2(128.4658, -485.2126)
 
-[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza6"]
+[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza6" unique_id=107409712]
 position = Vector2(-111.8299, -192.2366)
-scale = Vector2(0.92421442, 0.92421442)
+scale = Vector2(0.9242144, 0.9242144)
 texture = ExtResource("p6")
 centered = false
 
-[node name="Pieza7" type="Node2D" parent="Cuerpo"]
+[node name="Pieza7" type="Node2D" parent="Cuerpo" unique_id=1412338172]
 editor_description = "cabezamosca"
 position = Vector2(128.4658, -582.2551)
 
-[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza7"]
+[node name="Sprite" type="Sprite2D" parent="Cuerpo/Pieza7" unique_id=1780350972]
 position = Vector2(-111.8299, -170.0555)
-scale = Vector2(0.92421442, 0.92421442)
+scale = Vector2(0.9242144, 0.9242144)
 texture = ExtResource("p7")
 centered = false
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("Animaciones")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=447992774]
+libraries/ = SubResource("Animaciones")

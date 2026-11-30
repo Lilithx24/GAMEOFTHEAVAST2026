@@ -1,18 +1,20 @@
 [gd_resource type="Resource" script_class="FichaEnemigo" format=3 uid="uid://c2b173m45s7wu"]
 
+[ext_resource type="Resource" uid="uid://b2pd3y8s55x0k" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eAlaAbjDrc.tres" id="2_gtynx"]
+[ext_resource type="Resource" uid="uid://ch0rf1dv7u2og" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eAlaAbjIzq.tres" id="3_b0pnt"]
+[ext_resource type="Resource" uid="uid://bvqb3lcdm5uq1" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eAlaArrDrc.tres" id="4_fcc7f"]
+[ext_resource type="Resource" uid="uid://x5phd30ojy7m" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eAlaArrIzq.tres" id="5_e1frs"]
+[ext_resource type="Resource" uid="uid://mp7fc70rl7gr" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eBrazoAK.tres" id="6_i8nm8"]
+[ext_resource type="Resource" uid="uid://befersc2x4lbf" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eBrazoMantis.tres" id="7_g1mel"]
+[ext_resource type="Resource" uid="uid://bg21qbg1a40nu" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eColaScorpion.tres" id="8_uuxxb"]
+[ext_resource type="Resource" uid="uid://v7dgb11ys5l3" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eOjo.tres" id="9_vb754"]
+[ext_resource type="Resource" uid="uid://dco26d2nm40yf" path="res://Recursos/enemigos/datosParteEnemigo/enemigoBoss/eTentaculo.tres" id="10_3pf4b"]
 [ext_resource type="Script" uid="uid://kt7vd375fdjt" path="res://escenas/assetsCombate/assetsEnemigo/datos_parte.gd" id="datos"]
 [ext_resource type="Script" uid="uid://dlqcynukqn2m2" path="res://escenas/Enemigos/ficha_enemigo.gd" id="ficha"]
-
-[sub_resource type="Resource" id="Cuerpo"]
-script = ExtResource("datos")
-vidaMax = 300
-tags = Array[String](["brazo"])
-dmg = 30
-ruta_sprite = NodePath("Cuerpo/Pieza8/Sprite")
 
 [resource]
 script = ExtResource("ficha")
 nombre = "Boss"
 vida_maxima = 300
 dano = 30
-partes = Array[ExtResource("datos")]([SubResource("Cuerpo")])
+partes = Array[ExtResource("datos")]([ExtResource("2_gtynx"), ExtResource("3_b0pnt"), ExtResource("4_fcc7f"), ExtResource("5_e1frs"), ExtResource("6_i8nm8"), ExtResource("7_g1mel"), ExtResource("8_uuxxb"), ExtResource("9_vb754"), ExtResource("10_3pf4b")])

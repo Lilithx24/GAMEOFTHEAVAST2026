@@ -1,16 +1,18 @@
 [gd_resource type="Resource" script_class="FichaEnemigo" format=3 uid="uid://bywlpk3wbaaom"]
 
+[ext_resource type="Resource" uid="uid://c81slx75bnep7" path="res://Recursos/enemigos/datosParteEnemigo/enemigo4Partes/eBrazoAla.tres" id="2_vqbwe"]
+[ext_resource type="Resource" uid="uid://cm5iiaj2ql4qe" path="res://Recursos/enemigos/datosParteEnemigo/enemigo4Partes/eBrazoEscarabajoAbajo.tres" id="3_06wdf"]
+[ext_resource type="Resource" uid="uid://mjje005mqj53" path="res://Recursos/enemigos/datosParteEnemigo/enemigo4Partes/eBrazoEscarabajoArriba.tres" id="4_44scp"]
+[ext_resource type="Resource" uid="uid://bxuyiap1v8gwt" path="res://Recursos/enemigos/datosParteEnemigo/enemigo4Partes/eBrazoHumano.tres" id="5_vghyl"]
+[ext_resource type="Resource" uid="uid://wyy25j2alvsn" path="res://Recursos/enemigos/datosParteEnemigo/enemigo4Partes/eCabezaMosca.tres" id="6_kxw7a"]
+[ext_resource type="Resource" uid="uid://bmkonvpksj6mh" path="res://Recursos/enemigos/datosParteEnemigo/enemigo4Partes/eGanchoMecanico.tres" id="7_4uxm4"]
+[ext_resource type="Resource" uid="uid://bdgnnnxk8knp3" path="res://Recursos/enemigos/datosParteEnemigo/enemigo4Partes/ePiernasCaracol.tres" id="8_fp15c"]
+[ext_resource type="Resource" uid="uid://c5n5y17a4yply" path="res://Recursos/enemigos/datosParteEnemigo/enemigo4Partes/eTorsoAraña.tres" id="9_651sk"]
 [ext_resource type="Script" uid="uid://kt7vd375fdjt" path="res://escenas/assetsCombate/assetsEnemigo/datos_parte.gd" id="datos"]
 [ext_resource type="Script" uid="uid://dlqcynukqn2m2" path="res://escenas/Enemigos/ficha_enemigo.gd" id="ficha"]
-
-[sub_resource type="Resource" id="Cuerpo"]
-script = ExtResource("datos")
-tags = Array[String](["brazo"])
-dmg = 30
-ruta_sprite = NodePath("Cuerpo/Pieza6/Sprite")
 
 [resource]
 script = ExtResource("ficha")
 nombre = "Enemigo4"
 dano = 30
-partes = Array[ExtResource("datos")]([SubResource("Cuerpo")])
+partes = Array[ExtResource("datos")]([ExtResource("2_vqbwe"), ExtResource("3_06wdf"), ExtResource("4_44scp"), ExtResource("5_vghyl"), ExtResource("6_kxw7a"), ExtResource("7_4uxm4"), ExtResource("8_fp15c"), ExtResource("9_651sk")])
