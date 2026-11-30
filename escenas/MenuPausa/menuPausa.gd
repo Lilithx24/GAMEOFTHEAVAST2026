@@ -11,8 +11,14 @@ func _ready() -> void:
 	hide()
 	slider_musica.value_changed.connect(func(v): _poner_volumen("Musica", v))
 	slider_efectos.value_changed.connect(func(v): _poner_volumen("Efectos", v))
-	slider_musica.value = 100
-	slider_efectos.value = 100
+	slider_musica.min_value = 0.0
+	slider_musica.max_value = 1.0
+	slider_musica.step = 0.01
+	slider_efectos.min_value = 0.0
+	slider_efectos.max_value = 1.0
+	slider_efectos.step = 0.01
+	slider_musica.value = 1.0
+	slider_efectos.value = 1.0
 	_poner_volumen("Musica", 1.0)
 	_poner_volumen("Efectos", 1.0)
 
@@ -29,13 +35,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _poner_volumen(bus: String, valor: float) -> void:
 	var i := AudioServer.get_bus_index(bus)
+	if i < 0:
+		return
 	AudioServer.set_bus_volume_db(i, linear_to_db(valor))
 	AudioServer.set_bus_mute(i, valor <= 0.001)   # evita el -inf dB al llegar a 0
 
-
-func _leer_volumen(bus: String) -> float:
-	var i := AudioServer.get_bus_index(bus)
-	return db_to_linear(AudioServer.get_bus_volume_db(i))
 
 func abrir() -> void:
 	if EstadoPartida.menu_abierto != "":
