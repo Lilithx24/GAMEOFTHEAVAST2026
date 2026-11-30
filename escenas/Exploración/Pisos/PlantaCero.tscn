@@ -418,27 +418,6 @@ size = Vector3(0.2, 3, 3.5)
 [sub_resource type="BoxShape3D" id="Shape_Ajuste_ParedA47"]
 size = Vector3(0.2, 3, 3.5)
 
-[sub_resource type="BoxMesh" id="Mesh_Ajuste_ParedA45"]
-material = SubResource("Material_Este")
-size = Vector3(0.2, 3, 3.5)
-
-[sub_resource type="BoxShape3D" id="Shape_Ajuste_ParedA45"]
-size = Vector3(0.2, 3, 3.5)
-
-[sub_resource type="BoxMesh" id="Mesh_Ajuste_ParedA50"]
-material = SubResource("Material_Este")
-size = Vector3(0.2, 3, 3.5)
-
-[sub_resource type="BoxShape3D" id="Shape_Ajuste_ParedA50"]
-size = Vector3(0.2, 3, 3.5)
-
-[sub_resource type="BoxMesh" id="Mesh_Ajuste_ParedA55"]
-material = SubResource("Material_Este")
-size = Vector3(0.2, 3, 3.3)
-
-[sub_resource type="BoxShape3D" id="Shape_Correccion_ParedA55"]
-size = Vector3(0.2, 3, 3.3)
-
 [sub_resource type="BoxMesh" id="Mesh_Ajuste_ParedA16"]
 material = SubResource("Material_Este")
 size = Vector3(0.2, 3, 3.5)
@@ -1156,40 +1135,6 @@ collision_mask = 0
 
 [node name="Colision" type="CollisionShape3D" parent="PisoCero/Paredes/ParedA47/Cuerpo" unique_id=188191400]
 shape = SubResource("Shape_Ajuste_ParedA47")
-
-[node name="ParedA45" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=929461045]
-material_override = ExtResource("6_d54pl")
-mesh = SubResource("Mesh_Ajuste_ParedA45")
-surface_material_override/0 = ExtResource("6_d54pl")
-
-[node name="Cuerpo" type="StaticBody3D" parent="PisoCero/Paredes/ParedA45" unique_id=1298504261]
-collision_mask = 0
-
-[node name="Colision" type="CollisionShape3D" parent="PisoCero/Paredes/ParedA45/Cuerpo" unique_id=71422588]
-shape = SubResource("Shape_Ajuste_ParedA45")
-
-[node name="ParedA50" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=46063579]
-material_override = ExtResource("6_d54pl")
-mesh = SubResource("Mesh_Ajuste_ParedA50")
-surface_material_override/0 = ExtResource("6_d54pl")
-
-[node name="Cuerpo" type="StaticBody3D" parent="PisoCero/Paredes/ParedA50" unique_id=253290115]
-collision_mask = 0
-
-[node name="Colision" type="CollisionShape3D" parent="PisoCero/Paredes/ParedA50/Cuerpo" unique_id=979775240]
-shape = SubResource("Shape_Ajuste_ParedA50")
-
-[node name="ParedA55" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=1172864467]
-visible = false
-material_override = ExtResource("6_d54pl")
-mesh = SubResource("Mesh_Ajuste_ParedA55")
-surface_material_override/0 = ExtResource("6_d54pl")
-
-[node name="Cuerpo" type="StaticBody3D" parent="PisoCero/Paredes/ParedA55" unique_id=1277594040]
-collision_mask = 0
-
-[node name="Colision" type="CollisionShape3D" parent="PisoCero/Paredes/ParedA55/Cuerpo" unique_id=1008198047]
-shape = SubResource("Shape_Correccion_ParedA55")
 
 [node name="ParedA16" type="MeshInstance3D" parent="PisoCero/Paredes" unique_id=214544651]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 1.5, -13.25)
