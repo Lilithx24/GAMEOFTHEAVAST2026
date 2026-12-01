@@ -4,7 +4,8 @@
 
 [resource]
 script = ExtResource("1_8y31j")
-vidaMax = 5
+vidaMax = 60
+proteccion = 10.0
 dmg = 0
 ruta_sprite = NodePath("Cuerpo/Pieza6/Sprite")
 metadata/_custom_type_script = "uid://kt7vd375fdjt"

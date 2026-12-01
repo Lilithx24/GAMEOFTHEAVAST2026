@@ -8,6 +8,7 @@ vidaMax = 30
 vital = false
 tags = Array[String](["brazo"])
 efectos = Array[String](["stun"])
+evasion = 10
 dmg = 30
 ruta_sprite = NodePath("Cuerpo/Pieza1/Sprite")
 metadata/_custom_type_script = "uid://kt7vd375fdjt"

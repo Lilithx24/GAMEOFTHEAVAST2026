@@ -7,7 +7,7 @@
 script = ExtResource("1_script")
 nombreSkill = "Fin Arm"
 dmgSkill = 5
-usosTotales = 20
+usosTotales = 10
 nombre = "Fin Arm"
 descripcion_habilidad = "Deals 5 damage"
 textura = ExtResource("2_textura")

@@ -4,9 +4,9 @@
 
 [resource]
 script = ExtResource("1_3fkak")
-vidaMax = 5
+vidaMax = 30
 vital = false
-tags = Array[String](["brazo", "piernas"])
+tags = Array[String](["brazo"])
 efectos = Array[String](["debil"])
 evasion = 60
 ruta_sprite = NodePath("Cuerpo/Pieza1/Sprite")

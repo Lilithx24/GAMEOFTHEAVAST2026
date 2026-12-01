@@ -11,6 +11,7 @@ staSkill = 2
 usosTotales = 4
 efectos = Array[String](["proteccion1"])
 nombre = "Excavator Arm"
-descripcion_habilidad = "Deals 20 damage and grants 10 damage this turn"
+descripcion_habilidad = "Deals 20 damage and grants 10 armor
+ this turn"
 textura = ExtResource("2_textura")
 tags = Array[String](["brazo"])

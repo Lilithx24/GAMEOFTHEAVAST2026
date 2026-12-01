@@ -7,6 +7,7 @@ script = ExtResource("1_qvxc8")
 vidaMax = 10
 vital = false
 tags = Array[String](["brazo"])
+evasion = 30
 dmg = 30
 ruta_sprite = NodePath("Cadera/Torso/BrazoMantis/Sprite")
 metadata/_custom_type_script = "uid://kt7vd375fdjt"

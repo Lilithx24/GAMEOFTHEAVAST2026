@@ -199,5 +199,6 @@ script = ExtResource("mano")
 visible = false
 
 [node name="MenuPausa" parent="." unique_id=723010795 instance=ExtResource("menu_pausa")]
+visible = false
 
 [connection signal="timeout" from="PanelJugador/CanvasLayer/AvisoEsquiva/Temporizador" to="." method="_ocultar_esquiva"]

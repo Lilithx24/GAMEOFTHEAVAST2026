@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_38sir")
 vidaMax = 20
-evasion = 70
+evasion = 80
 dmg = 0
 ruta_sprite = NodePath("Cadera/Torso/Cabeza/Sprite")
 metadata/_custom_type_script = "uid://kt7vd375fdjt"

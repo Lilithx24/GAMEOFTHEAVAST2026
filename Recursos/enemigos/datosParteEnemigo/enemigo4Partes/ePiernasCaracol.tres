@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_bodkt")
-vidaMax = 5
+vidaMax = 50
 vital = false
 tags = Array[String](["piernas"])
 proteccion = 30.0
