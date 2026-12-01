@@ -34,6 +34,7 @@ func _ready() -> void:
 	if parte_origen:
 		$VBoxContainer/Imagen.texture = parte_origen.textura
 		tooltip_text = parte_origen.descripcion_habilidad
+	_actualizar_usos()
 	_actualizar_estado()
 
 
@@ -46,6 +47,7 @@ func marcarUsada() -> void:
 	if parte_origen != null:
 		parte_origen.gastar_uso()
 	_actualizar_estado()
+	_actualizar_usos()
 
 func recuperar() -> void:
 	usada = false
@@ -55,6 +57,13 @@ func _actualizar_estado() -> void:
 	modulate = Color.WHITE if disponible and not usada else Color(0.55, 0.55, 0.55)
 	$VBoxContainer/Estado.text = "Used" if usada else ("" if disponible else "Not enough stamina")
 
+func _actualizar_usos() -> void:
+	if has_node("VBoxContainer/Usos"):
+		if parte_origen != null:
+			$VBoxContainer/Usos.text = "%d/%d uses" % [parte_origen.usos_actuales(), parte_origen.usosTotales]
+			$VBoxContainer/Usos.show()
+		else:
+			$VBoxContainer/Usos.hide()
 
 # Godot llama a esta función cuando empiezas a arrastrar el nodo
 func _get_drag_data(_at_position: Vector2) -> Variant:

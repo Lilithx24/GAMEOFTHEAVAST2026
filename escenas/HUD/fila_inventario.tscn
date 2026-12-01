@@ -1,62 +1,75 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://djfktsvc0rpma"]
 
-[ext_resource type="Script" path="res://escenas/HUD/fila_inventario.gd" id="1"]
+[ext_resource type="Script" uid="uid://b5vdgna845wdh" path="res://escenas/HUD/fila_inventario.gd" id="1"]
+[ext_resource type="FontFile" uid="uid://b74skot5133ph" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="2_62j6e"]
 
 [sub_resource type="StyleBoxFlat" id="Fila"]
-bg_color = Color(0.25, 0.2, 0.15, 0.12)
-border_width_bottom = 1
-border_color = Color(0.25, 0.2, 0.15, 0.4)
 content_margin_left = 8.0
 content_margin_top = 4.0
 content_margin_right = 8.0
 content_margin_bottom = 4.0
+bg_color = Color(0.25, 0.2, 0.15, 0.12)
+border_width_bottom = 1
+border_color = Color(0.25, 0.2, 0.15, 0.4)
 
-[node name="FilaInventario" type="PanelContainer"]
+[node name="FilaInventario" type="PanelContainer" unique_id=1200715286]
 custom_minimum_size = Vector2(0, 88)
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("Fila")
 script = ExtResource("1")
 ruta_icono = NodePath("Contenido/Icono")
 
-[node name="Contenido" type="HBoxContainer" parent="."]
+[node name="Contenido" type="HBoxContainer" parent="." unique_id=255632941]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="Icono" type="TextureRect" parent="Contenido"]
+[node name="Icono" type="TextureRect" parent="Contenido" unique_id=637609204]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Textos" type="Control" parent="Contenido"]
+[node name="Textos" type="Control" parent="Contenido" unique_id=616012886]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="Nombre" type="Label" parent="Contenido/Textos"]
+[node name="Nombre" type="Label" parent="Contenido/Textos" unique_id=1750800116]
 layout_mode = 1
+anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 22.0
 grow_horizontal = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.17, 0.12, 0.07, 1)
 theme_override_font_sizes/font_size = 16
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="DescripcionHabilidad" type="Label" parent="Contenido/Textos"]
+[node name="DescripcionHabilidad" type="Label" parent="Contenido/Textos" unique_id=809602674]
 layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 24.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 theme_override_colors/font_color = Color(0.25, 0.19, 0.12, 1)
 theme_override_font_sizes/font_size = 12
 autowrap_mode = 3
 clip_text = true
 text_overrun_behavior = 3
 max_lines_visible = 3
+
+[node name="Usos" type="Label" parent="Contenido" unique_id=1304755338]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09239707, 0.09239706, 0.09239706, 1)
+theme_override_fonts/font = ExtResource("2_62j6e")
+vertical_alignment = 1
+
+[node name="Stamina" type="Label" parent="Contenido" unique_id=363798375]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09411765, 0.09411765, 0.09411765, 1)
+theme_override_fonts/font = ExtResource("2_62j6e")
+vertical_alignment = 1
