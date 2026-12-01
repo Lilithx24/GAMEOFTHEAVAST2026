@@ -2,44 +2,65 @@ extends RefCounted
 
 const TAMANO := Vector2i(900, 1000)
 
+# Ajustes finos por nombre de archivo de torso (offset_hombros, offset_cadera, escala_ancho)
+const AJUSTES_TORSO := {
+	"torsohumano.png": { "ancho": 0.65, "alto": 0.68, "hombro_y": 35, "cadera_y": -30 },
+	"default":         { "ancho": 0.85, "alto": 0.90, "hombro_y": 30, "cadera_y": -35 },
+}
+
 
 static func crear(equipo: Dictionary, brazos: Array[ParteInventario]) -> Image:
 	var foto := Image.create(TAMANO.x, TAMANO.y, false, Image.FORMAT_RGBA8)
 	foto.fill(Color.TRANSPARENT)
-	# Recortar el margen transparente permite combinar sprites de tamaños distintos.
-	var torso := _recorte(equipo.get("torso"))
-	var tam_torso := _encajar(torso, Vector2i(300, 360))
-	var centro := TAMANO.x / 2
-	var arriba := 300
-	# El recorte humano incluye un brazo en la propia ilustración: el abdomen
-	# termina antes que la imagen. Anclar al cuerpo evita dejar las piernas flotando.
+
 	var parte_torso := equipo.get("torso") as ParteInventario
-	var torso_humano := parte_torso != null and parte_torso.textura != null and parte_torso.textura.resource_path.ends_with("ENEMIGO1/torsohumano.png")
-	var ancho_cuerpo := roundi(tam_torso.x * 0.65) if torso_humano else tam_torso.x
-	var alto_cuerpo := roundi(tam_torso.y * 0.68) if torso_humano else tam_torso.y
-	var izquierda := centro - ancho_cuerpo / 2
-	var abajo := arriba + alto_cuerpo
+	var torso := _recorte(parte_torso)
+	var tam_torso := _encajar(torso, Vector2i(280, 320))
+
+	var ruta_torso := parte_torso.textura.resource_path if (parte_torso != null and parte_torso.textura != null) else ""
+	var ajuste: Dictionary = AJUSTES_TORSO["default"]
+	for clave: String in AJUSTES_TORSO.keys():
+		if clave != "default" and ruta_torso.to_lower().contains(clave.replace(".png", "").replace("_", "")):
+			ajuste = AJUSTES_TORSO[clave]
+			break
+
+	var centro := TAMANO.x / 2
+	var arriba := 260 # Subimos un poco el conjunto para que las piernas no toquen el borde inferior
+
+	var ancho_cuerpo := roundi(tam_torso.x * float(ajuste["ancho"]))
+	var alto_cuerpo := roundi(tam_torso.y * float(ajuste["alto"]))
+	var izquierda_cuerpo := centro - ancho_cuerpo / 2
+	var abajo_cuerpo := arriba + alto_cuerpo
+
+	# 1. Piernas (detrás del torso)
 	var piernas := _recorte(equipo.get("piernas"))
-	var tam_piernas := _encajar(piernas, Vector2i(370, 320))
-	_pegar(foto, piernas, tam_piernas, Vector2i(centro - tam_piernas.x / 2, abajo - 35))
-	# Cada hueco conserva su lado y su altura, incluidos los huecos vacíos.
-	# Hasta tres pares: los torsos de seis brazos muestran los seis equipados.
+	var tam_piernas := _encajar(piernas, Vector2i(340, 340))
+	_pegar(foto, piernas, tam_piernas, Vector2i(centro - tam_piernas.x / 2, abajo_cuerpo + int(ajuste["cadera_y"])))
+
+	# 2. Brazos (detrás del torso, anclados a los hombros)
 	for i in mini(brazos.size(), TorsoInventario.MAX_BRAZOS):
 		var brazo := _recorte(brazos[i])
-		var tam_brazo := _encajar(brazo, Vector2i(245, 240))
+		if brazo == null:
+			continue
+		var tam_brazo := _encajar(brazo, Vector2i(230, 230))
 		var lado_izquierdo := i % 2 == 0
-		if brazo != null and lado_izquierdo:
+		if lado_izquierdo:
 			brazo.flip_x()
-		var x := izquierda - tam_brazo.x + 45 if lado_izquierdo else izquierda + ancho_cuerpo - 45
-		var y := arriba + 25 + (i / 2) * 90
+		# Solapamiento de 55px hacia dentro del hombro para evitar brazos flotando
+		var x := izquierda_cuerpo - tam_brazo.x + 55 if lado_izquierdo else izquierda_cuerpo + ancho_cuerpo - 55
+		var y := arriba + int(ajuste["hombro_y"]) + (i / 2) * 75
 		_pegar(foto, brazo, tam_brazo, Vector2i(x, y))
-	_pegar(foto, torso, tam_torso, Vector2i(izquierda, arriba))
+
+	# 3. Torso (centrado respecto a su caja real)
+	_pegar(foto, torso, tam_torso, Vector2i(centro - tam_torso.x / 2, arriba))
+
+	# 4. Cabeza (encima del cuello con solapamiento de 40px)
 	var cabeza := _recorte(equipo.get("cabeza"))
-	var tam_cabeza := _encajar(cabeza, Vector2i(240, 240))
-	_pegar(foto, cabeza, tam_cabeza, Vector2i(centro - tam_cabeza.x / 2, arriba - tam_cabeza.y + 35))
+	var tam_cabeza := _encajar(cabeza, Vector2i(220, 220))
+	_pegar(foto, cabeza, tam_cabeza, Vector2i(centro - tam_cabeza.x / 2, arriba - tam_cabeza.y + 40))
+
 	return foto
-
-
+	
 static func _recorte(parte: ParteInventario) -> Image:
 	if parte == null or parte.textura == null:
 		return null

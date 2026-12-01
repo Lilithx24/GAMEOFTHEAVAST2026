@@ -50,7 +50,7 @@ theme_override_styles/hover = SubResource("StyleBoxEmpty_q7awm")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_bkx0j")
 text = "photobooth"
 
-[node name="Photobooth" type="Control" parent="."]
+[node name="Photobooth" type="Control" parent="." unique_id=1730382691]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -60,69 +60,72 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_foto")
 
-[node name="Fondo" type="TextureRect" parent="Photobooth"]
+[node name="Fondo" type="TextureRect" parent="Photobooth" unique_id=1526090059]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("5_fondo_combate")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="Margen" type="MarginContainer" parent="Photobooth"]
+[node name="Margen" type="MarginContainer" parent="Photobooth" unique_id=841262047]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.08
 anchor_top = 0.04
 anchor_right = 0.92
 anchor_bottom = 0.96
 
-[node name="Panel" type="PanelContainer" parent="Photobooth/Margen"]
+[node name="Panel" type="PanelContainer" parent="Photobooth/Margen" unique_id=1944496313]
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_foto")
 
-[node name="Margen" type="MarginContainer" parent="Photobooth/Margen/Panel"]
+[node name="Margen" type="MarginContainer" parent="Photobooth/Margen/Panel" unique_id=1199723793]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 16
 
-[node name="Contenido" type="VBoxContainer" parent="Photobooth/Margen/Panel/Margen"]
+[node name="Contenido" type="VBoxContainer" parent="Photobooth/Margen/Panel/Margen" unique_id=216805722]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Titulo" type="Label" parent="Photobooth/Margen/Panel/Margen/Contenido"]
+[node name="Titulo" type="Label" parent="Photobooth/Margen/Panel/Margen/Contenido" unique_id=1609376477]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.94, 0.94, 0.84, 1)
+theme_override_colors/font_color = Color(0.047087528, 0.045636624, 0.0115858745, 1)
 theme_override_font_sizes/font_size = 36
 text = "photobooth"
 horizontal_alignment = 1
 
-[node name="Subtitulo" type="Label" parent="Photobooth/Margen/Panel/Margen/Contenido"]
+[node name="Subtitulo" type="Label" parent="Photobooth/Margen/Panel/Margen/Contenido" unique_id=444969542]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.84, 0.86, 0.76, 1)
 text = "Your final form"
 horizontal_alignment = 1
 
-[node name="Retrato" type="TextureRect" parent="Photobooth/Margen/Panel/Margen/Contenido"]
+[node name="Retrato" type="TextureRect" parent="Photobooth/Margen/Panel/Margen/Contenido" unique_id=459718341]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Acciones" type="HBoxContainer" parent="Photobooth/Margen/Panel/Margen/Contenido"]
+[node name="Acciones" type="HBoxContainer" parent="Photobooth/Margen/Panel/Margen/Contenido" unique_id=1724840758]
 layout_mode = 2
 theme_override_constants/separation = 16
 alignment = 1
 
-[node name="Volver" type="Button" parent="Photobooth/Margen/Panel/Margen/Contenido/Acciones"]
+[node name="Volver" type="Button" parent="Photobooth/Margen/Panel/Margen/Contenido/Acciones" unique_id=158404999]
 custom_minimum_size = Vector2(110, 44)
 layout_mode = 2
 text = "Back"
 
-[node name="Reiniciar" type="Button" parent="Photobooth/Margen/Panel/Margen/Contenido/Acciones"]
+[node name="Reiniciar" type="Button" parent="Photobooth/Margen/Panel/Margen/Contenido/Acciones" unique_id=522112702]
 custom_minimum_size = Vector2(180, 44)
 layout_mode = 2
 text = "Restart Demo"
