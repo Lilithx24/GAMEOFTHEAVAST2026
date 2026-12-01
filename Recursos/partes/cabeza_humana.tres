@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://2lctbb4nv7lk" path="res://escenas/HUD/cabezaInventario.gd" id="1_pas1c"]
 [ext_resource type="Texture2D" uid="uid://c4qfufucooq3k" path="res://sprites/PERSONAJES/ENEMIGO1/cabezahumano.png" id="2_38c14"]
 
+[ext_resource type="ShaderMaterial" path="res://Recursos/vision/humana.tres" id="3_vision"]
+
 [resource]
 script = ExtResource("1_pas1c")
 evasion = 5
 modDmg = 2
 stamina = 1
+vision_material = ExtResource("3_vision")
 nombre = "Human Head"
 descripcion_habilidad = "Grants 5 evasion, 2 damage and 1 stamina"
 textura = ExtResource("2_38c14")

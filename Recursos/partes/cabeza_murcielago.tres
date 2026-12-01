@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://2lctbb4nv7lk" path="res://escenas/HUD/cabezaInventario.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://co5vatq66yalq" path="res://sprites/PARTES/CABEZAS/cabezamurcielago.png" id="2_textura"]
 
+[ext_resource type="ShaderMaterial" path="res://Recursos/vision/murcielago.tres" id="3_vision"]
+
 [resource]
 script = ExtResource("1_script")
 evasion = 10
 modDmgTemp = 1.5
 stamina = 1
+vision_material = ExtResource("3_vision")
 nombre = "Bat Head"
 descripcion_habilidad = "Grants 10 evasion, 1 stamina and 50% more damage to your first card each turn"
 textura = ExtResource("2_textura")

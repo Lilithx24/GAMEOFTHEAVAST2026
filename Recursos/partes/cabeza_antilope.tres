@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://2lctbb4nv7lk" path="res://escenas/HUD/cabezaInventario.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://cfo84ae8ni650" path="res://sprites/PARTES/CABEZAS/cabezaantilope.png" id="2_textura"]
 
+[ext_resource type="ShaderMaterial" path="res://Recursos/vision/antilope.tres" id="3_vision"]
+
 [resource]
 script = ExtResource("1_script")
 modDmgTemp = 2.0
 stamina = 1
+vision_material = ExtResource("3_vision")
+vision_fov_multiplicador = 1.45
 nombre = "Antelope Head"
 descripcion_habilidad = "Grants 1 stamina and 100% more damage to your first card each turn"
 textura = ExtResource("2_textura")

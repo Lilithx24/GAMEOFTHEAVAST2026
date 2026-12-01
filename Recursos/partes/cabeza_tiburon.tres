@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://2lctbb4nv7lk" path="res://escenas/HUD/cabezaInventario.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://doc88eyr5pjn7" path="res://sprites/PARTES/CABEZAS/cabezatiburonl.png" id="2_textura"]
 
+[ext_resource type="ShaderMaterial" path="res://Recursos/vision/tiburon.tres" id="3_vision"]
+
 [resource]
 script = ExtResource("1_script")
 modDmg = 5
 stamina = 1
+vision_material = ExtResource("3_vision")
+vision_fov_multiplicador = 1.65
 nombre = "Shark Head"
 descripcion_habilidad = "Grants 5 damage and 1 stamina"
 textura = ExtResource("2_textura")

@@ -3,11 +3,14 @@
 [ext_resource type="Script" uid="uid://2lctbb4nv7lk" path="res://escenas/HUD/cabezaInventario.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://cmr82qwp6yh80" path="res://sprites/PARTES/CABEZAS/cabezaserpiente1.png" id="2_textura"]
 
+[ext_resource type="ShaderMaterial" path="res://Recursos/vision/serpiente_1.tres" id="3_vision"]
+
 [resource]
 script = ExtResource("1_script")
 evasion = 5
 modDmg = 5
 modDmgTemp = 1.5
+vision_material = ExtResource("3_vision")
 nombre = "Snake Head 1"
 descripcion_habilidad = "Grants 5 evasion, 5 damage and 50% more damage to your first card each turn"
 textura = ExtResource("2_textura")

@@ -3,10 +3,13 @@
 [ext_resource type="Script" uid="uid://2lctbb4nv7lk" path="res://escenas/HUD/cabezaInventario.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dxeb2imdge22i" path="res://sprites/PARTES/CABEZAS/cabezapezabisal.png" id="2_textura"]
 
+[ext_resource type="ShaderMaterial" path="res://Recursos/vision/pez_abisal.tres" id="3_vision"]
+
 [resource]
 script = ExtResource("1_script")
 evasion = 10
 modDmg = 5
+vision_material = ExtResource("3_vision")
 nombre = "Abyssal fish Head"
 descripcion_habilidad = "Grants 10 evasion and 5 damage"
 textura = ExtResource("2_textura")
