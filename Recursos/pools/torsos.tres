@@ -1,15 +1,13 @@
-[gd_resource type="Resource" script_class="PoolPartes" format=3]
+[gd_resource type="Resource" script_class="PoolPartes" format=3 uid="uid://dwxhsdp3tccfl"]
 
-[ext_resource type="Script" path="res://escenas/Exploración/pool_partes.gd" id="1"]
-[ext_resource type="Script" path="res://escenas/HUD/parteInventario.gd" id="2"]
-[ext_resource type="Resource" path="res://Recursos/partes/torso_araña.tres" id="3"]
-[ext_resource type="Resource" path="res://Recursos/partes/torso_bobina.tres" id="4"]
-[ext_resource type="Resource" path="res://Recursos/partes/torso_furry.tres" id="5"]
-[ext_resource type="Resource" path="res://Recursos/partes/torso_humano.tres" id="6"]
-[ext_resource type="Resource" path="res://Recursos/partes/torso_mantis.tres" id="7"]
-[ext_resource type="Resource" path="res://Recursos/partes/torso_tanque.tres" id="8"]
+[ext_resource type="Script" uid="uid://de8pcrmnilijk" path="res://escenas/Exploración/pool_partes.gd" id="1"]
+[ext_resource type="Script" uid="uid://b1ux771lmrk8s" path="res://escenas/HUD/parteInventario.gd" id="2"]
+[ext_resource type="Resource" uid="uid://c08fynteeqjcq" path="res://Recursos/partes/torso_araña.tres" id="3"]
+[ext_resource type="Resource" uid="uid://gh0wkxg3x1vu" path="res://Recursos/partes/torso_bobina.tres" id="4"]
+[ext_resource type="Resource" uid="uid://bmdlvrok2cwo1" path="res://Recursos/partes/torso_furry.tres" id="5"]
+[ext_resource type="Resource" uid="uid://bb7eqn01lvajq" path="res://Recursos/partes/torso_humano.tres" id="6"]
+[ext_resource type="Resource" uid="uid://0d1orjnyntr8" path="res://Recursos/partes/torso_tanque.tres" id="8"]
 
 [resource]
 script = ExtResource("1")
-tipo = "torso"
-partes = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("7"), ExtResource("8")])
+partes = Array[ExtResource("2")]([ExtResource("3"), ExtResource("4"), ExtResource("5"), ExtResource("6"), ExtResource("8")])

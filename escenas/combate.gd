@@ -6,6 +6,7 @@ const ESCENA_PERSONAJE := preload("res://escenas/assetsCombate/personaje.tscn")
 const ESCENA_PARTE_PERSONAJE := preload("res://escenas/assetsCombate/assetsPersonaje/partePersonaje.tscn")
 const ESCENA_MUERTE := preload("res://escenas/PantallaMuerte/pantallaMuerte.tscn")
 const ESCENA_PLANTA_CERO := preload("res://escenas/Exploración/Pisos/PlantaCero.tscn")
+const ESCENA_VICTORIA := preload("res://escenas/PantallaVictoria/pantallaVictoria.tscn")
 
 var parteEnemigaSeleccionada: ParteEnemigo
 @onready var enemigo_actual: Enemigo = $Enemigo
@@ -288,9 +289,23 @@ func ganarCombate() -> void:
 	aviso_turno.hide()
 	aviso_esquiva.hide()
 	combate_terminado = true
+	
+	# Comprobamos antes de borrar enemigo_actual_id si el enemigo era el Boss
+	var es_boss: bool = EstadoPartida.enemigo_actual_id.to_lower().contains("boss") \
+		or enemigo_actual.name.to_lower().contains("boss")
+	
 	if not EstadoPartida.enemigo_actual_id.is_empty():
 		EstadoPartida.enemigos_derrotados[EstadoPartida.enemigo_actual_id] = true
 	EstadoPartida.enemigo_actual_id = ""
+	
+	if es_boss:
+		contenedor.hide()
+		var pantalla := ESCENA_VICTORIA.instantiate()
+		add_child(pantalla)
+		pantalla.reiniciarNivel.connect(EstadoPartida.reiniciarNivel)
+		get_tree().paused = true
+		return
+		
 	EstadoPartida.volver_de_combate = true
 	FundidoNegro.cambiar_escena(ESCENA_PLANTA_CERO)
 

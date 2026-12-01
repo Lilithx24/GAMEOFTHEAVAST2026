@@ -489,7 +489,7 @@ layout_mode = 0
 offset_right = 618.0
 offset_bottom = 28.0
 theme_override_font_sizes/font_size = 26
-text = "RatChange"
+text = "Rat Trades"
 autowrap_mode = 3
 
 [node name="Estado" type="Label" parent="Interfaz/Margen/Panel/Contenido" unique_id=852573944]
