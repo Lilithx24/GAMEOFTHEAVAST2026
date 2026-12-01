@@ -261,6 +261,17 @@ tag_requerido = "brazo"
 zona = "brazo"
 indice = 5
 
+[node name="AvisoTorso" type="Label" parent="Pantalla/Panel2" unique_id=812674140]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 73.0
+offset_right = 131.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.9142743, 0.87124306, 0.81666166, 1)
+theme_override_font_sizes/font_size = 15
+text = "I need a torso for my limbs..."
+autowrap_mode = 3
+
 [node name="Panel3" type="Panel" parent="Pantalla" unique_id=1289683167]
 layout_mode = 1
 anchors_preset = -1

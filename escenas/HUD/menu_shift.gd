@@ -11,7 +11,7 @@ const FILA_INVENTARIO := preload("res://escenas/HUD/fila_inventario.tscn")
 @onready var hoja: Control = %ZonaPersonaje
 @onready var zona_inventario: Control = %ColumnaInventario
 @onready var scroll: ScrollContainer = %ScrollInventario
-
+@onready var aviso_torso: Label = find_child("AvisoTorso", true, false)
 @onready var label_armadura: Label = $Pantalla/Armadura
 @onready var label_evasion: Label = $Pantalla/Evasion
 @onready var label_dano: Label = $"Pantalla/DañoExtra"
@@ -26,6 +26,8 @@ func _ready() -> void:
 	hide()
 	var items_vacios: Array[ParteInventario] = []
 	EstadoPartida.inicializar_inventario(items_vacios)
+	EstadoPartida.inventario_cambiado.connect(_actualizar_aviso_torso)
+	_actualizar_aviso_torso()
 	for slot: Slot in inventario.get_children():
 		_configurar_slot(slot)
 	for slot: Slot in hoja.get_children():
@@ -45,6 +47,10 @@ func _ready() -> void:
 func _seleccionar_categoria(indice: int) -> void:
 	pestanas.current_tab = indice
 	_actualizar_titulos()
+
+func _actualizar_aviso_torso() -> void:
+	if aviso_torso != null:
+		aviso_torso.visible = (EstadoPartida.equipo["torso"] == null)
 
 func actualizarTextoStats() -> void:
 	var cabeza: ParteInventario = EstadoPartida.equipo["cabeza"]

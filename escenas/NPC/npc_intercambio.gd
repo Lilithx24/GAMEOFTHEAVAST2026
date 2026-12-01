@@ -12,7 +12,7 @@ var entrando := false
 var pausa_anterior := false
 var menu: Node
 var voz = preload("res://escenas/Audio/voz_mercader.gd").new()
-
+@onready var titulo_dialogo: Label = $Dialogo/TituloDialogo
 # Variables para controlar el tutorial
 var en_tutorial := false
 var pagina_actual := 0
@@ -25,7 +25,24 @@ func _ready() -> void:
 	$Dialogo.theme = preload("res://escenas/NPC/estilo_intercambio.gd").crear_tema()
 	$Dialogo.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	$Dialogo.get_label().custom_minimum_size = Vector2(480, 80)
-	
+	$Dialogo.borderless = true
+	$Dialogo.dialog_close_on_escape = false
+
+	var etiqueta_texto: Label = $Dialogo.get_label()
+	var contenedor_padre: Node = etiqueta_texto.get_parent()
+	var columna := VBoxContainer.new()
+	columna.add_theme_constant_override("separation", 12)
+	contenedor_padre.add_child(columna)
+
+	titulo_dialogo.reparent(columna)
+	etiqueta_texto.reparent(columna)
+	var icono_vacio := ImageTexture.new()
+	$Dialogo.add_theme_icon_override("close", icono_vacio)
+	$Dialogo.add_theme_icon_override("close_pressed", icono_vacio)
+	$Dialogo.canceled.connect(func():
+		if en_tutorial:
+			$Dialogo.popup_centered(Vector2i(620, 200))
+	)
 	# Interceptamos el clic en el botón principal antes de que cierre el popup
 	$Dialogo.get_ok_button().pressed.connect(_al_pulsar_boton_principal)
 
@@ -53,12 +70,14 @@ func interactuar() -> void:
 	_entrar.call_deferred()
 
 func _pausar_y_abrir_dialogo() -> void:
+	
 	pausa_anterior = get_tree().paused
 	get_tree().paused = true
 	menu = get_tree().current_scene.get_node_or_null("MenuShift")
 	if menu != null:
 		menu.set_process_input(false)
 	$Dialogo.popup_centered(Vector2i(620, 200))
+	titulo_dialogo.text = titulo_tutorial
 	voz.hablar($Dialogo.dialog_text)
 
 func _actualizar_pagina_tutorial() -> void:

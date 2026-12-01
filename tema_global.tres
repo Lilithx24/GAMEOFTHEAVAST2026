@@ -5,9 +5,9 @@
 [ext_resource type="FontFile" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="3_u6dj7"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xxwib"]
-content_margin_left = 30.0
+content_margin_left = 10.0
 content_margin_top = 30.0
-content_margin_right = 30.0
+content_margin_right = 55.0
 content_margin_bottom = 30.0
 texture = ExtResource("1_xxwib")
 texture_margin_left = 24.0

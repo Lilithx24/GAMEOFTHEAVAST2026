@@ -11,6 +11,8 @@ static func papel() -> StyleBoxTexture:
 	estilo.set_content_margin_all(30)
 	return estilo
 
+
+
 static func recorte(tinte: Color) -> StyleBoxTexture:
 	var estilo := StyleBoxTexture.new()
 	estilo.texture = preload("res://sprites/INTERFAZ-MENU/boton2 (1).png")
@@ -57,6 +59,10 @@ static func crear_tema() -> Theme:
 	tema.set_stylebox("embedded_unfocused_border", "Window", borde_dialogo)
 	tema.set_stylebox("panel", "AcceptDialog", papel())
 	tema.set_color("title_color", "Window", TINTA)
+	var panel_dialogo := papel()
+	panel_dialogo.content_margin_left = 10
+	panel_dialogo.content_margin_right = 55
+	tema.set_stylebox("panel", "AcceptDialog", panel_dialogo)
 	var panel_tooltip := StyleBoxFlat.new()
 	panel_tooltip.bg_color = Color(0.91, 0.86, 0.76, 0.98)
 	panel_tooltip.border_color = TINTA
