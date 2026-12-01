@@ -5,6 +5,7 @@ signal murio
 signal esquivo
 signal vida_cambiada
 signal recibio_dano
+signal estado_aplicado(mensaje: String)
 
 ###### stats ######
 var vidaMax: int = 50
@@ -58,5 +59,8 @@ func setVidaActual(vida: int) -> int:
 	EstadoPartida.vida_actual_guardada = vidaActual
 	vida_cambiada.emit()
 	return vidaActual
+	
+func notificar_estado(mensaje: String) -> void:
+	estado_aplicado.emit(mensaje)
 	
 	

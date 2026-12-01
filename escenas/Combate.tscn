@@ -177,7 +177,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Temporizador" type="Timer" parent="PanelJugador/CanvasLayer/AvisoEsquiva" unique_id=560716489]
-wait_time = 0.85
+wait_time = 1.9849999999999999
 one_shot = true
 
 [node name="CapaCartas" type="CanvasLayer" parent="PanelJugador" unique_id=1171977994]

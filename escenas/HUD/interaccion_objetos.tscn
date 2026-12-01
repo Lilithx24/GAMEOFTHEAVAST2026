@@ -4,34 +4,33 @@
 [ext_resource type="AudioStream" uid="uid://dpd048ua3fjho" path="res://Audio/SFX/OpneBox1.mp3" id="2_audio"]
 [ext_resource type="AudioStream" uid="uid://58l02vvayq7c" path="res://Audio/SFX/OpneBox2.mp3" id="3_audio"]
 [ext_resource type="AudioStream" uid="uid://d346xmpkc31le" path="res://Audio/SFX/OpneBox3.mp3" id="4_audio"]
-
-[ext_resource type="Texture2D" path="res://sprites/INTERFAZ-MENU/boton1 (1).png" id="5_examinar"]
-[ext_resource type="Texture2D" path="res://sprites/INTERFAZ-MENU/boton2 (1).png" id="6_interactuar"]
-[ext_resource type="FontFile" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="7_fuente"]
+[ext_resource type="Texture2D" uid="uid://b6fqa52r6df0w" path="res://sprites/INTERFAZ-MENU/boton1 (1).png" id="5_examinar"]
+[ext_resource type="Texture2D" uid="uid://c8xkwjwbwv3rv" path="res://sprites/INTERFAZ-MENU/boton2 (1).png" id="6_interactuar"]
+[ext_resource type="FontFile" uid="uid://b74skot5133ph" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="7_fuente"]
 
 [sub_resource type="StyleBoxTexture" id="EstiloBoton"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
 texture = ExtResource("5_examinar")
 region_rect = Rect2(2040, 880, 960, 660)
-content_margin_left = 20.0
-content_margin_right = 20.0
-content_margin_top = 8.0
-content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxTexture" id="EstiloInteractuar"]
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
 texture = ExtResource("6_interactuar")
 region_rect = Rect2(220, 840, 1200, 740)
-content_margin_left = 20.0
-content_margin_right = 20.0
-content_margin_top = 8.0
-content_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxTexture" id="EstiloAviso"]
-texture = ExtResource("6_interactuar")
-region_rect = Rect2(220, 840, 1200, 740)
 content_margin_left = 22.0
 content_margin_top = 14.0
 content_margin_right = 22.0
 content_margin_bottom = 14.0
+texture = ExtResource("6_interactuar")
+region_rect = Rect2(220, 840, 1200, 740)
 
 [node name="InteraccionObjetos" type="CanvasLayer" unique_id=691026875]
 process_mode = 3
@@ -55,45 +54,45 @@ stream = ExtResource("4_audio")
 volume_db = -5.0
 bus = &"Efectos"
 
-[node name="Examinar" type="Button" parent="."]
+[node name="Examinar" type="Button" parent="." unique_id=1231016523]
 visible = false
 custom_minimum_size = Vector2(170, 52)
 offset_right = 170.0
 offset_bottom = 52.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_colors/font_focus_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16, 0.12, 0.08, 1)
 theme_override_fonts/font = ExtResource("7_fuente")
 theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.16, 0.12, 0.08, 1)
-theme_override_colors/font_hover_color = Color(0.16, 0.12, 0.08, 1)
-theme_override_colors/font_pressed_color = Color(0.16, 0.12, 0.08, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.16, 0.12, 0.08, 1)
-theme_override_colors/font_focus_color = Color(0.16, 0.12, 0.08, 1)
 theme_override_styles/normal = SubResource("EstiloBoton")
-theme_override_styles/hover = SubResource("EstiloBoton")
 theme_override_styles/pressed = SubResource("EstiloBoton")
+theme_override_styles/hover = SubResource("EstiloBoton")
 theme_override_styles/hover_pressed = SubResource("EstiloBoton")
 theme_override_styles/disabled = SubResource("EstiloBoton")
 theme_override_styles/focus = SubResource("EstiloBoton")
 text = "EXAMINE"
 
-[node name="Interactuar" type="Button" parent="."]
+[node name="Interactuar" type="Button" parent="." unique_id=30794533]
 visible = false
 custom_minimum_size = Vector2(190, 52)
 offset_right = 190.0
 offset_bottom = 52.0
 focus_mode = 0
 mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_colors/font_focus_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_colors/font_pressed_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_colors/font_hover_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.16, 0.12, 0.08, 1)
 theme_override_fonts/font = ExtResource("7_fuente")
 theme_override_font_sizes/font_size = 22
-theme_override_colors/font_color = Color(0.16, 0.12, 0.08, 1)
-theme_override_colors/font_hover_color = Color(0.16, 0.12, 0.08, 1)
-theme_override_colors/font_pressed_color = Color(0.16, 0.12, 0.08, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.16, 0.12, 0.08, 1)
-theme_override_colors/font_focus_color = Color(0.16, 0.12, 0.08, 1)
 theme_override_styles/normal = SubResource("EstiloInteractuar")
-theme_override_styles/hover = SubResource("EstiloInteractuar")
 theme_override_styles/pressed = SubResource("EstiloInteractuar")
+theme_override_styles/hover = SubResource("EstiloInteractuar")
 theme_override_styles/hover_pressed = SubResource("EstiloInteractuar")
 theme_override_styles/disabled = SubResource("EstiloInteractuar")
 theme_override_styles/focus = SubResource("EstiloInteractuar")
@@ -113,9 +112,8 @@ theme_override_styles/panel = SubResource("EstiloAviso")
 
 [node name="Texto" type="Label" parent="Aviso" unique_id=1687775391]
 layout_mode = 2
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("7_fuente")
 theme_override_colors/font_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_fonts/font = ExtResource("7_fuente")
 theme_override_font_sizes/font_size = 16
 text = "Found: Fly Head"
 horizontal_alignment = 1

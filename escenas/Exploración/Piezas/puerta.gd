@@ -63,5 +63,5 @@ func interactuar() -> void:
 
 func mensaje_bloqueo() -> String:
 	if requiere_llave_pasillo3 and not EstadoPartida.tiene_llave_pasillo3:
-		return "Closed, needs Key"
+		return "Closed, needs Key. Maybe that rat knows something..."
 	return ""

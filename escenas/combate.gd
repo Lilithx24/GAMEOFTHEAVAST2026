@@ -40,6 +40,7 @@ func _ready() -> void:
 	personaje.esquivo.connect(_mostrar_esquiva)
 	personaje.esquivo.connect(sonidos.reproducir.bind(&"esquiva_jugador"))
 	personaje.recibio_dano.connect(sonidos.reproducir.bind(&"golpe_jugador"))
+	personaje.estado_aplicado.connect(_mostrar_esquiva)
 	personaje.vida_cambiada.connect(actualizar_barraJ)
 	$PanelJugador/CanvasLayer/AvisoEsquiva.hide()
 	aplicarEstadísticas()

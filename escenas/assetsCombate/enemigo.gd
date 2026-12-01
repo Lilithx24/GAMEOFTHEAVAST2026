@@ -107,6 +107,7 @@ func parte_brazo_aleatoria() -> ParteEnemigo:
 
 
 func ataque(objetivo: Personaje, dmg: int, efectos: Array[String]) -> void:
+	print("Ataque enemigo con efectos: ", efectos)
 	var probImpacto: int = (100 - objetivo.evasion)
 	var tiradaAtaque: int = randi() % 100
 	if tiradaAtaque < probImpacto || objetivo.estados.has("atrapado"):
@@ -132,11 +133,14 @@ func ataque(objetivo: Personaje, dmg: int, efectos: Array[String]) -> void:
 			objetivo.sufrirDmg(dmg*(1 - 0.25 * debilEstado))
 		if "debil" in efectos:
 			objetivo.debilContador = objetivo.debilContador + 1
+			objetivo.notificar_estado("The enemy weakened you!")
 		if "stun" in efectos:
 			objetivo.stun = objetivo.stun + 1
+			objetivo.notificar_estado("The enemy stunned you!")
 		if "atrapar" in efectos:
 			if not objetivo.estados.has("atrapado"):
 				objetivo.estados.append("atrapado")
+			objetivo.notificar_estado("The enemy trapped you!")
 	else:
 		objetivo._esquivo()
 
