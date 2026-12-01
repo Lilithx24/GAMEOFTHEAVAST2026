@@ -30,7 +30,12 @@ func _ready() -> void:
 	# La carta conserva los datos del ataque de la pieza equipada.
 	etiquetaNombre.text = parte_origen.nombre if parte_origen != null else nombreSkill
 	etiquetaCoste.text = str(staSkill)
-	$VBoxContainer/Damage.text = "%d damage" % dmgSkill
+	
+	if "sanacion" in efectos:
+		$VBoxContainer/Damage.text = "%d heal" % dmgSkill
+	else:
+		$VBoxContainer/Damage.text = "%d damage" % dmgSkill
+		
 	if parte_origen:
 		$VBoxContainer/Imagen.texture = parte_origen.textura
 		tooltip_text = parte_origen.descripcion_habilidad

@@ -1,0 +1,193 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/TORSOSmenu.tres" id="1_xxwib"]
+[ext_resource type="Texture2D" path="res://sprites/INTERFAZ-MENU/boton2 (1).png" id="2_k77se"]
+[ext_resource type="FontFile" path="res://Assets/tox_typewriter/Tox Typewriter.ttf" id="3_u6dj7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xxwib"]
+content_margin_left = 30.0
+content_margin_top = 30.0
+content_margin_right = 30.0
+content_margin_bottom = 30.0
+texture = ExtResource("1_xxwib")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+region_rect = Rect2(1655, 245, 1465, 1900)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k77se"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_k77se")
+region_rect = Rect2(220, 840, 1200, 740)
+modulate_color = Color(0.9, 0.86, 0.77, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u6dj7"]
+bg_color = Color(0.27, 0.17, 0.09, 0.08)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.32)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5w0sq"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_k77se")
+region_rect = Rect2(220, 840, 1200, 740)
+modulate_color = Color(1.05, 1.02, 0.92, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a3mit"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_k77se")
+region_rect = Rect2(220, 840, 1200, 740)
+modulate_color = Color(0.8, 0.74, 0.61, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nbl46"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_k77se")
+region_rect = Rect2(220, 840, 1200, 740)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_inw6f"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_k77se")
+region_rect = Rect2(220, 840, 1200, 740)
+modulate_color = Color(0.8, 0.74, 0.61, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_00l87"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3ot36"]
+bg_color = Color(0.27, 0.17, 0.09, 0.06)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.24)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y00qh"]
+bg_color = Color(0.27, 0.17, 0.09, 0.18)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hh2lq"]
+bg_color = Color(0.27, 0.17, 0.09, 0.18)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.72)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ijgtg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_occio"]
+bg_color = Color(0.27, 0.17, 0.09, 0.18)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6gnhw"]
+bg_color = Color(0.27, 0.17, 0.09, 0.18)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.72)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aulrs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxgra"]
+bg_color = Color(0.27, 0.17, 0.09, 0.08)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.32)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7uodw"]
+bg_color = Color(0.27, 0.17, 0.09, 0.18)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.72)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6t0il"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3nn7p"]
+bg_color = Color(0.27, 0.17, 0.09, 0.18)
+border_width_bottom = 2
+border_color = Color(0.35, 0.17, 0.1, 0.72)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sic5j"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.91, 0.86, 0.76, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.2, 0.16, 0.11, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pyese"]
+content_margin_left = 30.0
+content_margin_top = 30.0
+content_margin_right = 30.0
+content_margin_bottom = 30.0
+texture = ExtResource("1_xxwib")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+expand_margin_top = 30.0
+region_rect = Rect2(1655, 245, 1465, 1900)
+
+[resource]
+default_font = ExtResource("3_u6dj7")
+default_font_size = 18
+AcceptDialog/styles/panel = SubResource("StyleBoxTexture_xxwib")
+Button/colors/font_color = Color(0.2, 0.16, 0.11, 1)
+Button/colors/font_disabled_color = Color(0.38, 0.33, 0.26, 0.65)
+Button/colors/font_focus_color = Color(0.2, 0.16, 0.11, 1)
+Button/colors/font_hover_color = Color(0.2, 0.16, 0.11, 1)
+Button/colors/font_hover_pressed_color = Color(0.2, 0.16, 0.11, 1)
+Button/colors/font_pressed_color = Color(0.2, 0.16, 0.11, 1)
+Button/colors/font_selected_color = Color(0.2, 0.16, 0.11, 1)
+Button/styles/disabled = SubResource("StyleBoxTexture_k77se")
+Button/styles/focus = SubResource("StyleBoxFlat_u6dj7")
+Button/styles/hover = SubResource("StyleBoxTexture_5w0sq")
+Button/styles/hover_pressed = SubResource("StyleBoxTexture_a3mit")
+Button/styles/normal = SubResource("StyleBoxTexture_nbl46")
+Button/styles/pressed = SubResource("StyleBoxTexture_inw6f")
+ItemList/colors/font_color = Color(0.2, 0.16, 0.11, 1)
+ItemList/colors/font_disabled_color = Color(0.38, 0.33, 0.26, 0.65)
+ItemList/colors/font_focus_color = Color(0.2, 0.16, 0.11, 1)
+ItemList/colors/font_hover_color = Color(0.2, 0.16, 0.11, 1)
+ItemList/colors/font_hover_pressed_color = Color(0.2, 0.16, 0.11, 1)
+ItemList/colors/font_pressed_color = Color(0.2, 0.16, 0.11, 1)
+ItemList/colors/font_selected_color = Color(0.2, 0.16, 0.11, 1)
+ItemList/styles/focus = SubResource("StyleBoxEmpty_00l87")
+ItemList/styles/hovered = SubResource("StyleBoxFlat_3ot36")
+ItemList/styles/hovered_selected = SubResource("StyleBoxFlat_y00qh")
+ItemList/styles/hovered_selected_focus = SubResource("StyleBoxFlat_hh2lq")
+ItemList/styles/panel = SubResource("StyleBoxEmpty_ijgtg")
+ItemList/styles/selected = SubResource("StyleBoxFlat_occio")
+ItemList/styles/selected_focus = SubResource("StyleBoxFlat_6gnhw")
+Label/colors/font_color = Color(0.2, 0.16, 0.11, 1)
+Label/colors/font_disabled_color = Color(0.38, 0.33, 0.26, 0.65)
+Label/colors/font_focus_color = Color(0.2, 0.16, 0.11, 1)
+Label/colors/font_hover_color = Color(0.2, 0.16, 0.11, 1)
+Label/colors/font_hover_pressed_color = Color(0.2, 0.16, 0.11, 1)
+Label/colors/font_pressed_color = Color(0.2, 0.16, 0.11, 1)
+Label/colors/font_selected_color = Color(0.2, 0.16, 0.11, 1)
+Oferta/base_type = &"Button"
+Oferta/styles/disabled = SubResource("StyleBoxEmpty_aulrs")
+Oferta/styles/hover = SubResource("StyleBoxFlat_qxgra")
+Oferta/styles/hover_pressed = SubResource("StyleBoxFlat_7uodw")
+Oferta/styles/normal = SubResource("StyleBoxEmpty_6t0il")
+Oferta/styles/pressed = SubResource("StyleBoxFlat_3nn7p")
+TooltipLabel/colors/font_color = Color(0.2, 0.16, 0.11, 1)
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_sic5j")
+Window/colors/title_color = Color(0.2, 0.16, 0.11, 1)
+Window/styles/embedded_border = SubResource("StyleBoxTexture_pyese")
+Window/styles/embedded_unfocused_border = SubResource("StyleBoxTexture_pyese")

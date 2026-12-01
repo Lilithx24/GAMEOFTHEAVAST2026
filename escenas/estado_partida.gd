@@ -15,6 +15,7 @@ var objetos_examinados: Dictionary = {}
 var recompensas_cajas: Dictionary = {}
 var estados_puertas: Dictionary = {}
 var intercambio_npc = preload("res://escenas/NPC/estado_intercambio.gd").new()
+const EstiloIntercambio = preload("res://escenas/NPC/estilo_intercambio.gd")
 var volver_de_intercambio: bool = false
 var tutorial_intercambio_visto := false
 var transform_jugador: Transform3D
@@ -47,8 +48,11 @@ var equipo: Dictionary = {
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
-
+	var tema := EstiloIntercambio.crear_tema()
+	ResourceSaver.save(tema, "res://tema_global.tres")
+	ProjectSettings.set_setting("gui/theme/custom", "")
+	ThemeDB.fallback_font = tema.default_font
+	ThemeDB.fallback_font_size = tema.default_font_size
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:

@@ -57,4 +57,15 @@ static func crear_tema() -> Theme:
 	tema.set_stylebox("embedded_unfocused_border", "Window", borde_dialogo)
 	tema.set_stylebox("panel", "AcceptDialog", papel())
 	tema.set_color("title_color", "Window", TINTA)
+	var panel_tooltip := StyleBoxFlat.new()
+	panel_tooltip.bg_color = Color(0.91, 0.86, 0.76, 0.98)
+	panel_tooltip.border_color = TINTA
+	panel_tooltip.set_border_width_all(2)
+	panel_tooltip.set_content_margin_all(10)
+	panel_tooltip.set_corner_radius_all(3)
+	tema.set_stylebox("panel", "TooltipPanel", panel_tooltip)
+	tema.set_color("font_color", "TooltipLabel", TINTA)
+	var arbol := Engine.get_main_loop() as SceneTree
+	if arbol != null and arbol.root != null:
+		arbol.root.theme = tema
 	return tema
