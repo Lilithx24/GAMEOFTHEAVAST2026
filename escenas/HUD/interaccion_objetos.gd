@@ -64,7 +64,7 @@ func _physics_process(_delta: float) -> void:
 	if interaccion_pendiente:
 		interaccion_pendiente = false
 		if _interaccion_accesible():
-			objetivo_interaccion.call("interactuar")
+			_ejecutar_interaccion(objetivo_interaccion)
 		_ocultar_boton()
 		return
 
@@ -103,6 +103,17 @@ func _physics_process(_delta: float) -> void:
 	var punto := camara.unproject_position(objetivo.punto_interaccion())
 	var limite := get_viewport().get_visible_rect().size - boton.size
 	boton.position = (punto - boton.size / 2.0).clamp(Vector2.ZERO, limite.max(Vector2.ZERO))
+
+
+func _ejecutar_interaccion(candidato: Node3D) -> void:
+	if candidato.has_method("mensaje_bloqueo"):
+		var mensaje: String = candidato.call("mensaje_bloqueo")
+		if not mensaje.is_empty():
+			texto.text = mensaje
+			aviso.show()
+			temporizador.start()
+			return
+	candidato.call("interactuar")
 
 
 func _mostrar_interaccion(impacto: Dictionary) -> void:

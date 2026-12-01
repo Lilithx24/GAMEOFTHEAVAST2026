@@ -3,6 +3,7 @@ extends Node3D
 @export var angulo_apertura: float = 90.0
 @export var duracion: float = 0.5
 @export var duracion_apertura: float = 1.3
+@export var requiere_llave_pasillo3 := false
 
 @onready var bisagra: Node3D = $Bisagra
 @onready var sonido_apertura: AudioStreamPlayer = $SonidoApertura
@@ -20,7 +21,7 @@ func _ready() -> void:
 	while nivel.get_parent() != get_tree().root:
 		nivel = nivel.get_parent()
 	clave_estado = "%s::%s" % [nivel.scene_file_path, nivel.get_path_to(self)]
-	abierta = EstadoPartida.estados_puertas.get(clave_estado, false)
+	abierta = EstadoPartida.estados_puertas.get(clave_estado, false) and mensaje_bloqueo().is_empty()
 	if abierta:
 		bisagra.rotation.y = giro_cerrado + deg_to_rad(angulo_apertura)
 
@@ -34,7 +35,7 @@ func puede_interactuar_con(cuerpo: Node) -> bool:
 
 
 func interactuar() -> void:
-	if animando:
+	if animando or not mensaje_bloqueo().is_empty():
 		return
 
 	animando = true
@@ -58,3 +59,9 @@ func interactuar() -> void:
 
 	await movimiento.finished
 	animando = false
+
+
+func mensaje_bloqueo() -> String:
+	if requiere_llave_pasillo3 and not EstadoPartida.tiene_llave_pasillo3:
+		return "Closed, needs Key"
+	return ""

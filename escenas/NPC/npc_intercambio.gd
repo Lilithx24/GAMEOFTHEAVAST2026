@@ -11,24 +11,20 @@ extends Node3D
 var entrando := false
 var pausa_anterior := false
 var menu: Node
+var voz = preload("res://escenas/Audio/voz_mercader.gd").new()
 
 # Variables para controlar el tutorial
 var en_tutorial := false
 var pagina_actual := 0
-var titulo_original := ""
-var texto_espera_original := ""
-var boton_ok_texto_original := ""
 
 func _ready() -> void:
+	voz.name = "VozMercader"
+	add_child(voz)
+	$Dialogo.visibility_changed.connect(_al_cambiar_visibilidad_dialogo)
 	$Dialogo.unresizable = true
 	$Dialogo.theme = preload("res://escenas/NPC/estilo_intercambio.gd").crear_tema()
 	$Dialogo.get_label().autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	$Dialogo.get_label().custom_minimum_size = Vector2(480, 80)
-	
-	# Guardamos los valores originales configurados en el Inspector
-	titulo_original = $Dialogo.title
-	texto_espera_original = $Dialogo.dialog_text
-	boton_ok_texto_original = $Dialogo.ok_button_text
 	
 	# Interceptamos el clic en el botón principal antes de que cierre el popup
 	$Dialogo.get_ok_button().pressed.connect(_al_pulsar_boton_principal)
@@ -52,16 +48,7 @@ func interactuar() -> void:
 		_pausar_y_abrir_dialogo()
 		return
 	
-	# 2. ¿No está disponible el intercambio? (Tu lógica original)
-	if not EstadoPartida.intercambio_npc.disponible(EstadoPartida):
-		en_tutorial = false
-		$Dialogo.title = titulo_original
-		$Dialogo.dialog_text = texto_espera_original
-		$Dialogo.ok_button_text = boton_ok_texto_original
-		_pausar_y_abrir_dialogo()
-		return
-	
-	# 3. Entrar directo al intercambio
+	# La llave y su contador siguen disponibles aunque ya se haya hecho el trade.
 	entrando = true
 	_entrar.call_deferred()
 
@@ -72,6 +59,7 @@ func _pausar_y_abrir_dialogo() -> void:
 	if menu != null:
 		menu.set_process_input(false)
 	$Dialogo.popup_centered(Vector2i(620, 200))
+	voz.hablar($Dialogo.dialog_text)
 
 func _actualizar_pagina_tutorial() -> void:
 	$Dialogo.dialog_text = paginas_tutorial[pagina_actual]
@@ -88,20 +76,18 @@ func _al_pulsar_boton_principal() -> void:
 	if pagina_actual < paginas_tutorial.size():
 		_actualizar_pagina_tutorial()
 		$Dialogo.popup_centered(Vector2i(620, 200))
+		voz.hablar($Dialogo.dialog_text)
 	else:
 		# Tutorial terminado
 		en_tutorial = false
 		EstadoPartida.intercambio_npc.tutorial_visto = true
 		_cerrar_dialogo()
 		
-		# Evaluamos qué toca hacer ahora (abrir intercambio o mostrar espera)
-		if EstadoPartida.intercambio_npc.disponible(EstadoPartida):
-			entrando = true
-			_entrar.call_deferred()
-		else:
-			interactuar()
+		entrando = true
+		_entrar.call_deferred()
 
 func _entrar() -> void:
+	voz.detener()
 	var escena_intercambio := load("res://escenas/NPC/Intercambio.tscn") as PackedScene
 	if escena_intercambio == null:
 		entrando = false
@@ -127,6 +113,12 @@ func _entrar() -> void:
 func _cerrar_dialogo() -> void:
 	if en_tutorial:
 		return
+	voz.detener()
 	get_tree().paused = pausa_anterior
 	if is_instance_valid(menu):
 		menu.set_process_input(true)
+
+
+func _al_cambiar_visibilidad_dialogo() -> void:
+	if not $Dialogo.visible:
+		voz.detener()

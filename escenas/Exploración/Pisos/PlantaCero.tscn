@@ -479,6 +479,7 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 5.1, 0, -10)
 
 [node name="Puerta_C_Pasillo3" parent="PisoCero/Puertas" unique_id=1289524763 instance=ExtResource("3_r1rcf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -24.9)
+requiere_llave_pasillo3 = true
 
 [node name="Suelos" type="Node3D" parent="PisoCero" unique_id=1029452316]
 
@@ -563,7 +564,6 @@ material_override = ExtResource("4_blcy7")
 mesh = SubResource("BoxMesh_c3obi")
 
 [node name="Techos" type="Node3D" parent="PisoCero" unique_id=2146880121]
-visible = false
 
 [node name="TechoSalaInicio" type="MeshInstance3D" parent="PisoCero/Techos" unique_id=973707007]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.25, 0)
@@ -2357,8 +2357,10 @@ target_position = Vector3(0, 0, -16)
 collision_mask = 257
 collide_with_areas = true
 
-[node name="OmniLight3D" type="OmniLight3D" parent="PisoCero/Jugador" unique_id=711460390]
-omni_range = 20.0
+[node name="LuzJugador" type="SpotLight3D" parent="PisoCero/Jugador/Camera3D" unique_id=711460390]
+editor_description = "Luz de apoyo de la cámara: usa el cupo de SpotLight para no competir con las lámparas Omni en Compatibility."
+spot_range = 20.0
+spot_angle = 75.0
 
 [node name="Gestor de Audio" type="Node3D" parent="PisoCero/Jugador" unique_id=169478429]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.371139e-07, -1.2, -10)

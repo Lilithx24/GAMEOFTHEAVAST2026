@@ -1,7 +1,15 @@
 extends Node
 signal inventario_cambiado
+signal progreso_llave_cambiado
 
 const ESCENA_NIVEL := "res://escenas/Exploración/Pisos/PlantaCero.tscn"
+const DERROTAS_PARA_LLAVE := 3
+const ENEMIGOS_PARA_LLAVE := [
+	"planta_cero_enemigo_1", "planta_cero_enemigo_2",
+	"planta_cero_enemigo_3", "planta_cero_enemigo_4",
+]
+
+var tiene_llave_pasillo3 := false
 
 var objetos_examinados: Dictionary = {}
 var recompensas_cajas: Dictionary = {}
@@ -58,7 +66,7 @@ func obtener_capacidad_brazos() -> int:
 	if torso == null:
 		return 0
 
-	return clampi(torso.slotsBrazos, 2, TorsoInventario.MAX_BRAZOS)
+	return clampi(torso.slotsBrazos, 1, TorsoInventario.MAX_BRAZOS)
 
 func inicializar_inventario(items: Array[ParteInventario]) -> void:
 	if inventario_inicializado:
@@ -203,6 +211,34 @@ func _ajustar_a_torso() -> void:
 			brazos_equipados[i] = null
 
 
+func registrar_enemigo_derrotado(id_enemigo: String) -> void:
+	if id_enemigo.is_empty() or enemigos_derrotados.get(id_enemigo, false):
+		return
+	enemigos_derrotados[id_enemigo] = true
+	progreso_llave_cambiado.emit()
+
+
+func enemigos_derrotados_para_llave() -> int:
+	var cantidad := 0
+	for id_enemigo in ENEMIGOS_PARA_LLAVE:
+		if enemigos_derrotados.get(id_enemigo, false):
+			cantidad += 1
+	return cantidad
+
+
+func puede_recoger_llave() -> bool:
+	return not tiene_llave_pasillo3 and enemigos_derrotados_para_llave() >= DERROTAS_PARA_LLAVE
+
+
+func recoger_llave() -> bool:
+	if not puede_recoger_llave():
+		return false
+	# Objeto de progreso: no ocupa huecos ni se puede entregar al mercader.
+	tiene_llave_pasillo3 = true
+	progreso_llave_cambiado.emit()
+	return true
+
+
 func reiniciarDemo() -> void:
 	reiniciarNivel("res://escenas/Inicio/ComicInicio.tscn")
 
@@ -222,6 +258,8 @@ func reiniciarNivel(escena_destino: String = ESCENA_NIVEL) -> void:
 	intercambio_npc.reiniciar()
 	volver_de_intercambio = false
 	enemigos_derrotados.clear()
+	tiene_llave_pasillo3 = false
+	progreso_llave_cambiado.emit()
 	enemigo_actual_id = ""
 	tipo_enemigo_actual = 0
 	volver_de_combate = false

@@ -4,6 +4,7 @@ extends Node
 signal murio
 signal esquivo
 signal vida_cambiada
+signal recibio_dano
 
 ###### stats ######
 var vidaMax: int = 50
@@ -41,6 +42,8 @@ func actualizar_barra() -> void:
 func sufrirDmg(damage: int):
 	var reduccion: float = proteccion / 100.0          
 	var danoFinal: float = damage * (1.0 - reduccion)  
+	if clampi(int(vidaActual - danoFinal), 0, vidaMax) < vidaActual:
+		recibio_dano.emit()
 	setVidaActual(vidaActual - danoFinal)
 		
 	if vidaActual <= 0:

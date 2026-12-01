@@ -492,6 +492,28 @@ theme_override_font_sizes/font_size = 26
 text = "Rat Trades"
 autowrap_mode = 3
 
+[node name="Llave" type="HBoxContainer" parent="Interfaz/Margen/Panel/Contenido"]
+layout_mode = 0
+offset_left = 235.0
+offset_right = 582.0
+offset_bottom = 34.0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="ContadorLlave" type="Label" parent="Interfaz/Margen/Panel/Contenido/Llave"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "0/3 enemies defeated"
+
+[node name="ObtenerLlave" type="Button" parent="Interfaz/Margen/Panel/Contenido/Llave"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(115, 34)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+disabled = true
+text = "Get key"
+
 [node name="Estado" type="Label" parent="Interfaz/Margen/Panel/Contenido" unique_id=852573944]
 unique_name_in_owner = true
 layout_mode = 0

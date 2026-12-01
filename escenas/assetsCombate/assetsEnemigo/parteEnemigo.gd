@@ -9,6 +9,7 @@ var sprite_origen: Sprite2D
 var mascara: BitMap
 
 signal parteDestruida(datos: DatosParte)
+signal recibio_dano
 signal carta_soltada(skill: Skill, parte: ParteEnemigo)
 
 # Called when the node enters the scene tree for the first time.
@@ -47,6 +48,8 @@ func _process(_delta: float) -> void:
 func sufrirDmg(damage: int):
 	var reduccion: float = datos.proteccion / 100.0          
 	var danoFinal: float = damage * (1.0 - reduccion)  
+	if clampi(int(vidaActual - danoFinal), 0, datos.vidaMax) < vidaActual:
+		recibio_dano.emit()
 	var nuevaVida = setVidaActual(vidaActual - danoFinal)
 	print("vida restante: ", nuevaVida)
 

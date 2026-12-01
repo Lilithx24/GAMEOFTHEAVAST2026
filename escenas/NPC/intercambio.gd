@@ -17,14 +17,22 @@ var botones: Array[Button] = []
 var ocupado := false
 var terminado := false
 var cargando_nivel := false
+var voz = preload("res://escenas/Audio/voz_mercader.gd").new()
 
 @onready var lista: ItemList = %Inventario
 @onready var aceptar: Button = %Aceptar
 @onready var salir: Button = %Salir
 @onready var resumen: Label = %Resumen
 @onready var estado_texto: Label = %Estado
+@onready var contador_llave: Label = %ContadorLlave
+@onready var boton_llave: Button = %ObtenerLlave
 
 func _ready() -> void:
+	voz.name = "VozMercader"
+	add_child(voz)
+	boton_llave.pressed.connect(_recoger_llave)
+	EstadoPartida.progreso_llave_cambiado.connect(_actualizar_llave)
+	_actualizar_llave()
 	# Precargamos el nivel en segundo plano mientras el jugador mira el menú
 	ResourceLoader.load_threaded_request(EstadoPartida.ESCENA_NIVEL)
 	
@@ -48,6 +56,18 @@ func _ready() -> void:
 		estado_texto.text = mensaje_espera if not EstadoPartida.intercambio_npc.disponible(EstadoPartida) else mensaje_sin_ofertas
 	if fuentes.is_empty():
 		resumen.text = mensaje_sin_piezas
+	voz.hablar(estado_texto.text)
+
+func _actualizar_llave() -> void:
+	contador_llave.text = "%d/3 enemies defeated" % EstadoPartida.enemigos_derrotados_para_llave()
+	boton_llave.disabled = not EstadoPartida.puede_recoger_llave()
+	boton_llave.text = "Key obtained" if EstadoPartida.tiene_llave_pasillo3 else "Get key"
+
+
+func _recoger_llave() -> void:
+	if EstadoPartida.recoger_llave():
+		voz.hablar("Here's your key.")
+
 
 func _cargar_piezas() -> void:
 	for i in EstadoPartida.inventario.size():
@@ -85,6 +105,7 @@ func _aceptar() -> void:
 	var recibida: ParteInventario = EstadoPartida.intercambio_npc.ofertas[opcion]
 	if not EstadoPartida.intercambio_npc.entregar(EstadoPartida, fuente.zona, fuente.indice, fuente.pieza, opcion):
 		resumen.text = mensaje_no_disponible
+		voz.hablar(resumen.text)
 		aceptar.disabled = true
 		return
 	ocupado = true
@@ -96,6 +117,7 @@ func _aceptar() -> void:
 		boton.disabled = true
 	resumen.text = mensaje_trato_hecho.format({"recibida": recibida.nombre})
 	estado_texto.text = mensaje_despedida
+	voz.hablar(resumen.text + " " + estado_texto.text)
 	await $NPC1.aceptar()
 	ocupado = false
 	salir.disabled = false
@@ -104,6 +126,7 @@ func _aceptar() -> void:
 func _salir() -> void:
 	if ocupado:
 		return
+	voz.detener()
 	
 	if has_meta("nivel_guardado"):
 		var nivel: Node = get_meta("nivel_guardado")

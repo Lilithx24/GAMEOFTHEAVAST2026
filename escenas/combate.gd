@@ -16,6 +16,7 @@ var turno_enemigo := false
 var resolviendo_carta := false
 var partes_usadas: Dictionary = {}
 var skillSolicitada: bool = false
+var sonidos = preload("res://escenas/Audio/sonidos_combate.gd").new()
 @onready var barra_vida: ProgressBar = $PanelJugador/CanvasLayer/Interfaz/ProgressBarJ
 @onready var contenedor = $PanelJugador/CapaCartas/ManoCartas
 @onready var aviso_turno: Control = $PanelJugador/CanvasLayer/AvisoTurno
@@ -28,12 +29,17 @@ var skillSolicitada: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	sonidos.name = "SonidosCombate"
+	add_child(sonidos)
 	contenedor = $PanelJugador/CapaCartas/ManoCartas
 	enemigo_actual.configurar_apariencia(EstadoPartida.tipo_enemigo_actual)
 	for parte in enemigo_actual.partes:
 		parte.carta_soltada.connect(_on_carta_soltada)
+		parte.recibio_dano.connect(sonidos.reproducir.bind(&"golpe_enemigo"))
 	personaje = crearPersonaje(EstadoPartida.obtener_vida_maxima(), [])
 	personaje.esquivo.connect(_mostrar_esquiva)
+	personaje.esquivo.connect(sonidos.reproducir.bind(&"esquiva_jugador"))
+	personaje.recibio_dano.connect(sonidos.reproducir.bind(&"golpe_jugador"))
 	personaje.vida_cambiada.connect(actualizar_barraJ)
 	$PanelJugador/CanvasLayer/AvisoEsquiva.hide()
 	aplicarEstadísticas()
@@ -188,6 +194,7 @@ func _onSkillElegida(dmg: int, sta: int, efectos: Array[String]) -> void:
 				parteEnemigaSeleccionada.datos.estados.append("atrapado")
 	elif "sanacion" not in efectos and (dmg > 0 or "debil" in efectos or "stun" in efectos or "atrapar" in efectos):
 		_mostrar_esquiva("Enemy Dodged")
+		sonidos.reproducir(&"esquiva_enemigo")
 	if "sanacion" in efectos:
 		personaje.setVidaActual(personaje.vidaActual + dmg)
 		personaje.actualizar_barra()
@@ -296,7 +303,7 @@ func ganarCombate() -> void:
 	var es_boss: bool = enemigo_actual.tipo_enemigo == 4
 	
 	if not EstadoPartida.enemigo_actual_id.is_empty():
-		EstadoPartida.enemigos_derrotados[EstadoPartida.enemigo_actual_id] = true
+		EstadoPartida.registrar_enemigo_derrotado(EstadoPartida.enemigo_actual_id)
 	EstadoPartida.enemigo_actual_id = ""
 	
 	if es_boss:
@@ -319,9 +326,9 @@ func _on_personaje_murio() -> void:
 	combate_terminado = true   # bloquea cartas y fin de turno
 	contenedor.hide()
 	
-	# Detiene cualquier AudioStreamPlayer que esté sonando en la escena o autoloads
+	# Detener el resto del audio sin cortar el impacto que acaba de causar la muerte.
 	for reproductor in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
-		if reproductor.playing:
+		if reproductor.playing and not sonidos.is_ancestor_of(reproductor):
 			reproductor.stop()
 			
 	var pantalla := ESCENA_MUERTE.instantiate()
