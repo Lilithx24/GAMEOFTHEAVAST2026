@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://2lctbb4nv7lk" path="res://escenas/HUD/cabezaInventario.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://dbtbcbpnp6swh" path="res://sprites/PARTES/CABEZAS/cabezacamara.png" id="2_textura"]
-
-[ext_resource type="ShaderMaterial" path="res://Recursos/vision/camara.tres" id="3_vision"]
+[ext_resource type="Material" path="res://Recursos/vision/camara.tres" id="3_vision"]
 
 [resource]
 script = ExtResource("1_script")

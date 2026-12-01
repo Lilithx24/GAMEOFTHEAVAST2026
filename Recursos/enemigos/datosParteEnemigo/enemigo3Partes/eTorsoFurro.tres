@@ -5,7 +5,6 @@
 [resource]
 script = ExtResource("1_lil0d")
 vidaMax = 80
-tags = Array[String](["brazo"])
 proteccion = 20.0
 dmg = 0
 ruta_sprite = NodePath("Cuerpo/Pieza4/Sprite")

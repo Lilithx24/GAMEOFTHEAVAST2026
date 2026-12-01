@@ -9,7 +9,8 @@ var _multiplicador_actual: float = -1.0
 
 
 func _ready() -> void:
-	EstadoPartida.inventario_cambiado.connect(_actualizar_vision)
+	if not EstadoPartida.inventario_cambiado.is_connected(_actualizar_vision):
+		EstadoPartida.inventario_cambiado.connect(_actualizar_vision)
 	_actualizar_vision()
 	# La cámara activa puede terminar de registrarse después de este CanvasLayer.
 	_actualizar_vision.call_deferred()
@@ -26,7 +27,12 @@ func _actualizar_vision() -> void:
 
 
 func _actualizar_fov(multiplicador: float) -> void:
-	var camara := get_viewport().get_camera_3d()
+	if not is_inside_tree():
+		return
+	var vp := get_viewport()
+	if vp == null:
+		return
+	var camara := vp.get_camera_3d()
 	if camara == null:
 		return
 	if camara != _camara:
@@ -34,10 +40,10 @@ func _actualizar_fov(multiplicador: float) -> void:
 		_camara = camara
 		_fov_original = camara.fov
 		_multiplicador_actual = -1.0
-	# Cambiar un brazo no debe reiniciar el FOV animado de la transición de combate.
 	if not is_equal_approx(multiplicador, _multiplicador_actual):
 		_camara.fov = clampf(_fov_original * multiplicador, 1.0, 110.0)
 		_multiplicador_actual = multiplicador
+	
 
 
 func _restaurar_fov() -> void:

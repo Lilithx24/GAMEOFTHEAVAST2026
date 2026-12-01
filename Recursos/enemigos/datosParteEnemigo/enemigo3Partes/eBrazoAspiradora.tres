@@ -9,5 +9,6 @@ vital = false
 tags = Array[String](["brazo"])
 efectos = Array[String](["debil"])
 evasion = 10
+dmg = 15
 ruta_sprite = NodePath("Cuerpo/Pieza2/Sprite")
 metadata/_custom_type_script = "uid://kt7vd375fdjt"

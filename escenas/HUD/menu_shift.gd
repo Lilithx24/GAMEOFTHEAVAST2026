@@ -12,6 +12,10 @@ const FILA_INVENTARIO := preload("res://escenas/HUD/fila_inventario.tscn")
 @onready var zona_inventario: Control = %ColumnaInventario
 @onready var scroll: ScrollContainer = %ScrollInventario
 
+@onready var label_armadura: Label = $Pantalla/Armadura
+@onready var label_evasion: Label = $Pantalla/Evasion
+@onready var label_dano: Label = $"Pantalla/DañoExtra"
+
 var pausa_anterior: bool = false
 var actualizacion_pendiente: bool = false
 var filas_temporales: Dictionary = {}
@@ -42,6 +46,24 @@ func _seleccionar_categoria(indice: int) -> void:
 	pestanas.current_tab = indice
 	_actualizar_titulos()
 
+func actualizarTextoStats() -> void:
+	var cabeza: ParteInventario = EstadoPartida.equipo["cabeza"]
+	var piernas: ParteInventario = EstadoPartida.equipo["piernas"]
+	var torso: ParteInventario = EstadoPartida.equipo["torso"]
+
+	###### aplicar los bufos a las estadísticas de los items ######
+	var tEvasion =  stat(cabeza, "evasion") + stat(piernas, "evasion") + stat(torso, "evasion")
+	var tProteccion = stat(cabeza, "proteccion") + stat(piernas, "proteccion") + stat(torso, "proteccion") 
+	var tModDmg = stat(cabeza, "modDmg") + stat(piernas, "modDmg")
+	label_armadura.text = "ARMOR: %d" % [tProteccion]
+	label_evasion.text = "EVASION: %d" % [tEvasion]
+	label_dano.text = "ExTRA DAMAGE: %d" % [tModDmg]
+
+func stat(pieza: ParteInventario, nombre: String):
+	if pieza == null:
+		return 0
+	var valor = pieza.get(nombre)
+	return valor if valor != null else 0
 
 func _actualizar_titulos() -> void:
 	for indice in CATEGORIAS.size():
@@ -83,6 +105,7 @@ func _actualizar_inventario() -> void:
 			inventario.add_child(fila)
 			_configurar_slot(fila)
 			filas_temporales[id] = fila
+	actualizarTextoStats()
 
 	if pestanas.current_tab < hojas_categoria.size():
 		hoja_inventario.texture = hojas_categoria[pestanas.current_tab]

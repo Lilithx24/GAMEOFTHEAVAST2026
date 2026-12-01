@@ -7,7 +7,8 @@
 [ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/ARMSmenu.tres" id="4_ddqe8"]
 [ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/LEGSmenu.tres" id="5_pwsoi"]
 [ext_resource type="PackedScene" uid="uid://cfa14xa7pq4wh" path="res://escenas/HUD/slot.tscn" id="5_slot"]
-[ext_resource type="PackedScene" path="res://escenas/HUD/fila_inventario.tscn" id="6_fila"]
+[ext_resource type="PackedScene" uid="uid://djfktsvc0rpma" path="res://escenas/HUD/fila_inventario.tscn" id="6_fila"]
+[ext_resource type="FontFile" uid="uid://dp5jlm2s8cwv2" path="res://Assets/fuenteMaquinaEscribir/mytype.ttf" id="9_f75j8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8042i"]
 texture = ExtResource("2_kn11p")
@@ -460,3 +461,33 @@ theme_override_styles/hover_pressed = SubResource("SinFondo")
 theme_override_styles/disabled = SubResource("SinFondo")
 theme_override_styles/focus = SubResource("SinFondo")
 toggle_mode = true
+
+[node name="Evasion" type="Label" parent="Pantalla" unique_id=103420553]
+layout_mode = 0
+offset_left = 239.0
+offset_top = 93.0
+offset_right = 279.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.8117647, 0.9607843, 0.8980392, 1)
+theme_override_fonts/font = ExtResource("9_f75j8")
+theme_override_font_sizes/font_size = 14
+
+[node name="Armadura" type="Label" parent="Pantalla" unique_id=622597383]
+layout_mode = 0
+offset_left = 429.0
+offset_top = 93.0
+offset_right = 469.0
+offset_bottom = 116.0
+theme_override_colors/font_color = Color(0.8117647, 0.9607843, 0.8980392, 1)
+theme_override_fonts/font = ExtResource("9_f75j8")
+theme_override_font_sizes/font_size = 14
+
+[node name="DañoExtra" type="Label" parent="Pantalla" unique_id=1134033475]
+layout_mode = 0
+offset_left = 318.0
+offset_top = 114.0
+offset_right = 358.0
+offset_bottom = 137.0
+theme_override_colors/font_color = Color(0.8117647, 0.9607843, 0.8980392, 1)
+theme_override_fonts/font = ExtResource("9_f75j8")
+theme_override_font_sizes/font_size = 14
