@@ -11,6 +11,6 @@ staSkill = 1
 usosTotales = 5
 efectos = Array[String](["atrapar", "debil"])
 nombre = "Mechanical Arm"
-descripcion_habilidad = "Deals 10 damage"
+descripcion_habilidad = "Deals 10 damage, weakens and traps"
 textura = ExtResource("2_textura")
 tags = Array[String](["brazo"])
