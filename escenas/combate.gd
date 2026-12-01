@@ -53,6 +53,7 @@ func _ready() -> void:
 
 func _solicitar_skills() -> void:
 	skillSolicitada = true
+	_retirar_cartas_huerfanas()
 	aplicarEstadísticas()
 	
 	
