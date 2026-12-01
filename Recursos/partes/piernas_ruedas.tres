@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_4m1yh")
 stamina = 1
-nombre = "Piernas de ruedas"
+nombre = "Wheels"
 descripcion_habilidad = "Grants 1 stamina"
 textura = ExtResource("2_textura")
 tags = Array[String](["piernas"])

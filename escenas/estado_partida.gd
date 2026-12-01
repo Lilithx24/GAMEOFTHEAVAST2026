@@ -203,10 +203,17 @@ func _ajustar_a_torso() -> void:
 			brazos_equipados[i] = null
 
 
-func reiniciarNivel() -> void:
+func reiniciarDemo() -> void:
+	reiniciarNivel("res://escenas/Inicio/ComicInicio.tscn")
+
+
+func reiniciarNivel(escena_destino: String = ESCENA_NIVEL) -> void:
 	inventario.clear()
 	inventario_inicializado = false
 	inventario_temporal.clear()
+	siguiente_hueco_temporal = 0
+	tutorial_intercambio_visto = false
+	menu_abierto = ""
 	equipo = {"cabeza": null, "torso": null, "piernas": null}
 	brazos_equipados.clear()
 	objetos_examinados.clear()
@@ -219,7 +226,7 @@ func reiniciarNivel() -> void:
 	tipo_enemigo_actual = 0
 	volver_de_combate = false
 	transform_jugador = Transform3D()   # posición inicial
-	get_tree().paused = false
-	get_tree().change_scene_to_file(ESCENA_NIVEL)
-	inventario_cambiado.emit()
 	vida_actual_guardada = -1
+	get_tree().paused = false
+	get_tree().change_scene_to_file(escena_destino)
+	inventario_cambiado.emit()

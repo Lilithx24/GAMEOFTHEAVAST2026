@@ -4,9 +4,9 @@ extends Node2D
 const ESCENA_SKILL := preload("res://escenas/assetsCombate/skill.tscn")
 const ESCENA_PERSONAJE := preload("res://escenas/assetsCombate/personaje.tscn")
 const ESCENA_PARTE_PERSONAJE := preload("res://escenas/assetsCombate/assetsPersonaje/partePersonaje.tscn")
-const ESCENA_MUERTE := preload("res://escenas/PantallaMuerte/pantallaMuerte.tscn")
+const ESCENA_MUERTE := preload("res://escenas/PantallaMuerte/PantallaMuerte.tscn")
 const ESCENA_PLANTA_CERO := preload("res://escenas/Exploración/Pisos/PlantaCero.tscn")
-const ESCENA_VICTORIA := preload("res://escenas/PantallaVictoria/pantallaVictoria.tscn")
+const ESCENA_VICTORIA := preload("res://escenas/PantallaVictoria/PantallaVictoria.tscn")
 
 var parteEnemigaSeleccionada: ParteEnemigo
 @onready var enemigo_actual: Enemigo = $Enemigo
@@ -286,13 +286,14 @@ func _retirar_cartas_huerfanas() -> void:
 			carta.queue_free()
 
 func ganarCombate() -> void:
+	if combate_terminado:
+		return
 	aviso_turno.hide()
 	aviso_esquiva.hide()
 	combate_terminado = true
 	
-	# Comprobamos antes de borrar enemigo_actual_id si el enemigo era el Boss
-	var es_boss: bool = EstadoPartida.enemigo_actual_id.to_lower().contains("boss") \
-		or enemigo_actual.name.to_lower().contains("boss")
+	# El tipo del encuentro identifica al boss, independientemente de su nombre.
+	var es_boss: bool = enemigo_actual.tipo_enemigo == 4
 	
 	if not EstadoPartida.enemigo_actual_id.is_empty():
 		EstadoPartida.enemigos_derrotados[EstadoPartida.enemigo_actual_id] = true
@@ -300,9 +301,10 @@ func ganarCombate() -> void:
 	
 	if es_boss:
 		contenedor.hide()
+		EstadoPartida.menu_abierto = "victoria"
 		var pantalla := ESCENA_VICTORIA.instantiate()
 		add_child(pantalla)
-		pantalla.reiniciarNivel.connect(EstadoPartida.reiniciarNivel)
+		pantalla.reiniciarNivel.connect(EstadoPartida.reiniciarDemo)
 		get_tree().paused = true
 		return
 		

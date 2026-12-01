@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b2evhjnxbr08x" path="res://escenas/HUD/menu_shift.gd" id="1_shift"]
 [ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/TORSOSmenu.tres" id="2_f75j8"]
-[ext_resource type="Texture2D" uid="uid://dfls7yrfwe3sq" path="res://tests/mockupmenu.png" id="2_kn11p"]
+[ext_resource type="Texture2D" uid="uid://dfls7yrfwe3sq" path="res://sprites/mockupmenu.png" id="2_kn11p"]
 [ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/HEADSmenu.tres" id="3_xc1ee"]
 [ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/ARMSmenu.tres" id="4_ddqe8"]
 [ext_resource type="Texture2D" path="res://sprites/MENU EN INGLES/LEGSmenu.tres" id="5_pwsoi"]

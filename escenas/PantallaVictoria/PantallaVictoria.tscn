@@ -12,28 +12,38 @@
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bkx0j"]
 
+[sub_resource type="Theme" id="Theme_foto"]
+default_font = ExtResource("4_8566y")
+default_font_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_papel"]
+bg_color = Color(0.88, 0.88, 0.76, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
 [node name="PantallaVictoria" type="CanvasLayer" unique_id=1577748592]
+layer = 30
 script = ExtResource("1_1ax1g")
 
 [node name="ColorRect" type="TextureRect" parent="." unique_id=1431798228]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = -1.0
-offset_right = 5.0
-offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_1n7jt")
 expand_mode = 1
 
-[node name="BotonReiniciar" type="Button" parent="." unique_id=1127879058]
+[node name="BotonPhotobooth" type="Button" parent="." unique_id=1127879058]
 anchors_preset = -1
-offset_left = 474.0
-offset_top = 466.0
-offset_right = 674.0
-offset_bottom = 525.0
+anchor_left = 0.37
+anchor_top = 0.685
+anchor_right = 0.65
+anchor_bottom = 0.85
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.101960786, 0.101960786, 0.101960786, 1)
 theme_override_colors/font_hover_color = Color(0.45840496, 0.45840508, 0.4584049, 1)
 theme_override_fonts/font = ExtResource("4_8566y")
@@ -42,4 +52,78 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_0i2k1")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_g1kaf")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_q7awm")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_bkx0j")
-text = "-REPLAY"
+text = "photobooth"
+
+[node name="Photobooth" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_foto")
+
+[node name="Fondo" type="ColorRect" parent="Photobooth"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.075, 0.1, 0.08, 1)
+
+[node name="Margen" type="MarginContainer" parent="Photobooth"]
+layout_mode = 1
+anchor_left = 0.08
+anchor_top = 0.04
+anchor_right = 0.92
+anchor_bottom = 0.96
+
+[node name="Panel" type="PanelContainer" parent="Photobooth/Margen"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_papel")
+
+[node name="Margen" type="MarginContainer" parent="Photobooth/Margen/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="Contenido" type="VBoxContainer" parent="Photobooth/Margen/Panel/Margen"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Photobooth/Margen/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.15, 0.12, 1)
+theme_override_font_sizes/font_size = 36
+text = "photobooth"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Photobooth/Margen/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.25, 0.3, 0.23, 1)
+text = "Your final form"
+horizontal_alignment = 1
+
+[node name="Retrato" type="TextureRect" parent="Photobooth/Margen/Panel/Margen/Contenido"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Acciones" type="HBoxContainer" parent="Photobooth/Margen/Panel/Margen/Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Volver" type="Button" parent="Photobooth/Margen/Panel/Margen/Contenido/Acciones"]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+text = "Back"
+
+[node name="Reiniciar" type="Button" parent="Photobooth/Margen/Panel/Margen/Contenido/Acciones"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "Restart Demo"

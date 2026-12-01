@@ -18,7 +18,7 @@ var modDmgTemp: float = 1.0
 
 var vidaActual: int
 var partes: Array[PartePersonaje]
-var estados: Array[PartePersonaje]
+var estados: Array[String] = []
 var stun: int = 0
 var debilContador: int = 0
 var debilEstado: int = 0

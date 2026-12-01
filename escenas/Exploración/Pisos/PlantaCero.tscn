@@ -36,7 +36,7 @@
 [ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/BossExploracion.tscn" id="BossExploracion"]
 [ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/EnemigoExploracion3.tscn" id="EnemigoExploracion3"]
 [ext_resource type="PackedScene" path="res://escenas/Exploración/Encuentros/EnemigoExploracion4.tscn" id="EnemigoExploracion4"]
-[ext_resource type="PackedScene" path="res://escenas/NPC/NPCIntercambio.tscn" id="npc_intercambio"]
+[ext_resource type="PackedScene" uid="uid://dg5rpdoo4kk8n" path="res://escenas/NPC/NPCIntercambio.tscn" id="npc_intercambio"]
 [ext_resource type="PackedScene" path="res://escenas/Exploración/vision_cabeza.tscn" id="vision_cabeza"]
 
 [sub_resource type="Environment" id="Environment_Oscuridad"]
@@ -1745,7 +1745,7 @@ transform = Transform3D(-0.32652947, 0, -0.8484249, 0, 0.9090909, 0, 0.8484249, 
 transform = Transform3D(0.009359297, 0, 0.9999561, 0, 1, 0, -0.9999561, 0, 0.009359297, -9.263388, 0, 0.5338409)
 
 [node name="Modelo" parent="PisoCero/MobiliarioMayor/Inicio_LaboratorioPreparacion/MesitaIndustrial_005" index="0"]
-transform = Transform3D(0.30354053, 0, -0.9528185, 0, 1, 0, 0.9528185, 0, 0.30354053, 1.3066363, 0, -0.55402184)
+transform = Transform3D(0.30354053, 0, -0.9528185, 0, 1, 0, 0.9528185, 0, 0.30354053, 1.2659054, 0.11164439, -0.7513046)
 
 [node name="Modelo" parent="PisoCero/MobiliarioMayor/Inicio_LaboratorioPreparacion/EstanteríaBaldas_006" index="0"]
 transform = Transform3D(-0.09342939, 0, 0.99562585, 0, 1, 0, -0.99562585, 0, -0.09342939, 0.52924633, 2.1606684e-07, 2.2121081)
@@ -1795,6 +1795,9 @@ tipo_parte = 3
 transform = Transform3D(-0.78714776, 0, -0.6167644, 0, 1, 0, 0.6167644, 0, -0.78714776, -2.1659315, 0.4074247, -4.018852)
 tipo_parte = 1
 
+[node name="CajaPlastico_0002" parent="PisoCero/MobiliarioMayor/A_Metrologia/Sur_Instrumentacion" index="1"]
+tipo_parte = 1
+
 [node name="Mueble_0019" parent="PisoCero/MobiliarioMayor/A_Metrologia/Oeste_Medicion" index="0"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5226197, -0.0078505, 2.395907)
 
@@ -1816,8 +1819,14 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.24
 [node name="Mueble_0028" parent="PisoCero/MobiliarioMayor/A_Metrologia/Este_Acceso" index="0"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 14.374471, -0.0078505, -2.559358)
 
+[node name="CajaPlastico_0029" parent="PisoCero/MobiliarioMayor/A_Metrologia/Este_Acceso" index="1"]
+tipo_parte = 3
+
 [node name="Mueble_0042" parent="PisoCero/MobiliarioMayor/T2_ControlRegistro/Oeste_Acceso" index="0"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.62262, -0.0078505, 2.5459068)
+
+[node name="CajaPlastico_0043" parent="PisoCero/MobiliarioMayor/T2_ControlRegistro/Oeste_Acceso" index="1"]
+tipo_parte = 1
 
 [node name="Mueble_0045" parent="PisoCero/MobiliarioMayor/T2_ControlRegistro/Este_Acceso" index="0"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.37447, -0.0078505, -2.559358)
@@ -1905,12 +1914,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.088062, -0.0078505, -14.44
 
 [node name="CajaPlastico_0110" parent="PisoCero/MobiliarioMayor/T1_TallerMantenimiento/Centro_PasoTecnico" index="1"]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 16.116875, 1.1776484, -14.451469)
+tipo_parte = 2
 
 [node name="Mueble_0114" parent="PisoCero/MobiliarioMayor/T1_TallerMantenimiento/Oeste_Entrada" index="0"]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.5696936, -0.0078505, -7.85966)
 
 [node name="CajaPlastico_0115" parent="PisoCero/MobiliarioMayor/T1_TallerMantenimiento/Oeste_Entrada" index="1"]
 transform = Transform3D(0, 0, -0.8, 0, 0.8, 0, 0.8, 0, 0, 5.547345, 1.1776484, -7.8622923)
+tipo_parte = 0
 
 [node name="CarroHerramientas_0116" parent="PisoCero/MobiliarioMayor/T1_TallerMantenimiento/Oeste_Entrada" index="2"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 5.609441, -0.0046613, -12.324569)
@@ -1920,6 +1931,7 @@ transform = Transform3D(-4.5896957e-08, 0, 1.05, 0, 1.05, 0, -1.05, 0, -4.589695
 
 [node name="CajaPlastico_0118" parent="PisoCero/MobiliarioMayor/C_ClinicaCuarentena/Oeste_Atencion" index="1"]
 transform = Transform3D(0, 0, -0.85, 0, 0.85, 0, 0.85, 0, 0, -4.241455, 1.2367419, -17.909582)
+tipo_parte = 1
 
 [node name="SillaDeRuedas_0119" parent="PisoCero/MobiliarioMayor/C_ClinicaCuarentena/Oeste_Atencion" index="2"]
 transform = Transform3D(-0.30139518, 0, 1.0058135, 0, 1.0499998, 0, -1.0058135, 0, -0.30139518, -3.6248972, -0.0142889, -23.874903)
@@ -1974,6 +1986,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.569437, -0.0046613, -24.305
 
 [node name="Mueble_0131" parent="PisoCero/MobiliarioMayor/C_ClinicaCuarentena/Este_Acceso" index="0"]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.4744706, -0.0078505, -22.559359)
+
+[node name="CajaPlastico_0132" parent="PisoCero/MobiliarioMayor/C_ClinicaCuarentena/Este_Acceso" index="1"]
+tipo_parte = 1
 
 [node name="CajaPlastico" parent="PisoCero/MobiliarioMayor/C_ClinicaCuarentena/Este_Acceso" index="5" unique_id=848934369 instance=ExtResource("17_ewhvs")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.039303, -0.012221098, -36.190205)
@@ -2167,6 +2182,9 @@ transform = Transform3D(0.37829754, 0, 1.0859976, 0, 1.1499999, 0, -1.0859976, 0
 [node name="CajaCarton_0257" parent="PisoCero/MobiliarioMayor/G_ReservaRepuestos/Este" index="16" unique_id=1048220528 instance=ExtResource("7_rrlvd")]
 transform = Transform3D(0.37829754, 0, 1.0859976, 0, 1.1499999, 0, -1.0859976, 0, 0.37829754, 34.21095, 0.7936869, -25.913742)
 
+[node name="Mueble_0255" parent="PisoCero/MobiliarioMayor/G_ReservaRepuestos/Oeste" index="0"]
+transform = Transform3D(0.013374008, 0, 0.999911, 0, 1, 0, -0.999911, 0, 0.013374008, 25.51313, 0.006370999, -27.3)
+
 [node name="RepuestosAmontonados" parent="PisoCero/MobiliarioMayor/G_ReservaRepuestos/AcumulacionAccidente" index="1"]
 transform = Transform3D(0.920505, 0, 0.390731, 0, 1, 0, -0.390731, 0, 0.920505, 32.95989, 0.013932999, -28.887138)
 
@@ -2218,7 +2236,7 @@ transform = Transform3D(-1.148424, 0, 0.0601863, 0, 1.15, 0, -0.0601863, 0, -1.1
 [node name="Detalle_1180_libros" parent="PisoCero/MobiliarioMayor/H_Logistica/Oeste_Recepcion/EstanteríaBaldas_0343/DetallesLaboratorio" index="0"]
 transform = Transform3D(-0.68256754, 0, 0.22913371, 0, 0.72000015, 0, -0.22913371, 0, -0.68256754, 0.3553505, 1.9015, -0.0020747185)
 
-[node name="Detalle_1183_libros" parent="PisoCero/MobiliarioMayor/H_Logistica/Oeste_Recepcion/EstanteríaBaldas_0343/DetallesLaboratorio" index="3"]
+[node name="Detalle_1183_libros" parent="PisoCero/MobiliarioMayor/H_Logistica/Oeste_Recepcion/EstanteríaBaldas_0343/DetallesLaboratorio" index="1"]
 transform = Transform3D(-0.65204, 0, 0.30536005, 0, 0.72000015, 0, -0.30536005, 0, -0.65204, 0.06004715, 1.4116001, 0.01790309)
 
 [node name="MuebleCajonera_0346" parent="PisoCero/MobiliarioMayor/H_Logistica/Oeste_Recepcion" index="3"]
@@ -2236,7 +2254,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 33.9
 [node name="CajaHerramientasMetal_0357" parent="PisoCero/MobiliarioMayor/H_Logistica/Este_Despacho" index="5"]
 transform = Transform3D(-0.4738831, 0, -0.82336795, 0, 0.95, 0, 0.82336795, 0, -0.4738831, 33.20439, -0.0082213, -39.351543)
 
-[node name="Detalle_1248_libros" parent="PisoCero/MobiliarioMayor/H_Logistica/Norte_Entrada/CarroHerramientas_0361/DetallesLaboratorio" index="4"]
+[node name="Detalle_1248_libros" parent="PisoCero/MobiliarioMayor/H_Logistica/Norte_Entrada/CarroHerramientas_0361/DetallesLaboratorio" index="1"]
 transform = Transform3D(0.6851484, 0, -0.2212969, 0, 0.72, 0, 0.2212969, 0, 0.6851484, -0.46968937, 0.8986, -0.0004272461)
 
 [node name="PuntosExploracion" type="Node3D" parent="PisoCero" unique_id=492228236]
